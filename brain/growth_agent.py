@@ -1,0 +1,661 @@
+"""AI Growth Brain: 80/20 niche/style bandit, hook tournament, smart Part N continuation, and full YouTube SEO packaging."""
+
+from __future__ import annotations
+
+import json
+import random
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any, Dict, List, Optional, Tuple
+
+import yaml
+
+from brain.algo_brain import (
+    rank_live_trends,
+    run_algorithmic_hook_tournament,
+    score_title_ctr,
+    ucb1_select,
+)
+from brain.character_director import build_character_show_spec
+from brain.seo_engine import build_tiered_tags, score_seo_package
+from brain.topic_engine import generate_new_series_plan
+from brain.trend_radar import collect_us_trends
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG_PATH = ROOT / "config" / "factory_config.yaml"
+STYLES_PATH = ROOT / "config" / "styles.yaml"
+SERIES_STATE_PATH = ROOT / "state" / "series_state.json"
+ANALYTICS_PATH = ROOT / "state" / "analytics_memory.json"
+
+
+def load_yaml(path: Path) -> Dict[str, Any]:
+    with open(path, "r", encoding="utf-8") as f:
+        return yaml.safe_load(f) or {}
+
+
+def load_json(path: Path, default: Dict[str, Any]) -> Dict[str, Any]:
+    if not path.exists():
+        return default
+    with open(path, "r", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def save_json(path: Path, data: Dict[str, Any]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=2)
+
+
+def _pick_weighted_or_explore(
+    items: List[str],
+    scores_map: Dict[str, Dict[str, Any]],
+    explore_rate: float,
+    rng: random.Random,
+) -> str:
+    """80% exploit top-scoring niches/styles/hooks, 20% explore under-tested ones."""
+    if not items:
+        raise ValueError("Candidate list is empty")
+    if rng.random() < explore_rate:
+        # Favor least-run items during exploration
+        least_runs = min(scores_map.get(i, {}).get("runs", 0) for i in items)
+        fresh = [i for i in items if scores_map.get(i, {}).get("runs", 0) == least_runs]
+        return rng.choice(fresh)
+    weights = [max(0.1, float(scores_map.get(i, {}).get("score", 1.0))) for i in items]
+    return rng.choices(items, weights=weights, k=1)[0]
+
+
+def _run_hook_tournament(
+    base_hook: str,
+    title: str,
+    part_num: int,
+    total_parts: int,
+    hook_scores: Dict[str, Dict[str, Any]],
+    rng: random.Random,
+) -> Tuple[str, str]:
+    """Generate 3 retention-tested hook variants and pick the highest-scoring formula."""
+    candidates = [
+        ("shock_stat", base_hook),
+        (
+            "contradiction",
+            f"Almost everyone gets this wrong about {title.split(':')[0].lower()}. {base_hook}",
+        ),
+        (
+            "stakes_countdown",
+            f"Stop scrolling for 30 seconds. {base_hook}" if part_num == 1 else f"Part {part_num} changes everything. {base_hook}",
+        ),
+    ]
+    if part_num > 1:
+        candidates.append(
+            (
+                "mystery_gap",
+                f"Earlier we exposed the setup—now look at what actually broke next. {base_hook}",
+            )
+        )
+
+    def score_hook(kind: str, text: str) -> float:
+        base = float(hook_scores.get(kind, {}).get("score", 1.0))
+        length_bonus = 0.25 if 45 <= len(text) <= 155 else 0.0
+        number_bonus = 0.20 if any(ch.isdigit() for ch in text) else 0.0
+        return base + length_bonus + number_bonus + rng.uniform(0, 0.12)
+
+    winner_kind, winner_text = max(candidates, key=lambda pair: score_hook(pair[0], pair[1]))
+    return winner_kind, winner_text
+
+
+def _build_seo_package(
+    series: Dict[str, Any],
+    part_data: Dict[str, Any],
+    part_num: int,
+    total_parts: int,
+    is_oneshot: bool,
+    aspect_ratio: str,
+    config: Dict[str, Any],
+    scenes: List[Dict[str, Any]],
+    skip_trends: bool = False,
+) -> Dict[str, Any]:
+    """Build complete YouTube growth packaging: A/B titles, SEO description, tags, pinned debate comment."""
+    base_title = series["title"]
+    short_title = series.get("short_title", base_title)
+    subtitle = part_data.get("subtitle", "")
+
+    if is_oneshot:
+        primary_title = f"{short_title} in 60 Seconds #Shorts"
+        alt_titles = [
+            f"{base_title} (Full Story, 1 Shot) #Shorts",
+            f"Why {short_title} Actually Matters #Shorts",
+        ]
+    else:
+        # Real YouTuber rule: front-load curiosity, tuck episode number at the end!
+        primary_title = f"{base_title} (Ep. {part_num})"
+        if len(primary_title) > 68:
+            primary_title = f"{short_title}: {subtitle} (Ep. {part_num})"
+        alt_titles = [
+            f"{subtitle} — {short_title} (Ep. {part_num})",
+            f"The Truth About {short_title} (Part {part_num}/{total_parts})",
+        ]
+
+    # Chapters from scene durations (placeholders replaced with exact timestamps after audio sync)
+    chapter_lines = [f"0:00 {sc['label']}" for sc in scenes[:1]] + [
+        f"0:{i*12:02d} {sc['label']}" for i, sc in enumerate(scenes[1:], start=1)
+    ]
+
+    hashtags = ["#Shorts", "#Explained", "#USA"] if is_oneshot else ["#Documentary", "#Explained", "#USA"]
+    niche_tag = f"#{series.get('niche', 'tech').replace('_', '')}"
+    if niche_tag not in hashtags:
+        hashtags.append(niche_tag)
+
+    if is_oneshot:
+        desc_intro = f"The complete story of {base_title} — no parts, straight to the payoff."
+    else:
+        desc_intro = (
+            f"Episode {part_num} of {total_parts}: {subtitle}. "
+            f"{part_data.get('hook_stat', '')}"
+        )
+
+    description = "\n".join(
+        [
+            desc_intro,
+            "",
+            part_data.get("conflict", ""),
+            "",
+            "Series Roadmap:" if not is_oneshot else "Watch the full multi-part deep dive on the channel!",
+            *(
+                [f"• Part {idx}: {p.get('subtitle', '')}" for idx, p in enumerate(series["parts"], start=1)]
+                if not is_oneshot
+                else []
+            ),
+            "",
+            "Chapters:",
+            *chapter_lines,
+            "",
+            " ".join(hashtags),
+        ]
+    )
+
+    # 4-tier algorithmic SEO tags (live US YouTube autocomplete + exact/longtail/format/broad)
+    max_chars = int(config.get("youtube", {}).get("max_tags_chars", 460))
+    tags, tag_tiers = build_tiered_tags(
+        series=series,
+        part_num=part_num,
+        total_parts=total_parts,
+        is_oneshot=is_oneshot,
+        max_chars=max_chars,
+        skip_network=skip_trends,
+    )
+
+    # High-velocity debate comment to boost algorithmic engagement
+    if series.get("style") == "what_would_you_do" and part_num == 1:
+        pinned_comment = "Quick vote before Part 2 drops: Are you picking A, B, or C? Defend your move below!"
+    elif series.get("style") == "what_if":
+        pinned_comment = f"Be honest: how many days would you last in this scenario? Drop your prediction below (Part {part_num}/{total_parts})."
+    elif is_oneshot:
+        pinned_comment = "Should we turn this into a deeper 3-part breakdown next? Comment your pick!"
+    else:
+        pinned_comment = f"What surprised you most in Episode {part_num}? Drop your take—and tell us which US topic we should investigate next!"
+
+    all_titles = [primary_title, *alt_titles]
+    scored_titles = sorted(
+        [{"title": t[:98], "ctr_score": score_title_ctr(t)} for t in all_titles],
+        key=lambda x: x["ctr_score"],
+        reverse=True,
+    )
+    winner_title = scored_titles[0]["title"]
+    other_titles = [x["title"] for x in scored_titles[1:]]
+    seo_health = score_seo_package(winner_title, description, tags, tag_tiers, hashtags)
+
+    return {
+        "title": winner_title,
+        "title_ctr_score": scored_titles[0]["ctr_score"],
+        "ab_titles": other_titles,
+        "title_candidates": scored_titles,
+        "description": description[:4900],
+        "tags": tags,
+        "tag_tiers": tag_tiers,
+        "seo_score": seo_health["seo_score"],
+        "tag_count": seo_health["tag_count"],
+        "tag_chars": seo_health["tag_chars"],
+        "seo_notes": seo_health["notes"],
+        "hashtags": hashtags,
+        "pinned_comment": pinned_comment,
+        "playlist_title": f"{series['title']} (Full Series)" if not is_oneshot else "One-Shot Explained #Shorts",
+        "recommended_upload_est": config.get("channel", {}).get("peak_upload_times_est", ["11:30"])[0] + " EST",
+        "aspect_ratio": aspect_ratio,
+        "is_oneshot": is_oneshot,
+        "part_number": None if is_oneshot else part_num,
+        "total_parts": None if is_oneshot else total_parts,
+        "thumb_text": series.get("thumb_text", "WAIT FOR IT"),
+        "thumb_badge": "ONE SHOT" if is_oneshot else f"EP. {part_num}/{total_parts}",
+    }
+
+
+def _build_scenes_for_part(
+    series: Dict[str, Any],
+    part_data: Dict[str, Any],
+    part_num: int,
+    total_parts: int,
+    winning_hook: str,
+    prev_summary: Optional[str],
+    is_oneshot: bool,
+) -> List[Dict[str, Any]]:
+    """Build retention-paced scenes mapped directly to visual motifs in scene_engine.html."""
+    style = series["style"]
+    title = series["title"]
+    subtitle = part_data.get("subtitle", "")
+    badge = "FULL STORY • NO PARTS" if is_oneshot else f"PART {part_num} OF {total_parts}"
+
+    if is_oneshot:
+        p1 = series["parts"][0]
+        p2 = series["parts"][1] if len(series["parts"]) > 1 else p1
+        p3 = series["parts"][-1]
+        return [
+            {
+                "id": "oneshot_hook",
+                "label": "Hook",
+                "layout": "hero_hook",
+                "badge": badge,
+                "headline": series.get("short_title", title),
+                "subline": p1.get("hook_stat", ""),
+                "narration": f"{p1.get('hook_stat', '')} Here's the entire story in under a minute.",
+                "sfx": "whoosh",
+                "accent_mode": "primary",
+            },
+            {
+                "id": "oneshot_conflict",
+                "label": "The Problem",
+                "layout": "motif",
+                "badge": "01 / SETUP",
+                "headline": p1.get("subtitle", "The Setup"),
+                "subline": p1.get("visual_fact", ""),
+                "narration": p1.get("conflict", ""),
+                "metrics": p1.get("metrics", []),
+                "timeline": p1.get("timeline"),
+                "code_lines": p1.get("code_lines"),
+                "choices": p1.get("choices"),
+                "sfx": "pop",
+            },
+            {
+                "id": "oneshot_twist",
+                "label": "How It Works",
+                "layout": "metrics",
+                "badge": "02 / MECHANISM",
+                "headline": p2.get("subtitle", "The Turning Point"),
+                "subline": p2.get("breakthrough", ""),
+                "narration": p2.get("hook_stat", "") + " " + p2.get("breakthrough", ""),
+                "metrics": p2.get("metrics", []),
+                "bars": p2.get("bars"),
+                "diagram_nodes": p2.get("diagram_nodes"),
+                "sfx": "riser",
+            },
+            {
+                "id": "oneshot_payoff",
+                "label": "Final Verdict",
+                "layout": "cliffhanger",
+                "badge": "PAYOFF",
+                "headline": p3.get("subtitle", "The Verdict"),
+                "subline": p3.get("breakthrough", ""),
+                "narration": f"{p3.get('breakthrough', '')} Subscribe for daily automated US deep dives.",
+                "sfx": "boom",
+            },
+        ]
+
+    scenes: List[Dict[str, Any]] = [
+        {
+            "id": "hook",
+            "label": "Cold Open Hook",
+            "layout": "hero_hook",
+            "badge": badge,
+            "headline": subtitle if part_num > 1 else series.get("short_title", title),
+            "subline": winning_hook,
+            "narration": winning_hook,
+            "sfx": "whoosh",
+        }
+    ]
+
+    if part_num > 1 and prev_summary:
+        scenes.append(
+            {
+                "id": "recap_bridge",
+                "label": "Quick Recap Bridge",
+                "layout": "recap_bridge",
+                "badge": f"PREVIOUSLY • EP. {part_num - 1}",
+                "headline": "In 5 Seconds...",
+                "subline": prev_summary,
+                "narration": f"Quick recap: {prev_summary} Now watch what happened next.",
+                "sfx": "pop",
+            }
+        )
+
+    scenes.append(
+        {
+            "id": "stakes",
+            "label": "Core Conflict",
+            "layout": "motif",
+            "badge": "THE STAKES",
+            "headline": subtitle,
+            "subline": part_data.get("visual_fact", ""),
+            "narration": part_data.get("conflict", ""),
+            "metrics": part_data.get("metrics", []),
+            "timeline": part_data.get("timeline"),
+            "diagram_nodes": part_data.get("diagram_nodes"),
+            "code_lines": part_data.get("code_lines"),
+            "choices": part_data.get("choices"),
+            "sfx": "pop",
+        }
+    )
+
+    if part_data.get("choices") and style == "what_would_you_do":
+        scenes.append(
+            {
+                "id": "decision_board",
+                "label": "Your Choice",
+                "layout": "choices",
+                "badge": "DECISION POINT",
+                "headline": "What Would You Do?",
+                "subline": "Lock your choice before the timer hits zero.",
+                "narration": part_data.get("breakthrough", ""),
+                "choices": part_data.get("choices"),
+                "sfx": "tick",
+            }
+        )
+    else:
+        scenes.append(
+            {
+                "id": "mechanism",
+                "label": "The Data & Proof",
+                "layout": "metrics",
+                "badge": "BY THE NUMBERS",
+                "headline": "Look at the Scale",
+                "subline": part_data.get("visual_fact", ""),
+                "narration": part_data.get("visual_fact", ""),
+                "metrics": part_data.get("metrics", []),
+                "bars": part_data.get("bars"),
+                "diagram_nodes": part_data.get("diagram_nodes"),
+                "sfx": "riser",
+            }
+        )
+
+    scenes.append(
+        {
+            "id": "breakthrough",
+            "label": "The Turning Point",
+            "layout": "insight",
+            "badge": "THE TWIST",
+            "headline": "What Changed Everything",
+            "subline": part_data.get("breakthrough", ""),
+            "narration": part_data.get("breakthrough", ""),
+            "sfx": "chime",
+        }
+    )
+
+    scenes.append(
+        {
+            "id": "cliffhanger",
+            "label": "Next Part Tease" if part_num < total_parts else "Series Finale",
+            "layout": "cliffhanger",
+            "badge": f"UP NEXT • PART {part_num + 1}" if part_num < total_parts else "SERIES COMPLETE",
+            "headline": "Coming in Part " + str(part_num + 1) if part_num < total_parts else "Comment Your Next Topic",
+            "subline": part_data.get("cliffhanger", ""),
+            "narration": part_data.get("cliffhanger", ""),
+            "sfx": "boom",
+        }
+    )
+    return scenes
+
+
+def decide_next_jobs(mode: str = "auto", forced_style: Optional[str] = None, skip_trends: bool = False) -> Tuple[List[Dict[str, Any]], Dict[str, Any], Dict[str, Any]]:
+    """
+    Decide the next render job(s) using smart Part 1 -> Part 2 -> Finale state memory
+    plus the 80/20 AI growth bandit.
+    Returns (jobs_to_render, updated_series_state, updated_analytics_memory).
+    """
+    config = load_yaml(CONFIG_PATH)
+    styles = load_yaml(STYLES_PATH).get("styles", {})
+    series_state = load_json(
+        SERIES_STATE_PATH,
+        {
+            "active_series": None,
+            "pending_oneshot_short": None,
+            "completed_topics": [],
+            "run_count": 0,
+            "last_aspect_ratio": "9:16",
+            "last_run_utc": None,
+        },
+    )
+    analytics = load_json(ANALYTICS_PATH, {"niche_scores": {}, "style_scores": {}, "hook_scores": {}, "videos": []})
+    rng = random.Random()
+    explore_rate = float(config.get("llm", {}).get("exploration_rate", 0.20))
+
+    def choose_aspect() -> str:
+        aspect_mode = config.get("series_policy", {}).get("series_aspect_mode", "16:9")
+        if aspect_mode == "alternate":
+            return "9:16" if series_state.get("last_aspect_ratio") == "16:9" else "16:9"
+        return aspect_mode if aspect_mode in {"16:9", "9:16"} else "16:9"
+
+    def ensure_active_series() -> Dict[str, Any]:
+        active = series_state.get("active_series")
+        if active and active.get("last_completed_part", 0) < active.get("total_parts", 3):
+            return active
+
+        explore_c = float(config.get("brain", {}).get("ucb_explore_c", 0.75))
+        niches = config.get("niches", [])
+        niche_ids = [n["id"] for n in niches]
+        rotation_mode = config.get("series_policy", {}).get("style_rotation_mode", "round_robin_all_styles")
+        rotation_order = list(config.get("series_policy", {}).get("style_rotation_order", list(styles.keys())))
+
+        if forced_style and forced_style in styles:
+            picked_style = forced_style
+            style_ucb = {forced_style: 1.0}
+        elif rotation_mode == "round_robin_all_styles" and rotation_order:
+            queue = [s for s in series_state.get("style_queue", []) if s in styles]
+            if not queue:
+                queue = list(rotation_order)
+                # Keep first round deterministic (all 10 styles in order); shuffle subsequent rounds
+                if int(series_state.get("round_robin_cycles", 0)) > 0:
+                    rng.shuffle(queue)
+                series_state["round_robin_cycles"] = int(series_state.get("round_robin_cycles", 0)) + 1
+            picked_style = queue.pop(0)
+            series_state["style_queue"] = queue
+            style_ucb = {picked_style: 1.0}
+        else:
+            picked_niche_id_tmp, _ = ucb1_select(niche_ids, analytics.get("niche_scores", {}), explore_c=explore_c)
+            tmp_niche = next(n for n in niches if n["id"] == picked_niche_id_tmp)
+            picked_style, style_ucb = ucb1_select(tmp_niche.get("default_styles", list(styles.keys())), analytics.get("style_scores", {}), explore_c=explore_c)
+
+        # Match a US niche aligned with the picked style (using UCB1 if multiple niches fit)
+        matching_niches = [n["id"] for n in niches if picked_style in n.get("default_styles", [])] or niche_ids
+        picked_niche_id, niche_ucb = ucb1_select(matching_niches, analytics.get("niche_scores", {}), explore_c=explore_c)
+        picked_niche = next(n for n in niches if n["id"] == picked_niche_id)
+
+        trends = {} if skip_trends else collect_us_trends(picked_niche["label"].split(",")[0].lower())
+        ranked_trends = rank_live_trends(trends, picked_niche.get("label", "").split())
+        completed_ids = {t["topic_id"] for t in series_state.get("completed_topics", []) if isinstance(t, dict)}
+
+        plan = generate_new_series_plan(picked_niche, picked_style, trends, completed_ids, config, rng=rng)
+        plan["last_completed_part"] = 0
+        plan["completed_summaries"] = []
+        plan["started_utc"] = datetime.now(timezone.utc).isoformat()
+        plan["trends_snapshot"] = trends
+        plan["algo_trace"] = {
+            "engine": "pure_algorithm_ucb1_no_llm",
+            "style_rotation_mode": rotation_mode,
+            "remaining_style_queue": series_state.get("style_queue", []),
+            "niche_ucb_scores": niche_ucb,
+            "picked_niche": plan.get("niche", picked_niche_id),
+            "style_ucb_scores": style_ucb,
+            "picked_style": plan.get("style", picked_style),
+            "top_ranked_trends": ranked_trends[:5],
+        }
+        series_state["active_series"] = plan
+        return plan
+
+    jobs: List[Dict[str, Any]] = []
+    char_mode = config.get("render", {}).get("character_mode", "auto_all")
+    brand_name = config.get("channel", {}).get("brand_name", "SignalStack").upper()
+
+    def make_part_job(active: Dict[str, Any]) -> Dict[str, Any]:
+        part_num = int(active.get("last_completed_part", 0)) + 1
+        total_parts = int(active.get("total_parts", len(active["parts"])))
+        part_data = active["parts"][part_num - 1]
+        prev_summary = active.get("completed_summaries", [])[-1] if active.get("completed_summaries") else None
+        aspect = choose_aspect()
+        style_cfg = styles.get(active["style"], styles["vox"])
+
+        hook_kind, winning_hook, hook_eval = run_algorithmic_hook_tournament(
+            part_data.get("hook_stat", ""),
+            active["title"],
+            part_num,
+            total_parts,
+            analytics.get("hook_scores", {}),
+        )
+        use_chars = char_mode == "auto_all" or active["style"] == "character_explainer"
+        char_show = (
+            build_character_show_spec(
+                active, part_data, part_num, total_parts, winning_hook, prev_summary, False, aspect, style_cfg, brand=brand_name
+            )
+            if use_chars
+            else None
+        )
+        scenes = char_show["scenes"] if char_show else _build_scenes_for_part(active, part_data, part_num, total_parts, winning_hook, prev_summary, is_oneshot=False)
+        seo = _build_seo_package(active, part_data, part_num, total_parts, False, aspect, config, scenes, skip_trends=skip_trends)
+
+        return {
+            "job_id": f"{active['topic_id']}_ep{part_num}",
+            "topic_id": active["topic_id"],
+            "series_title": active["title"],
+            "niche": active["niche"],
+            "style": active["style"],
+            "style_config": style_cfg,
+            "hook_formula": hook_kind,
+            "algo_trace": {
+                **active.get("algo_trace", {}),
+                "character_mode": char_mode if use_chars else "motion_graphics",
+                "hook_tournament": hook_eval,
+                "winning_title_ctr_score": seo.get("title_ctr_score"),
+                "seo_score": seo.get("seo_score"),
+            },
+            "aspect_ratio": aspect,
+            "is_oneshot": False,
+            "part_number": part_num,
+            "total_parts": total_parts,
+            "source": active.get("source", "offline"),
+            "scenes": scenes,
+            "character_show": char_show,
+            "seo": seo,
+            "part_summary": part_data.get("conflict", "")[:140] + " " + part_data.get("cliffhanger", "")[:90],
+        }
+
+    def make_oneshot_job(series_obj: Dict[str, Any]) -> Dict[str, Any]:
+        style_cfg = styles.get(series_obj["style"], styles["vox"])
+        p1 = series_obj["parts"][0]
+        use_chars = char_mode == "auto_all" or series_obj["style"] == "character_explainer"
+        char_show = (
+            build_character_show_spec(
+                series_obj, p1, 1, 1, p1.get("hook_stat", ""), None, True, "9:16", style_cfg, brand=brand_name
+            )
+            if use_chars
+            else None
+        )
+        scenes = char_show["scenes"] if char_show else _build_scenes_for_part(series_obj, p1, 1, 1, p1.get("hook_stat", ""), None, is_oneshot=True)
+        seo = _build_seo_package(series_obj, p1, 1, 1, True, "9:16", config, scenes, skip_trends=skip_trends)
+        return {
+            "job_id": f"{series_obj['topic_id']}_oneshot_short",
+            "topic_id": series_obj["topic_id"],
+            "series_title": series_obj["title"],
+            "niche": series_obj["niche"],
+            "style": series_obj["style"],
+            "style_config": style_cfg,
+            "hook_formula": "shock_stat",
+            "aspect_ratio": "9:16",
+            "is_oneshot": True,
+            "part_number": None,
+            "total_parts": None,
+            "source": series_obj.get("source", "offline"),
+            "scenes": scenes,
+            "character_show": char_show,
+            "seo": seo,
+            "part_summary": "One-shot summary short",
+        }
+
+    active = ensure_active_series()
+
+    if mode == "oneshot":
+        jobs.append(make_oneshot_job(active))
+    elif mode == "both":
+        jobs.append(make_part_job(active))
+        jobs.append(make_oneshot_job(active))
+    else:
+        # "auto" or "part": emit next continuation part; on finale also emit one-shot Short if enabled
+        part_job = make_part_job(active)
+        jobs.append(part_job)
+        if (
+            config.get("series_policy", {}).get("emit_oneshot_short_every_run", False)
+            or (
+                config.get("series_policy", {}).get("emit_oneshot_short_on_finale", True)
+                and part_job["part_number"] == part_job["total_parts"]
+            )
+        ):
+            jobs.append(make_oneshot_job(active))
+
+    return jobs, series_state, analytics
+
+
+def commit_job_completion(
+    job: Dict[str, Any],
+    series_state: Dict[str, Any],
+    analytics: Dict[str, Any],
+    video_id: Optional[str] = None,
+) -> None:
+    """Persist smart Part N continuation & bandit run counts after a successful render."""
+    now = datetime.now(timezone.utc).isoformat()
+    series_state["run_count"] = int(series_state.get("run_count", 0)) + 1
+    series_state["last_run_utc"] = now
+    series_state["last_aspect_ratio"] = job["aspect_ratio"]
+
+    if not job["is_oneshot"] and series_state.get("active_series"):
+        active = series_state["active_series"]
+        active["last_completed_part"] = job["part_number"]
+        summaries = active.setdefault("completed_summaries", [])
+        summaries.append(job.get("part_summary", ""))
+
+        if job["part_number"] >= active["total_parts"]:
+            series_state.setdefault("completed_topics", []).append(
+                {
+                    "topic_id": active["topic_id"],
+                    "title": active["title"],
+                    "niche": active["niche"],
+                    "style": active["style"],
+                    "completed_utc": now,
+                }
+            )
+            series_state["active_series"] = None
+
+    # Record run in analytics memory
+    for bucket, key in [
+        ("niche_scores", job["niche"]),
+        ("style_scores", job["style"]),
+        ("hook_scores", job["hook_formula"]),
+    ]:
+        entry = analytics.setdefault(bucket, {}).setdefault(key, {"runs": 0, "score": 1.0})
+        entry["runs"] = int(entry.get("runs", 0)) + 1
+
+    analytics.setdefault("videos", []).append(
+        {
+            "job_id": job["job_id"],
+            "topic_id": job["topic_id"],
+            "title": job["seo"]["title"],
+            "niche": job["niche"],
+            "style": job["style"],
+            "hook_formula": job["hook_formula"],
+            "aspect_ratio": job["aspect_ratio"],
+            "is_oneshot": job["is_oneshot"],
+            "part_number": job["part_number"],
+            "youtube_video_id": video_id,
+            "created_utc": now,
+            "views": 0,
+            "likes": 0,
+            "comments": 0,
+        }
+    )
+
+    save_json(SERIES_STATE_PATH, series_state)
+    save_json(ANALYTICS_PATH, analytics)

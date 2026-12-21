@@ -1,0 +1,116 @@
+channel:
+  region: "US"
+  language: "en-US"
+  currency: "USD"
+  target_audience: "United States curious adults (18-44)"
+  brand_name: "SignalStack"
+  peak_upload_times_est:
+    - "11:30"
+    - "16:30"
+
+# All-in-one USA high-RPM niches (auto-weighted by analytics_memory.json)
+niches:
+  - id: "us_tech_ai"
+    label: "US Tech, AI & Silicon Valley"
+    default_styles: ["fireship", "sysdesign", "what_if", "character_explainer"]
+    rpm_weight: 1.25
+  - id: "us_money_econ"
+    label: "US Money, Wall Street & Economy"
+    default_styles: ["vox", "dataviz", "what_would_you_do", "character_explainer"]
+    rpm_weight: 1.40
+  - id: "inventions_history"
+    label: "Inventions, Engineering & Turning Points"
+    default_styles: ["character_explainer", "history_story", "vox", "3b1b"]
+    rpm_weight: 1.15
+  - id: "what_if_futures"
+    label: "What If Scenarios & Chain Reactions"
+    default_styles: ["what_if", "character_explainer", "dataviz", "vox"]
+    rpm_weight: 1.20
+  - id: "dilemma_survival"
+    label: "What Would You Do? High-Stakes Dilemmas"
+    default_styles: ["what_would_you_do", "character_explainer", "shorts_quiz", "history_story"]
+    rpm_weight: 1.15
+  - id: "math_cs_mysteries"
+    label: "Math, Cyber & Engineering Mysteries"
+    default_styles: ["3b1b", "character_explainer", "sysdesign", "fireship"]
+    rpm_weight: 1.20
+  - id: "us_maps_infra"
+    label: "US Maps, Geopolitics & Infrastructure"
+    default_styles: ["vox", "dataviz", "what_if"]
+    rpm_weight: 1.30
+
+series_policy:
+  # Multi-part continuation: Run 1 = Part 1, Run 2 = Part 2, Run 3 = Finale (+ optional one-shot Short)
+  default_parts_min: 3
+  default_parts_max: 3
+  # "round_robin_all_styles" cycles through EVERY style one after another with fresh random topics!
+  # Set to "ucb1_bandit" to pick purely by UCB1 reward score.
+  style_rotation_mode: "round_robin_all_styles"
+  style_rotation_order:
+    - "history_story"
+    - "what_if"
+    - "what_would_you_do"
+    - "fireship"
+    - "vox"
+    - "3b1b"
+    - "dataviz"
+    - "sysdesign"
+    - "shorts_quiz"
+    - "character_explainer"
+  # "16:9" for series parts (long-form), "9:16" for one-shot Short (no parts)
+  # Set series_aspect_mode: "alternate" if you want series parts to alternate 16:9 and 9:16
+  series_aspect_mode: "16:9"
+  emit_oneshot_short_on_finale: true
+  # Set true to generate BOTH the current part AND a one-shot Short every single run
+  emit_oneshot_short_every_run: false
+
+brain:
+  # "algorithm_only" = pure CS/AI algorithms (UCB1 bandit, trend scorer, hook tournament, state machine) — zero model/key!
+  # Set to "hybrid" only if you later want optional free Gemini/Groq text generation.
+  mode: "algorithm_only"
+  ucb_explore_c: 0.75
+  learning_rate: 0.25
+
+llm:
+  providers: ["gemini", "groq", "offline"]
+  gemini_model: "gemini-2.0-flash"
+  groq_model: "llama-3.3-70b-versatile"
+  temperature: 0.85
+  exploration_rate: 0.20
+
+render:
+  # "auto_all" = every video (Parts & One-Shot Shorts across all niches) is acted out by the animated cast!
+  # "style_only" = only character_explainer style uses the cast; other styles use graphic motion engine.
+  character_mode: "auto_all"
+  fps: 20
+  landscape:
+    width: 1280
+    height: 720
+  vertical:
+    width: 720
+    height: 1280
+  thumbnail:
+    width: 1280
+    height: 720
+  # Free neural voice via Edge-TTS (no API key)
+  voices:
+    default: "en-US-AndrewNeural"
+    energetic: "en-US-BrianNeural"
+    documentary: "en-US-ChristopherNeural"
+    storyteller: "en-US-GuyNeural"
+    female: "en-US-AvaNeural"
+  tts_rate: "+8%"
+  music_volume: 0.14
+  sfx_volume: 0.32
+  ffmpeg_preset: "veryfast"
+  ffmpeg_crf: 23
+
+youtube:
+  # Default safely to "private" until your Google API app audit approves public uploads
+  default_privacy: "private"
+  category_id: "28"  # Science & Technology (use "27" for Education)
+  made_for_kids: false
+  contains_synthetic_media: true
+  auto_create_playlist: true
+  auto_post_debate_comment: true
+  max_tags_chars: 460

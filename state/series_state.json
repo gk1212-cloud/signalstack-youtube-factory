@@ -1,0 +1,199 @@
+{
+  "active_series": {
+    "niche": "inventions_history",
+    "style": "history_story",
+    "title": "The Steam Engine That Built Modern America",
+    "short_title": "The Engine That Changed Everything",
+    "thumb_text": "STEAM CHANGED ALL",
+    "keywords": [
+      "steam engine history",
+      "industrial revolution america",
+      "how steam engine works",
+      "james watt"
+    ],
+    "domain": "Mechanical Engineering",
+    "era_stats": [
+      {
+        "label": "1712 Newcomen",
+        "value": 5
+      },
+      {
+        "label": "1776 Watt Engine",
+        "value": 32
+      },
+      {
+        "label": "1830 US Railroads",
+        "value": 64
+      },
+      {
+        "label": "1869 Transcontinental",
+        "value": 98
+      }
+    ],
+    "parts": [
+      {
+        "subtitle": "The Flooded Mine That Started It All",
+        "hook_stat": "300 years ago, horsepower literally meant horses walking in circles until they collapsed.",
+        "conflict": "Britain's coal mines kept flooding deeper than pumps could reach. Then inventors tried trapping boiled water in iron\u2014and the first giant cylinders blew through barely a fraction of their fuel.",
+        "visual_fact": "Early engines wasted over 98% of their heat energy just cooling and reheating one single cylinder.",
+        "breakthrough": "In 1765, James Watt stared at a broken model in Glasgow and sketched a separate condenser\u2014suddenly cutting coal use by roughly 75%.",
+        "cliffhanger": "One brass valve turned a clunky mine pump into the engine that would cross America\u2014and Part 2 exposes the brutal pressure physics inside it.",
+        "metrics": [
+          {
+            "label": "Early Heat Wasted",
+            "value": 98,
+            "unit": "%"
+          },
+          {
+            "label": "Watt Fuel Savings",
+            "value": 75,
+            "unit": "%"
+          },
+          {
+            "label": "Rail Speed Jump",
+            "value": 8,
+            "unit": "x"
+          }
+        ],
+        "timeline": [
+          {
+            "year": "1712",
+            "event": "Newcomen atmospheric pump built"
+          },
+          {
+            "year": "1765",
+            "event": "Watt invents separate condenser"
+          },
+          {
+            "year": "1804",
+            "event": "First steam locomotive on rails"
+          },
+          {
+            "year": "1869",
+            "event": "US East & West coasts linked by steam"
+          }
+        ]
+      },
+      {
+        "subtitle": "How Fire, Water, and Iron Created Raw Force",
+        "hook_stat": "One gallon of boiling water explodes into roughly 1,600 times its volume as steam.",
+        "conflict": "That invisible expansion is the entire secret. Lock it inside a steel chamber, redirect it with a sliding valve, and straight-line pressure transforms into nonstop spinning wheels.",
+        "visual_fact": "High-pressure boilers pushed speeds past 60 mph\u2014faster than any human had ever traveled on land in history.",
+        "breakthrough": "Engineers added flywheels and centrifugal governors so machines finally regulated themselves without blowing apart.",
+        "cliffhanger": "But once steam got fast enough to shrink the entire United States, nobody predicted the financial chaos it triggered next\u2014coming in Part 3.",
+        "metrics": [
+          {
+            "label": "Steam Expansion",
+            "value": 1600,
+            "unit": "x"
+          },
+          {
+            "label": "Boiler Pressure",
+            "value": 250,
+            "unit": "psi"
+          },
+          {
+            "label": "Top 1890s Speed",
+            "value": 90,
+            "unit": "mph"
+          }
+        ],
+        "diagram_nodes": [
+          "Coal Furnace",
+          "Boiler",
+          "Slide Valve",
+          "Piston",
+          "Flywheel"
+        ]
+      },
+      {
+        "subtitle": "How Steam Created Time Zones and Modern Power",
+        "hook_stat": "Before steam trains, American cities literally ran on different clocks.",
+        "conflict": "When a locomotive crossed three states before sunset, local noon became deadly\u2014trains collided simply because towns disagreed on what time it was.",
+        "visual_fact": "In 1883, US railroads invented four standard time zones overnight, and Congress didn't even make it law until 1918.",
+        "breakthrough": "Even today, steam never really died: coal, nuclear, and many massive power plants still boil water to spin giant turbines across the American grid.",
+        "cliffhanger": "Subscribe and check out the full playlist\u2014because the next series asks what happens when that entire power grid shuts off at once.",
+        "metrics": [
+          {
+            "label": "US Time Zones Born",
+            "value": 4,
+            "unit": ""
+          },
+          {
+            "label": "Track Built by 1900",
+            "value": 193000,
+            "unit": "mi"
+          },
+          {
+            "label": "Grid Still Steam-Driven",
+            "value": 45,
+            "unit": "%"
+          }
+        ],
+        "bars": [
+          {
+            "label": "1830 Track",
+            "value": 23
+          },
+          {
+            "label": "1860 Track",
+            "value": 30
+          },
+          {
+            "label": "1890 Track",
+            "value": 163
+          },
+          {
+            "label": "1916 Peak",
+            "value": 254
+          }
+        ]
+      }
+    ],
+    "topic_id": "the-steam-engine-that-built-modern-a-664a56",
+    "total_parts": 3,
+    "source": "offline_curated_blueprint",
+    "last_completed_part": 2,
+    "completed_summaries": [
+      "Britain's coal mines kept flooding deeper than pumps could reach. Then inventors tried trapping boiled water in iron\u2014and the first giant cyl One brass valve turned a clunky mine pump into the engine that would cross America\u2014and Par",
+      "That invisible expansion is the entire secret. Lock it inside a steel chamber, redirect it with a sliding valve, and straight-line pressure  But once steam got fast enough to shrink the entire United States, nobody predicted the fi"
+    ],
+    "started_utc": "2026-12-21T10:37:22.611647+00:00",
+    "trends_snapshot": {},
+    "algo_trace": {
+      "engine": "pure_algorithm_ucb1_no_llm",
+      "niche_ucb_scores": {
+        "us_tech_ai": 2.75,
+        "us_money_econ": 2.9,
+        "inventions_history": 2.7,
+        "what_if_futures": 2.75,
+        "dilemma_survival": 2.8,
+        "math_cs_mysteries": 2.7,
+        "us_maps_infra": 2.8
+      },
+      "picked_niche": "us_money_econ",
+      "style_ucb_scores": {
+        "history_story": 2.75
+      },
+      "picked_style": "history_story",
+      "top_ranked_trends": []
+    }
+  },
+  "pending_oneshot_short": null,
+  "completed_topics": [],
+  "run_count": 2,
+  "last_aspect_ratio": "16:9",
+  "last_run_utc": "2026-12-21T10:51:02.706642+00:00",
+  "style_queue": [
+    "what_if",
+    "what_would_you_do",
+    "fireship",
+    "vox",
+    "3b1b",
+    "dataviz",
+    "sysdesign",
+    "shorts_quiz",
+    "character_explainer"
+  ],
+  "round_robin_cycles": 1
+}

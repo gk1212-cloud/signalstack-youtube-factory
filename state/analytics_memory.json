@@ -1,0 +1,143 @@
+{
+  "niche_scores": {
+    "us_tech_ai": {
+      "runs": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "score": 1.25
+    },
+    "us_money_econ": {
+      "runs": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "score": 1.4
+    },
+    "inventions_history": {
+      "runs": 2,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "score": 1.2
+    },
+    "what_if_futures": {
+      "runs": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "score": 1.25
+    },
+    "dilemma_survival": {
+      "runs": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "score": 1.3
+    },
+    "math_cs_mysteries": {
+      "runs": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "score": 1.2
+    },
+    "us_maps_infra": {
+      "runs": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "score": 1.3
+    }
+  },
+  "style_scores": {
+    "3b1b": {
+      "runs": 0,
+      "score": 1.1
+    },
+    "fireship": {
+      "runs": 0,
+      "score": 1.2
+    },
+    "vox": {
+      "runs": 0,
+      "score": 1.25
+    },
+    "dataviz": {
+      "runs": 0,
+      "score": 1.15
+    },
+    "sysdesign": {
+      "runs": 0,
+      "score": 1.1
+    },
+    "shorts_quiz": {
+      "runs": 0,
+      "score": 1.15
+    },
+    "history_story": {
+      "runs": 2,
+      "score": 1.25
+    },
+    "what_if": {
+      "runs": 0,
+      "score": 1.25
+    },
+    "what_would_you_do": {
+      "runs": 0,
+      "score": 1.3
+    }
+  },
+  "hook_scores": {
+    "shock_stat": {
+      "runs": 0,
+      "score": 1.2
+    },
+    "contradiction": {
+      "runs": 0,
+      "score": 1.25
+    },
+    "stakes_countdown": {
+      "runs": 2,
+      "score": 1.3
+    },
+    "mystery_gap": {
+      "runs": 0,
+      "score": 1.2
+    }
+  },
+  "videos": [
+    {
+      "job_id": "the-steam-engine-that-built-modern-a-664a56_ep1",
+      "topic_id": "the-steam-engine-that-built-modern-a-664a56",
+      "title": "The Steam Engine That Built Modern America (Ep. 1)",
+      "niche": "inventions_history",
+      "style": "history_story",
+      "hook_formula": "stakes_countdown",
+      "aspect_ratio": "16:9",
+      "is_oneshot": false,
+      "part_number": 1,
+      "youtube_video_id": null,
+      "created_utc": "2026-12-21T10:37:54.011576+00:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "job_id": "the-steam-engine-that-built-modern-a-664a56_ep2",
+      "topic_id": "the-steam-engine-that-built-modern-a-664a56",
+      "title": "The Steam Engine That Built Modern America (Ep. 2)",
+      "niche": "inventions_history",
+      "style": "history_story",
+      "hook_formula": "stakes_countdown",
+      "aspect_ratio": "16:9",
+      "is_oneshot": false,
+      "part_number": 2,
+      "youtube_video_id": null,
+      "created_utc": "2026-12-21T10:51:02.706642+00:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    }
+  ]
+}

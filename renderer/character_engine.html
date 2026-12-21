@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: #0B1224;
+    font-family: "Liberation Sans", "DejaVu Sans", system-ui, sans-serif;
+    color: #F8FAFC;
+  }
+  #stage {
+    position: relative; width: 100vw; height: 100vh; overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 18%, rgba(56,189,248,0.22), transparent 45%),
+      radial-gradient(circle at 20% 35%, rgba(255,186,8,0.16), transparent 42%),
+      linear-gradient(180deg, #0E172E 0%, #172647 68%, #0E1525 100%);
+  }
+  #world {
+    position: absolute; inset: 0;
+    transform-origin: center center;
+  }
+  .top-hud {
+    position: absolute; top: 26px; left: 40px; right: 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 30;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 8px 18px; border-radius: 999px;
+    background: rgba(9,14,28,0.72);
+    border: 2px solid #FFBA08;
+    font-size: 16px; font-weight: 800; letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .pill-dot { width: 10px; height: 10px; border-radius: 50%; background: #FFBA08; }
+  .brand { font-size: 15px; font-weight: 800; letter-spacing: 0.14em; opacity: 0.72; }
+  .caption-bar {
+    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%);
+    padding: 10px 26px; border-radius: 16px;
+    background: rgba(6,10,20,0.82);
+    border: 1.5px solid rgba(255,255,255,0.15);
+    font-size: 23px; font-weight: 900; text-align: center;
+    max-width: 86%; white-space: nowrap;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.5);
+    z-index: 35;
+  }
+  .cap-speaker {
+    display: inline-block; margin-right: 10px;
+    padding: 2px 10px; border-radius: 8px;
+    font-size: 15px; font-weight: 900; text-transform: uppercase;
+    color: #0B1224; vertical-align: middle;
+  }
+  .w { opacity: 0.48; margin: 0 3px; }
+  .w.past { opacity: 0.94; color: #FFFFFF; }
+  .w.active { opacity: 1; color: #FFBA08; }
+  .progress-track {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 7px;
+    background: rgba(255,255,255,0.12); z-index: 40;
+  }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, #38BDF8, #FFBA08); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="world">
+    <svg id="scene-svg" viewBox="0 0 1280 720" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"></svg>
+  </div>
+  <div class="top-hud">
+    <div class="pill"><span class="pill-dot"></span><span id="badge-text">CHARACTER EXPLAINER</span></div>
+    <div class="brand" id="brand-text">SIGNALSTACK • CAST EDITION</div>
+  </div>
+  <div class="caption-bar" id="captions"></div>
+  <div class="progress-track"><div class="progress-fill" id="progress"></div></div>
+</div>
+
+<script>
+const CAST = {
+  alex: {
+    name: "ALEX", role: "HOST", tagColor: "#FFBA08",
+    skin: "#F4C29F", hair: "#2B1E1A", shirt: "#FFBA08", inner: "#1E293B",
+    pants: "#1E3A5F", shoe: "#0F172A", glasses: true, labcoat: false, tie: false,
+    hairStyle: "quiff"
+  },
+  sam: {
+    name: "SAM", role: "SKEPTIC", tagColor: "#38BDF8",
+    skin: "#E5A982", hair: "#3B2820", shirt: "#0EA5E9", inner: "#0C4A6E",
+    pants: "#334155", shoe: "#F8FAFC", glasses: false, labcoat: false, tie: false,
+    hairStyle: "curly"
+  },
+  maya: {
+    name: "DR. MAYA", role: "ENGINEER", tagColor: "#34D399",
+    skin: "#C68B59", hair: "#1C1414", shirt: "#F8FAFC", inner: "#10B981",
+    pants: "#1F2937", shoe: "#0F172A", glasses: true, labcoat: true, tie: false,
+    hairStyle: "bun"
+  },
+  exec: {
+    name: "EXEC", role: "WALL ST.", tagColor: "#F87171",
+    skin: "#F0C3A4", hair: "#475569", shirt: "#1E293B", inner: "#FFFFFF",
+    pants: "#0F172A", shoe: "#020617", glasses: false, labcoat: false, tie: true,
+    hairStyle: "sidepart"
+  }
+};
+
+let SHOW = null;
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function easeOut(x) {
+  const c = Math.max(0, Math.min(1, x));
+  return 1 - Math.pow(1 - c, 3);
+}
+
+window.initShow = function(data) {
+  SHOW = data;
+  if (data.brand) document.getElementById("brand-text").textContent = data.brand;
+  const isVert = data.aspect_ratio === "9:16";
+  const svg = document.getElementById("scene-svg");
+  svg.setAttribute("viewBox", isVert ? "0 0 720 1280" : "0 0 1280 720");
+  if (isVert) {
+    document.querySelector(".top-hud").style.left = "28px";
+    document.querySelector(".top-hud").style.right = "28px";
+    document.getElementById("brand-text").style.display = "none";
+    document.getElementById("captions").style.fontSize = "22px";
+    document.getElementById("captions").style.bottom = "44px";
+    document.getElementById("captions").style.maxWidth = "92%";
+    document.getElementById("captions").style.whiteSpace = "normal";
+  }
+  const st = data.style_config || {};
+  if (st.bg_primary && st.bg_secondary) {
+    const acc = st.accent || "#FFBA08";
+    const acc2 = st.accent_2 || "#38BDF8";
+    document.getElementById("stage").style.background =
+      `radial-gradient(circle at 50% 18%, ${acc2}33, transparent 45%),` +
+      `radial-gradient(circle at 20% 35%, ${acc}28, transparent 42%),` +
+      `linear-gradient(180deg, ${st.bg_primary} 0%, ${st.bg_secondary} 68%, ${st.bg_primary} 100%)`;
+  }
+  return true;
+};
+
+function drawMouth(mouthOpen, mood) {
+  if (mouthOpen > 0.55) {
+    return `<ellipse cx="0" cy="20" rx="${8 + mouthOpen*4}" ry="${6 + mouthOpen*5}" fill="#7F1D1D" stroke="#2B1E1A" stroke-width="2"/>
+            <rect x="-5" y="16" width="10" height="3.2" rx="1.5" fill="#FFFFFF"/>`;
+  }
+  if (mouthOpen > 0.22) {
+    return `<ellipse cx="0" cy="20" rx="8" ry="4.5" fill="#7F1D1D" stroke="#2B1E1A" stroke-width="2"/>`;
+  }
+  if (mood === "shocked" || mood === "worried") {
+    return `<ellipse cx="0" cy="21" rx="5.5" ry="6.5" fill="#7F1D1D" stroke="#2B1E1A" stroke-width="2"/>`;
+  }
+  if (mood === "happy" || mood === "smug") {
+    return `<path d="M-10,17 Q0,28 10,17" fill="none" stroke="#2B1E1A" stroke-width="3.2" stroke-linecap="round"/>`;
+  }
+  if (mood === "curious") {
+    return `<path d="M-8,20 Q0,17 9,21" fill="none" stroke="#2B1E1A" stroke-width="3" stroke-linecap="round"/>`;
+  }
+  return `<path d="M-9,19 Q0,24 9,19" fill="none" stroke="#2B1E1A" stroke-width="3" stroke-linecap="round"/>`;
+}
+
+function drawBrows(mood) {
+  if (mood === "shocked") {
+    return `<path d="M-21,-18 Q-12,-28 -4,-20" fill="none" stroke="#2B1E1A" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M4,-20 Q12,-28 21,-18" fill="none" stroke="#2B1E1A" stroke-width="3.5" stroke-linecap="round"/>`;
+  }
+  if (mood === "curious") {
+    return `<path d="M-21,-15 Q-12,-20 -5,-15" fill="none" stroke="#2B1E1A" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M5,-19 Q13,-27 21,-17" fill="none" stroke="#2B1E1A" stroke-width="3.5" stroke-linecap="round"/>`;
+  }
+  if (mood === "worried") {
+    return `<path d="M-21,-13 Q-12,-17 -5,-22" fill="none" stroke="#2B1E1A" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M5,-22 Q12,-17 21,-13" fill="none" stroke="#2B1E1A" stroke-width="3.5" stroke-linecap="round"/>`;
+  }
+  return `<path d="M-20,-17 Q-12,-21 -5,-17" fill="none" stroke="#2B1E1A" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M5,-17 Q12,-21 20,-17" fill="none" stroke="#2B1E1A" stroke-width="3.5" stroke-linecap="round"/>`;
+}
+
+function drawHair(c) {
+  if (c.hairStyle === "bun") {
+    return `<circle cx="-30" cy="-32" r="16" fill="${c.hair}"/>
+            <path d="M-40,-6 Q-40,-46 0,-46 Q40,-46 40,-6 Q26,-26 -6,-26 Q-28,-26 -40,-6 Z" fill="${c.hair}"/>`;
+  }
+  if (c.hairStyle === "curly") {
+    return `<g fill="${c.hair}">
+      <circle cx="-26" cy="-28" r="15"/><circle cx="-10" cy="-38" r="17"/>
+      <circle cx="10" cy="-37" r="17"/><circle cx="26" cy="-27" r="14"/>
+      <circle cx="0" cy="-28" r="14"/>
+    </g>`;
+  }
+  if (c.hairStyle === "sidepart") {
+    return `<path d="M-38,-6 Q-38,-44 2,-44 Q38,-44 38,-10 Q24,-22 4,-24 Q-16,-24 -38,-6 Z" fill="${c.hair}"/>`;
+  }
+  return `<path d="M-39,-4 Q-40,-44 -2,-46 Q30,-48 41,-22 L28,-18 Q18,-30 -10,-28 Q-28,-26 -39,-4 Z" fill="${c.hair}"/>`;
+}
+
+function drawReaction(reaction, t, facing) {
+  if (!reaction) return "";
+  const bob = Math.sin(t * 7) * 5;
+  const rx = facing > 0 ? 58 : -58;
+  if (reaction === "question") {
+    return `<g transform="translate(${rx},${-205 + bob})">
+      <circle r="22" fill="#38BDF8" stroke="#0B1224" stroke-width="3"/>
+      <text y="9" text-anchor="middle" font-size="28" font-weight="900" fill="#0B1224">?</text>
+    </g>`;
+  }
+  if (reaction === "alert") {
+    return `<g transform="translate(${rx},${-208 + bob})">
+      <circle r="22" fill="#EF4444" stroke="#0B1224" stroke-width="3"/>
+      <text y="9" text-anchor="middle" font-size="30" font-weight="900" fill="#FFFFFF">!</text>
+    </g>`;
+  }
+  if (reaction === "idea") {
+    return `<g transform="translate(${rx},${-210 + bob})">
+      <circle r="24" fill="#FFBA08" stroke="#0B1224" stroke-width="3"/>
+      <circle cy="-3" r="9" fill="#FFFFFF"/>
+      <rect x="-4" y="6" width="8" height="6" rx="2" fill="#1E293B"/>
+      <line x1="0" y1="-34" x2="0" y2="-26" stroke="#FFBA08" stroke-width="4" stroke-linecap="round"/>
+      <line x1="-26" y1="-22" x2="-20" y2="-16" stroke="#FFBA08" stroke-width="4" stroke-linecap="round"/>
+      <line x1="26" y1="-22" x2="20" y2="-16" stroke="#FFBA08" stroke-width="4" stroke-linecap="round"/>
+    </g>`;
+  }
+  if (reaction === "sweat") {
+    return `<g transform="translate(${rx},${-176 + (t*40)%14})">
+      <path d="M0,-12 Q10,4 0,12 Q-10,4 0,-12 Z" fill="#38BDF8" stroke="#0B1224" stroke-width="2"/>
+    </g>`;
+  }
+  return "";
+}
+
+function drawCharacter(opts) {
+  const { id, x, y, scale, facing, gesture, mood, talking, mouthOpen, blink, walkPhase, reaction, globalT, isActive } = opts;
+  const c = CAST[id] || CAST.alex;
+  const breathe = Math.sin(globalT * 2.8 + x * 0.02) * 3.5;
+  const talkBob = talking ? Math.abs(Math.sin(globalT * 14)) * -7 : 0;
+  const activeScale = scale * (isActive ? 1.06 : 0.96);
+  const legSwing = Math.sin(walkPhase) * 18;
+  const armWave = Math.sin(globalT * (talking ? 8 : 2.5)) * 10;
+
+  let leftArmRot = 18;
+  let rightArmRot = -18;
+  if (gesture === "point_board") {
+    leftArmRot = 22;
+    rightArmRot = -128 + armWave * 0.5;
+  } else if (gesture === "wave") {
+    leftArmRot = 20;
+    rightArmRot = -148 + Math.sin(globalT * 10) * 18;
+  } else if (gesture === "shrug") {
+    leftArmRot = 65 + armWave * 0.3;
+    rightArmRot = -65 - armWave * 0.3;
+  } else if (gesture === "panic") {
+    leftArmRot = 135 + Math.sin(globalT * 16) * 14;
+    rightArmRot = -135 - Math.sin(globalT * 16) * 14;
+  } else if (gesture === "explain") {
+    leftArmRot = 42 + armWave * 0.6;
+    rightArmRot = -68 - armWave * 0.8;
+  }
+
+  const eyeScaleY = blink ? 0.12 : (mood === "shocked" ? 1.25 : 1.0);
+  const dimOpacity = isActive ? 1.0 : 0.88;
+
+  return `
+  <g transform="translate(${x.toFixed(1)}, ${(y + talkBob).toFixed(1)}) scale(${activeScale.toFixed(3)})" opacity="${dimOpacity}">
+    <!-- Ground shadow -->
+    <ellipse cx="0" cy="4" rx="54" ry="12" fill="rgba(0,0,0,0.38)"/>
+    ${isActive ? `<ellipse cx="0" cy="4" rx="68" ry="16" fill="none" stroke="${c.tagColor}" stroke-width="3" opacity="0.55"/>` : ""}
+
+    <g transform="scale(${facing}, 1)">
+      <!-- Legs -->
+      <g transform="translate(-16, -68) rotate(${legSwing.toFixed(1)})">
+        <rect x="-10" y="0" width="20" height="62" rx="10" fill="${c.pants}" stroke="#0B1224" stroke-width="3"/>
+        <ellipse cx="5" cy="64" rx="18" ry="9" fill="${c.shoe}" stroke="#0B1224" stroke-width="2.5"/>
+      </g>
+      <g transform="translate(16, -68) rotate(${(-legSwing).toFixed(1)})">
+        <rect x="-10" y="0" width="20" height="62" rx="10" fill="${c.pants}" stroke="#0B1224" stroke-width="3"/>
+        <ellipse cx="5" cy="64" rx="18" ry="9" fill="${c.shoe}" stroke="#0B1224" stroke-width="2.5"/>
+      </g>
+
+      <!-- Back Arm -->
+      <g transform="translate(-38, ${( -138 + breathe).toFixed(1)}) rotate(${leftArmRot.toFixed(1)})">
+        <rect x="-9" y="0" width="18" height="66" rx="9" fill="${c.shirt}" stroke="#0B1224" stroke-width="3"/>
+        <circle cx="0" cy="68" r="10" fill="${c.skin}" stroke="#0B1224" stroke-width="2.5"/>
+      </g>
+
+      <!-- Torso -->
+      <g transform="translate(0, ${breathe.toFixed(1)})">
+        <rect x="-42" y="-148" width="84" height="90" rx="26" fill="${c.shirt}" stroke="#0B1224" stroke-width="3.5"/>
+        <!-- Inner shirt / V-neck / Tie / Labcoat -->
+        <path d="M-16,-148 L0,-112 L16,-148 Z" fill="${c.inner}"/>
+        ${c.tie ? `<path d="M0,-138 L-7,-92 L0,-82 L7,-92 Z" fill="#EF4444" stroke="#0B1224" stroke-width="2"/>` : ""}
+        ${c.labcoat ? `<line x1="0" y1="-112" x2="0" y2="-58" stroke="#CBD5E1" stroke-width="3"/>
+                       <rect x="14" y="-108" width="16" height="10" rx="3" fill="#10B981"/>` : ""}
+        <rect x="-24" y="-66" width="48" height="10" rx="4" fill="rgba(0,0,0,0.22)"/>
+      </g>
+
+      <!-- Front Arm -->
+      <g transform="translate(38, ${(-138 + breathe).toFixed(1)}) rotate(${rightArmRot.toFixed(1)})">
+        <rect x="-9" y="0" width="18" height="66" rx="9" fill="${c.shirt}" stroke="#0B1224" stroke-width="3"/>
+        <circle cx="0" cy="68" r="10" fill="${c.skin}" stroke="#0B1224" stroke-width="2.5"/>
+      </g>
+
+      <!-- Head -->
+      <g transform="translate(0, ${(-186 + breathe * 1.15).toFixed(1)})">
+        <rect x="-10" y="28" width="20" height="16" rx="6" fill="${c.skin}"/>
+        <circle cx="-36" cy="4" r="9" fill="${c.skin}" stroke="#0B1224" stroke-width="2.5"/>
+        <circle cx="36" cy="4" r="9" fill="${c.skin}" stroke="#0B1224" stroke-width="2.5"/>
+        <circle cx="0" cy="0" r="39" fill="${c.skin}" stroke="#0B1224" stroke-width="3.5"/>
+        ${drawHair(c)}
+        <!-- Cheeks -->
+        <circle cx="-22" cy="11" r="6" fill="rgba(239,68,68,0.18)"/>
+        <circle cx="22" cy="11" r="6" fill="rgba(239,68,68,0.18)"/>
+        <!-- Eyes -->
+        <g transform="translate(-13, -3) scale(1, ${eyeScaleY})">
+          <ellipse rx="6" ry="7.5" fill="#FFFFFF" stroke="#0B1224" stroke-width="2"/>
+          <circle cx="1.8" cy="0.5" r="3.4" fill="#0B1224"/>
+          <circle cx="2.8" cy="-1.2" r="1.2" fill="#FFFFFF"/>
+        </g>
+        <g transform="translate(13, -3) scale(1, ${eyeScaleY})">
+          <ellipse rx="6" ry="7.5" fill="#FFFFFF" stroke="#0B1224" stroke-width="2"/>
+          <circle cx="1.8" cy="0.5" r="3.4" fill="#0B1224"/>
+          <circle cx="2.8" cy="-1.2" r="1.2" fill="#FFFFFF"/>
+        </g>
+        ${c.glasses ? `
+          <rect x="-25" y="-12" width="22" height="18" rx="6" fill="rgba(56,189,248,0.12)" stroke="#0B1224" stroke-width="3"/>
+          <rect x="3" y="-12" width="22" height="18" rx="6" fill="rgba(56,189,248,0.12)" stroke="#0B1224" stroke-width="3"/>
+          <line x1="-3" y1="-4" x2="3" y2="-4" stroke="#0B1224" stroke-width="3"/>` : ""}
+        ${drawBrows(mood)}
+        ${drawMouth(mouthOpen, mood)}
+      </g>
+    </g>
+
+    ${drawReaction(reaction, globalT, facing)}
+
+    <!-- Nameplate pill under feet -->
+    <g transform="translate(0, 26)">
+      <rect x="-46" y="-12" width="92" height="22" rx="11" fill="${c.tagColor}" stroke="#0B1224" stroke-width="2"/>
+      <text y="3" text-anchor="middle" font-size="12" font-weight="900" fill="#0B1224" letter-spacing="0.06em">${c.name}</text>
+    </g>
+  </g>`;
+}
+
+function drawStageBoard(board, localT, globalT, isVert) {
+  if (!board) return "";
+  const title = esc(board.title || "LIVE VISUAL");
+  let inner = "";
+
+  if (board.type === "flooded_mine") {
+    const waterH = 95 + Math.sin(globalT * 2.4) * 8;
+    inner = `
+      <rect x="36" y="72" width="448" height="214" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+      <rect x="76" y="102" width="120" height="184" fill="#1E293B"/>
+      <rect x="76" y="${286 - waterH}" width="120" height="${waterH}" fill="rgba(56,189,248,0.68)"/>
+      <text x="136" y="${275 - waterH}" text-anchor="middle" fill="#38BDF8" font-size="14" font-weight="900">FLOODED!</text>
+      <circle cx="348" cy="166" r="56" fill="none" stroke="#FFBA08" stroke-width="4" stroke-dasharray="10 8" stroke-dashoffset="${-globalT*28}"/>
+      <text x="348" y="164" text-anchor="middle" fill="#FFBA08" font-size="38" font-weight="900">98%</text>
+      <text x="348" y="188" text-anchor="middle" fill="#E2E8F0" font-size="13" font-weight="800">HEAT WASTED</text>
+      <text x="348" y="254" text-anchor="middle" fill="#94A3B8" font-size="14" font-weight="700">1712 Newcomen Pump</text>`;
+  } else if (board.type === "steam_piston") {
+    const px = 115 + Math.sin(globalT * 4.5) * 44;
+    const psi = Math.round(160 + Math.sin(globalT * 4.5) * 90);
+    const angle = globalT * 145;
+    inner = `
+      <rect x="36" y="72" width="448" height="214" rx="12" fill="#0B1324" stroke="#FFBA08" stroke-width="2"/>
+      <rect x="64" y="128" width="180" height="84" rx="12" fill="#1E293B" stroke="#FFBA08" stroke-width="3.5"/>
+      <rect x="70" y="134" width="${Math.max(18, px - 68)}" height="72" rx="6" fill="rgba(56,189,248,0.45)"/>
+      <rect x="${px}" y="134" width="26" height="72" rx="4" fill="#FFBA08"/>
+      <line x1="${px+26}" y1="170" x2="368" y2="${170 + Math.sin(globalT*4.5)*34}" stroke="#F8FAFC" stroke-width="9" stroke-linecap="round"/>
+      <g transform="translate(382,170) rotate(${angle.toFixed(1)})">
+        <circle r="60" fill="none" stroke="#34D399" stroke-width="10"/>
+        <circle r="15" fill="#FFBA08"/>
+        <line x1="-60" y1="0" x2="60" y2="0" stroke="#34D399" stroke-width="6"/>
+        <line x1="0" y1="-60" x2="0" y2="60" stroke="#34D399" stroke-width="6"/>
+      </g>
+      <text x="154" y="110" text-anchor="middle" fill="#38BDF8" font-size="18" font-weight="900">1,600× STEAM EXPANSION</text>
+      <text x="154" y="250" text-anchor="middle" fill="#FFBA08" font-size="22" font-weight="900">PRESSURE: ${psi} PSI</text>`;
+  } else if (board.type === "hook_stat") {
+    const pulse = 62 + Math.sin(globalT * 4) * 5;
+    inner = `
+      <rect x="36" y="72" width="448" height="214" rx="12" fill="#0F172A" stroke="#FFBA08" stroke-width="2.5"/>
+      <circle cx="260" cy="158" r="${pulse.toFixed(1)}" fill="none" stroke="#38BDF8" stroke-width="3" opacity="0.4"/>
+      <text x="260" y="168" text-anchor="middle" fill="#FFBA08" font-size="56" font-weight="900">${esc(board.stat_value || "98%")}</text>
+      <text x="260" y="206" text-anchor="middle" fill="#38BDF8" font-size="18" font-weight="900" letter-spacing="0.06em">${esc(board.stat_label || "")}</text>
+      <text x="260" y="254" text-anchor="middle" fill="#E2E8F0" font-size="16" font-weight="700">${esc(board.sub_text || "")}</text>`;
+  } else if (board.type === "timeline" && board.timeline) {
+    inner = `<rect x="36" y="72" width="448" height="214" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2"/>` +
+      board.timeline.slice(0, 4).map((it, i) => {
+        const y = 104 + i * 47;
+        const a = easeOut((localT - i * 0.25) / 0.45);
+        return `<g opacity="${a.toFixed(2)}">
+          <rect x="54" y="${y - 20}" width="412" height="36" rx="8" fill="rgba(255,255,255,0.06)"/>
+          <rect x="54" y="${y - 20}" width="6" height="36" rx="3" fill="#FFBA08"/>
+          <text x="72" y="${y + 4}" fill="#FFBA08" font-size="14" font-weight="900">${esc(it.year)}</text>
+          <text x="164" y="${y + 4}" fill="#F8FAFC" font-size="14" font-weight="700">${esc(String(it.event || "").slice(0, 34))}</text>
+        </g>`;
+      }).join("");
+  } else if (board.type === "choices" && board.choices) {
+    inner = `<rect x="36" y="72" width="448" height="214" rx="12" fill="#0F172A" stroke="#EF4444" stroke-width="2.5"/>` +
+      board.choices.slice(0, 3).map((ch, i) => {
+        const y = 96 + i * 62;
+        const risk = String(ch.risk || "").toUpperCase();
+        const col = risk.includes("WINNER") ? "#22C55E" : risk.includes("ELIMINATED") ? "#EF4444" : "#FFBA08";
+        return `<g>
+          <rect x="54" y="${y - 10}" width="412" height="50" rx="11" fill="rgba(255,255,255,0.07)" stroke="${col}" stroke-width="2.5"/>
+          <rect x="64" y="${y - 2}" width="34" height="34" rx="8" fill="${col}"/>
+          <text x="81" y="${y + 21}" text-anchor="middle" fill="#0B1224" font-size="20" font-weight="900">${esc(ch.id)}</text>
+          <text x="112" y="${y + 12}" fill="#FFFFFF" font-size="16" font-weight="900">${esc(String(ch.label || "").slice(0, 26))}</text>
+          <text x="112" y="${y + 30}" fill="#CBD5E1" font-size="12" font-weight="700">${esc(String(ch.risk || "").slice(0, 36))}</text>
+        </g>`;
+      }).join("");
+  } else if (board.type === "code_terminal" && board.code_lines) {
+    const vis = Math.max(1, Math.ceil(easeOut(localT / 1.8) * board.code_lines.length));
+    inner = `<rect x="36" y="72" width="448" height="214" rx="12" fill="#05080F" stroke="#58A6FF" stroke-width="2"/>
+      <circle cx="58" cy="92" r="5" fill="#EF4444"/><circle cx="74" cy="92" r="5" fill="#F59E0B"/><circle cx="90" cy="92" r="5" fill="#22C55E"/>` +
+      board.code_lines.slice(0, vis).map((ln, i) =>
+        `<text x="54" y="${128 + i * 32}" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="${i === vis - 1 ? '#FFBA08' : '#E2E8F0'}">${esc(String(ln).slice(0, 42))}</text>`
+      ).join("");
+  } else if (board.type === "diagram_flow" && board.nodes) {
+    const nodes = board.nodes.slice(0, 5);
+    const cols = nodes.length;
+    const nw = Math.min(110, Math.floor((420 - (cols - 1) * 14) / cols));
+    inner = `<rect x="36" y="72" width="448" height="214" rx="12" fill="#0F172A" stroke="#38BDF8" stroke-width="2"/>` +
+      nodes.map((nd, i) => {
+        const x = 50 + i * (nw + 14);
+        const a = easeOut((localT - i * 0.25) / 0.45);
+        const arrow = i < cols - 1 ? `<text x="${x + nw + 7}" y="185" text-anchor="middle" fill="#FFBA08" font-size="18" font-weight="900">→</text>` : "";
+        return `<g opacity="${a.toFixed(2)}">
+          <rect x="${x}" y="138" width="${nw}" height="82" rx="12" fill="rgba(56,189,248,0.16)" stroke="#38BDF8" stroke-width="2"/>
+          <text x="${x + nw / 2}" y="182" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="900">${esc(String(nd).slice(0, 12))}</text>
+        </g>${arrow}`;
+      }).join("");
+  } else if (board.type === "impact_bars") {
+    const p = easeOut(localT / 1.4);
+    const palette = ["#34D399", "#FFBA08", "#38BDF8", "#A78BFA"];
+    const bars = (board.bars && board.bars.length) ? board.bars.slice(0, 4) : [
+      { label: "Watt Fuel Saved", value: 75, display: "75%" },
+      { label: "Rail Speed Jump", value: 88, display: "88%" },
+      { label: "US Grid Still Steam", value: 45, display: "45%" }
+    ];
+    const gap = bars.length === 4 ? 46 : 58;
+    inner = `<rect x="36" y="72" width="448" height="214" rx="12" fill="#0F172A" stroke="#334155" stroke-width="2"/>` +
+      bars.map((b, i) => {
+        const y = 104 + i * gap;
+        const val = Math.max(4, Math.min(100, Number(b.value || 50)));
+        const w = (val / 100) * 320 * p;
+        const col = palette[i % palette.length];
+        const disp = b.display || `${Math.round(val * p)}%`;
+        return `<text x="60" y="${y}" fill="#E2E8F0" font-size="15" font-weight="800">${esc(b.label)}</text>
+                <rect x="60" y="${y+8}" width="320" height="20" rx="10" fill="#1E293B"/>
+                <rect x="60" y="${y+8}" width="${Math.max(10,w).toFixed(1)}" height="20" rx="10" fill="${col}"/>
+                <text x="394" y="${y+23}" fill="${col}" font-size="16" font-weight="900">${esc(disp)}</text>`;
+      }).join("");
+  } else {
+    inner = `
+      <rect x="36" y="72" width="448" height="214" rx="12" fill="#0F172A" stroke="#FFBA08" stroke-width="3"/>
+      <text x="260" y="150" text-anchor="middle" fill="#FFBA08" font-size="34" font-weight="900">${esc(board.headline || "NEXT: EPISODE 2")}</text>
+      <text x="260" y="200" text-anchor="middle" fill="#38BDF8" font-size="22" font-weight="900">${esc(board.subline || "SUBSCRIBE FOR MORE")}</text>`;
+  }
+
+  const tx = isVert ? 100 : 380;
+  const ty = isVert ? 132 : 96;
+  const sc = isVert ? 1.0 : 1.0;
+  return `
+  <g transform="translate(${tx}, ${ty}) scale(${sc})">
+    <rect x="0" y="0" width="520" height="314" rx="22" fill="#111B33" stroke="#38BDF8" stroke-width="3.5"/>
+    <rect x="20" y="18" width="480" height="40" rx="10" fill="rgba(56,189,248,0.16)"/>
+    <text x="260" y="45" text-anchor="middle" fill="#38BDF8" font-size="18" font-weight="900" letter-spacing="0.06em">${title}</text>
+    ${inner}
+    <line x1="80" y1="314" x2="60" y2="${isVert ? 360 : 395}" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
+    <line x1="440" y1="314" x2="460" y2="${isVert ? 360 : 395}" stroke="#475569" stroke-width="10" stroke-linecap="round"/>
+  </g>`;
+}
+
+function drawSpeechBubble(text, speakerX, speakerColor, enterP, isVert) {
+  if (!text) return "";
+  const W = isVert ? 720 : 1280;
+  const isLeft = speakerX < W / 2;
+  const bw = isVert ? 316 : 312;
+  const bx = isVert ? (isLeft ? 30 : W - 30 - bw) : (isLeft ? 42 : W - 42 - bw);
+  const tailX = isLeft ? Math.max(bx + 44, Math.min(bx + 220, speakerX)) : Math.max(bx + 90, Math.min(bx + bw - 44, speakerX));
+  const words = text.split(/\s+/).filter(Boolean);
+  let l1 = "", l2 = "";
+  let onSecond = false;
+  for (const w of words) {
+    if (!onSecond && (l1 + " " + w).trim().length <= 22) {
+      l1 = (l1 + " " + w).trim();
+    } else {
+      onSecond = true;
+      if ((l2 + " " + w).trim().length <= 26) l2 = (l2 + " " + w).trim();
+      else break;
+    }
+  }
+  const hasL2 = l2.length > 0;
+  const bh = hasL2 ? 84 : 62;
+  const by = isVert ? 548 : 148;
+  return `
+  <g transform="translate(0, ${((1 - enterP) * -14).toFixed(1)})" opacity="${enterP.toFixed(3)}">
+    <rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="20" fill="#FFFFFF" stroke="${speakerColor}" stroke-width="4"/>
+    <polygon points="${tailX-14},${by+bh-1} ${tailX+14},${by+bh-1} ${tailX},${by+bh+30}" fill="#FFFFFF" stroke="${speakerColor}" stroke-width="4"/>
+    <rect x="${bx+4}" y="${by+bh-12}" width="${bw-8}" height="14" fill="#FFFFFF"/>
+    <text x="${bx + bw/2}" y="${by + (hasL2 ? 36 : 39)}" text-anchor="middle" fill="#0B1224" font-size="20" font-weight="900">${esc(l1)}</text>
+    ${hasL2 ? `<text x="${bx + bw/2}" y="${by + 64}" text-anchor="middle" fill="#0B1224" font-size="20" font-weight="900">${esc(l2)}</text>` : ""}
+  </g>`;
+}
+
+window.renderCharacterFrame = function(sceneIdx, localT, sceneDur, globalT, totalDur, wordTimings) {
+  const sc = SHOW.scenes[sceneIdx];
+  const isVert = SHOW.aspect_ratio === "9:16";
+  const enter = easeOut(localT / 0.55);
+  document.getElementById("badge-text").textContent = sc.badge || "CHARACTER EXPLAINER";
+  document.getElementById("progress").style.width = `${Math.min(100, (globalT / Math.max(0.1, totalDur)) * 100).toFixed(2)}%`;
+
+  let activeIdx = -1;
+  let speaking = false;
+  let mouthOpen = 0;
+  if (wordTimings && wordTimings.length) {
+    for (let i = 0; i < wordTimings.length; i++) {
+      if (localT >= wordTimings[i].start && localT <= wordTimings[i].end + 0.08) {
+        activeIdx = i;
+        speaking = true;
+        mouthOpen = 0.28 + Math.abs(Math.sin((localT - wordTimings[i].start) * 28)) * 0.72;
+        break;
+      }
+      if (localT > wordTimings[i].end) activeIdx = i;
+    }
+  }
+
+  const W = isVert ? 720 : 1280;
+  const floorY = isVert ? 980 : 565;
+  const charY = isVert ? 1008 : 590;
+  const charScaleDefault = isVert ? 1.02 : 1.05;
+
+  const activeCast = sc.cast.find(ch => ch.id === sc.speaker) || sc.cast[0];
+  const camX = (W / 2 - activeCast.x) * (isVert ? 0.03 : 0.06) * enter;
+  const camScale = 1.0 + 0.025 * Math.sin((localT / Math.max(1, sceneDur)) * Math.PI);
+  document.getElementById("world").style.transform = `translate(${camX.toFixed(1)}px, 0px) scale(${camScale.toFixed(4)})`;
+
+  let svg = isVert
+    ? `<polygon points="0,${floorY} 720,${floorY} 720,1280 0,1280" fill="#101B33"/>
+       <line x1="0" y1="${floorY}" x2="720" y2="${floorY}" stroke="rgba(56,189,248,0.38)" stroke-width="3"/>
+       <polygon points="180,0 20,${floorY} 340,${floorY}" fill="rgba(255,186,8,0.06)"/>
+       <polygon points="540,0 380,${floorY} 700,${floorY}" fill="rgba(56,189,248,0.06)"/>`
+    : `<polygon points="0,${floorY} 1280,${floorY} 1280,720 0,720" fill="#101B33"/>
+       <line x1="0" y1="${floorY}" x2="1280" y2="${floorY}" stroke="rgba(56,189,248,0.38)" stroke-width="3"/>
+       <polygon points="220,0 40,580 390,580" fill="rgba(255,186,8,0.06)"/>
+       <polygon points="640,0 370,580 910,580" fill="rgba(56,189,248,0.06)"/>
+       <polygon points="1060,0 880,580 1240,580" fill="rgba(52,211,153,0.06)"/>
+       <circle cx="112" cy="180" r="68" fill="none" stroke="rgba(255,186,8,0.12)" stroke-width="10"/>
+       <circle cx="1165" cy="195" r="84" fill="none" stroke="rgba(56,189,248,0.10)" stroke-width="12"/>`;
+
+  svg += drawStageBoard(sc.board, localT, globalT, isVert);
+
+  for (const ch of sc.cast) {
+    const startX = ch.enterFrom === "left" ? ch.x - 160 : ch.enterFrom === "right" ? ch.x + 160 : ch.x;
+    const curX = startX + (ch.x - startX) * enter;
+    const walking = localT < 0.55 && ch.enterFrom ? localT * 18 : 0;
+    const isSpeaker = ch.id === sc.speaker;
+    const blink = ((globalT + (ch.x * 0.013)) % 3.4) > 3.24;
+
+    svg += drawCharacter({
+      id: ch.id,
+      x: curX,
+      y: charY,
+      scale: ch.scale || charScaleDefault,
+      facing: ch.facing || 1,
+      gesture: ch.gesture || (isSpeaker ? "explain" : "idle"),
+      mood: ch.mood || "neutral",
+      talking: isSpeaker && speaking,
+      mouthOpen: isSpeaker ? mouthOpen : 0,
+      blink,
+      walkPhase: walking,
+      reaction: ch.reaction || null,
+      globalT,
+      isActive: isSpeaker
+    });
+  }
+
+  if (sc.bubble) {
+    const spColor = (CAST[sc.speaker] || CAST.alex).tagColor;
+    svg += drawSpeechBubble(sc.bubble, activeCast.x, spColor, easeOut((localT - 0.12) / 0.35), isVert);
+  }
+
+  document.getElementById("scene-svg").innerHTML = svg;
+
+  const capEl = document.getElementById("captions");
+  const spMeta = CAST[sc.speaker] || CAST.alex;
+  if (wordTimings && wordTimings.length) {
+    const chunkSize = isVert ? 5 : 8;
+    const base = Math.max(0, Math.floor(Math.max(0, activeIdx) / chunkSize) * chunkSize);
+    const slice = wordTimings.slice(base, base + chunkSize);
+    capEl.innerHTML = `<span class="cap-speaker" style="background:${spMeta.tagColor}">${spMeta.name}</span>` +
+      slice.map((w, j) => {
+        const idx = base + j;
+        const cls = idx === activeIdx ? "w active" : idx < activeIdx ? "w past" : "w";
+        return `<span class="${cls}">${esc(w.word)}</span>`;
+      }).join("");
+    capEl.style.display = "block";
+  }
+};
+</script>
+</body>
+</html>
