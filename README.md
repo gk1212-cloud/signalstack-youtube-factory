@@ -6,8 +6,8 @@ Two **completely separate, autonomous pipelines** running free on **GitHub Actio
 
 | Track | Workflow | Format | Parts / Series | Schedule | State Memory | Output Folder |
 |---|---|---|---|---|---|---|
-| **Long-Form Video** | [longform_video_factory.yml](.github/workflows/longform_video_factory.yml) | `16:9` (`1280×720`) | **5 Parts** (exceeds 4 parts! Deep 8-scene episodes) | Daily **`16:30 UTC`** (`11:30 AM EST` / `10:00 PM IST`) | `state/longform_state.json` | `output/longform/` |
-| **Shorts Series** | [shorts_factory.yml](.github/workflows/shorts_factory.yml) | `9:16` (`720×1280`) | **3 Parts** (punchy part-by-part vertical scripted series) | Daily **`14:00 UTC`** (`9:00 AM EST` / `7:30 PM IST`) | `state/shorts_state.json` | `output/shorts/` |
+| **Long-Form Video** | [longform_video_factory.yml](.github/workflows/longform_video_factory.yml) | `16:9` (`1280×720`) | **5 Parts** (exceeds 4 parts! Deep 8-scene episodes) | Daily **`22:45 UTC`** (`5:45 PM EST` / `2:45 PM PST` / `4:15 AM IST`) | `state/longform_state.json` | `output/longform/` |
+| **Shorts Series** | [shorts_factory.yml](.github/workflows/shorts_factory.yml) | `9:16` (`720×1280`) | **3 Parts** (punchy part-by-part vertical scripted series) | Daily **`19:30 UTC`** (`2:30 PM EST` / `11:30 AM PST` / `1:00 AM IST`) | `state/shorts_state.json` | `output/shorts/` |
 
 **Cross-Track Topic Isolation:** Each track reads the other track's state file read-only and excludes its active & completed topics — so **Long-Form Videos and Shorts ALWAYS cover DIFFERENT topics**!
 

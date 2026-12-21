@@ -2,8 +2,8 @@ name: Long-Form Video Factory (16:9, 5-Part Series)
 
 on:
   schedule:
-    # Daily at 16:30 UTC = 11:30 AM EST (peak USA YouTube window) = 10:00 PM IST
-    - cron: "30 16 * * *"
+    # Daily at 22:45 UTC = 5:45 PM EST / 2:45 PM PST / 4:15 AM IST (publishes just before 6-9 PM EST US prime-time free window)
+    - cron: "45 22 * * *"
   workflow_dispatch:
     inputs:
       style:

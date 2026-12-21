@@ -5,8 +5,8 @@ channel:
   target_audience: "United States curious adults (18-44)"
   brand_name: "SignalStack"
   peak_upload_times_est:
-    - "11:30"
-    - "16:30"
+    - "14:30"  # Shorts: 2:30 PM EST / 11:30 AM PST (19:30 UTC)
+    - "17:45"  # Long-Form: 5:45 PM EST / 2:45 PM PST (22:45 UTC)
 
 # All-in-one USA high-RPM niches (auto-weighted by analytics_memory.json)
 niches:
@@ -59,7 +59,7 @@ tracks:
     state_file: "state/longform_state.json"
     output_subdir: "longform"
     fps: 16                      # Smooth & fast cloud rendering for longer multi-act videos
-    schedule_utc: "30 16 * * *"  # Daily 16:30 UTC = 11:30 AM EST = 10:00 PM IST
+    schedule_utc: "45 22 * * *"  # Daily 22:45 UTC = 5:45 PM EST / 2:45 PM PST / 4:15 AM IST
     style_rotation_order:
       - "what_if"
       - "vox"
@@ -77,7 +77,7 @@ tracks:
     state_file: "state/shorts_state.json"
     output_subdir: "shorts"
     fps: 18
-    schedule_utc: "00 14 * * *"  # Daily 14:00 UTC = 9:00 AM EST = 7:30 PM IST (2.5h before long-form!)
+    schedule_utc: "30 19 * * *"  # Daily 19:30 UTC = 2:30 PM EST / 11:30 AM PST / 1:00 AM IST
     style_rotation_order:
       - "what_would_you_do"
       - "shorts_quiz"
