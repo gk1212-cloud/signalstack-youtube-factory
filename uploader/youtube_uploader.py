@@ -104,8 +104,8 @@ def upload_video_bundle(
     video_id = response["id"]
     units_used = 1600
 
-    # Custom thumbnail (landscape 1280x720)
-    if thumb_path.exists() and not job["is_oneshot"]:
+    # Custom thumbnail (landscape 1280x720 — skip for vertical 9:16 Shorts)
+    if thumb_path.exists() and job.get("aspect_ratio") == "16:9":
         try:
             youtube.thumbnails().set(
                 videoId=video_id,
@@ -115,7 +115,7 @@ def upload_video_bundle(
         except Exception:
             pass
 
-    # Attach to Series Playlist so Part 1 auto-plays straight into Part 2 -> Part 3!
+    # Attach to Series Playlist so Part 1 auto-plays straight into Part 2 -> Part 3+!
     if yt_config.get("auto_create_playlist", True):
         pl_id = _get_or_create_playlist(youtube, seo.get("playlist_title", job["series_title"]), privacy)
         if pl_id:
@@ -155,4 +155,23 @@ def upload_video_bundle(
         "video_id": video_id,
         "url": f"https://www.youtube.com/watch?v={video_id}",
         "quota_used": units_used,
+    }
+
+
+def verify_youtube_connection() -> Dict[str, Any]:
+    """Verify OAuth secrets against the real YouTube channel (costs only 1 API quota unit)."""
+    youtube = _build_youtube_client()
+    if youtube is None:
+        return {"connected": False, "reason": "Missing YOUTUBE_CLIENT_ID / YOUTUBE_CLIENT_SECRET / YOUTUBE_REFRESH_TOKEN secrets."}
+    res = youtube.channels().list(part="snippet,statistics", mine=True).execute()
+    items = res.get("items", [])
+    if not items:
+        return {"connected": False, "reason": "Authenticated Google account has no YouTube channel yet."}
+    ch = items[0]
+    record_quota_usage(1)
+    return {
+        "connected": True,
+        "channel_id": ch["id"],
+        "channel_title": ch.get("snippet", {}).get("title", ""),
+        "subscribers": ch.get("statistics", {}).get("subscriberCount", "0"),
     }

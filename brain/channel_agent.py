@@ -231,7 +231,12 @@ def _pick_hook(archetype: str, subject: str, rng: random.Random) -> str:
     return rng.choice(templates).format(subject=short_subj)
 
 
-def _self_critique_plan(plan: Dict[str, Any], recent_styles: List[str], recent_hooks: List[str]) -> Dict[str, Any]:
+def _self_critique_plan(
+    plan: Dict[str, Any],
+    recent_styles: List[str],
+    recent_hooks: List[str],
+    expected_parts: int = 3,
+) -> Dict[str, Any]:
     """
     Autonomous producer self-critique pass:
     Scores retention punch, non-history freshness, hook variety, factual density & cliffhangers.
@@ -239,8 +244,10 @@ def _self_critique_plan(plan: Dict[str, Any], recent_styles: List[str], recent_h
     score = 0
     notes: List[str] = []
     parts = plan.get("parts", [])
-    if len(parts) == 3:
+    if len(parts) == expected_parts:
         score += 20
+    else:
+        notes.append(f"Part count mismatch ({len(parts)} vs expected {expected_parts}).")
     p1 = parts[0] if parts else {}
     hook = str(p1.get("hook_stat", ""))
     if 40 <= len(hook) <= 185:
@@ -257,9 +264,113 @@ def _self_critique_plan(plan: Dict[str, Any], recent_styles: List[str], recent_h
         notes.append("Hook archetype used recently — rotate next run.")
     if p1.get("cliffhanger") and len(str(p1["cliffhanger"])) > 25:
         score += 10
-    if plan.get("niche") != "inventions_history":
-        score += 0  # already encouraged via researcher scoring
     return {"quality_score": min(100, score), "critique_notes": notes, "passed": score >= 75}
+
+
+def _build_extended_longform_parts(
+    short_title: str,
+    topic_title: str,
+    facts: List[str],
+    hook_line: str,
+    metrics: List[Dict[str, Any]],
+    style_id: str,
+    choices: Optional[List[Dict[str, Any]]] = None,
+    code_lines: Optional[List[str]] = None,
+) -> List[Dict[str, Any]]:
+    """Build a deeper 5-part escalating long-form arc (exceeds 4 parts!) with extra narration beats."""
+    f0 = facts[0] if len(facts) > 0 else f"Most people overlook how {short_title} quietly drives outcomes behind the scenes."
+    f1 = facts[1] if len(facts) > 1 else "Once you map the cause-and-effect chain underneath the headline, the hidden trap appears immediately."
+    f2 = facts[2] if len(facts) > 2 else "At national scale, even a tiny error compounds into massive real-world consequences."
+    f3 = facts[3] if len(facts) > 3 else "Experts warn that optimizing purely for speed wipes out the safety margin right before a crisis hits."
+    f4 = facts[4] if len(facts) > 4 else "Adapting early isn't about guessing the future—it's about spotting the bottleneck before everyone else."
+
+    return [
+        {
+            "subtitle": "The Shocking Anomaly Nobody Noticed",
+            "hook_stat": hook_line,
+            "conflict": f"{f0} Most casual observers only see the surface result and completely miss the trigger underneath.",
+            "deep_dive": f"To understand why {short_title} matters so much for everyday Americans, start with the baseline assumption everyone takes for granted. {f1} When those two facts collide, the textbook story falls apart fast.",
+            "visual_fact": f0,
+            "counterpoint": "Wait—if this pattern is so obvious once you zoom in, why do smart teams and regular people keep missing it year after year?",
+            "breakthrough": f"Because short-term calm hides long-term buildup. {f1}",
+            "cliffhanger": f"That's only chapter one of five—Part 2 exposes the hidden origin and the first big mistake behind {short_title}.",
+            "metrics": metrics[:3],
+            "choices": choices if style_id == "what_would_you_do" else None,
+            "code_lines": code_lines,
+            "timeline": [
+                {"year": "PHASE 1", "event": "The quiet anomaly begins"},
+                {"year": "PHASE 2", "event": "Surface headlines miss it"},
+                {"year": "PHASE 3", "event": "Hidden pressure builds up"},
+                {"year": "PHASE 4", "event": "First warning sign flashes"},
+            ],
+        },
+        {
+            "subtitle": "Why The Obvious Explanation Fails",
+            "hook_stat": f"If you guessed the usual headline explains {short_title}, look closer—the real failure started one layer deeper.",
+            "conflict": f"{f1} People naturally blame the last event in the chain instead of the fragile setup that made it inevitable.",
+            "deep_dive": f"Let's trace the real timeline step by step. First, incentives push the system to run hotter and leaner with smaller buffers. Second, small warning signals get dismissed as harmless noise. {f2}",
+            "visual_fact": f1,
+            "counterpoint": "Critics often argue better warnings alone would fix everything—yet history and data show incentives beat warnings almost every time.",
+            "breakthrough": "Once you swap blame for systems thinking, the confusing puzzle clicks into one clean cause-and-effect map.",
+            "cliffhanger": f"Now you see why the first guess fails—Part 3 opens the hood on the exact mechanism powering {short_title}.",
+            "metrics": metrics[:3],
+            "choices": choices if style_id == "what_would_you_do" else None,
+            "code_lines": code_lines,
+            "timeline": [
+                {"year": "STEP 1", "event": "Incentives squeeze margins"},
+                {"year": "STEP 2", "event": "Early warnings get ignored"},
+                {"year": "STEP 3", "event": "Hidden rule takes control"},
+                {"year": "STEP 4", "event": "Obvious fix backfires"},
+            ],
+        },
+        {
+            "subtitle": "Inside The Engine: Step-By-Step Mechanics",
+            "hook_stat": f"Part 3 is where the real mechanics behind {short_title} snap into sharp focus.",
+            "conflict": f"{f2} Watch how one small input cascades across three separate layers before anyone can hit the brakes.",
+            "deep_dive": f"Look at the architecture on the board: trigger flows into bottleneck, bottleneck feeds the amplifier, and the amplifier multiplies the final result. {f3} That feedback loop is the secret engine driving the entire story.",
+            "visual_fact": f2,
+            "counterpoint": "People assume systems scale in a straight line—double the input, double the output. In reality, feedback loops bend straight lines into sharp cliffs.",
+            "breakthrough": f"When engineers map that exact loop, they can predict the stress point well before the public ever sees a headline about {short_title}.",
+            "cliffhanger": "Seeing the engine is half the story—Part 4 unleashes the full chain reaction at US scale.",
+            "metrics": metrics[:3],
+            "code_lines": code_lines,
+            "diagram_nodes": ["Input", "Bottleneck", "Feedback", "Amplifier", "Outcome"],
+        },
+        {
+            "subtitle": "The Chain Reaction At Full Scale",
+            "hook_stat": f"Here's the twist that turns {short_title} from a neat curiosity into a high-stakes US reality.",
+            "conflict": f"{f3} When millions of people, devices, or dollars hit the same rule at the exact same moment, local glitches turn nationwide.",
+            "deep_dive": f"Compare normal-day behavior against peak-stress behavior. Under calm conditions, everything looks effortless. Under stress, every hidden link gets exposed simultaneously. {f4}",
+            "visual_fact": f3,
+            "counterpoint": "The scariest misconception is thinking 'it hasn't broken yet, so it can't break.' Long quiet streaks actually breed overconfidence.",
+            "breakthrough": "That's why the smartest analysts measure resilience under worst-case stress instead of bragging about calm-day averages.",
+            "cliffhanger": f"Everything builds to this—Part 5 is the series finale with the full verdict on {short_title} and your practical playbook.",
+            "metrics": metrics[:3],
+            "bars": [
+                {"label": "Calm Baseline", "value": 24},
+                {"label": "Early Stress", "value": 52},
+                {"label": "Peak Load", "value": 81},
+                {"label": "Cascade Point", "value": 98},
+            ],
+        },
+        {
+            "subtitle": "Series Finale: The Verdict & Playbook",
+            "hook_stat": f"Five episodes later, here is the final verdict on {topic_title}—and what almost nobody applies tomorrow.",
+            "conflict": f"{f4} Knowing the mechanics means you stop reacting on autopilot and start spotting the signal before the crowd.",
+            "deep_dive": f"Let's connect the entire five-part arc: Part 1 exposed the anomaly, Part 2 shattered the obvious myth, Part 3 decoded the engine, and Part 4 stress-tested the cascade. Putting all four pieces together gives you a real mental model you can reuse anywhere.",
+            "visual_fact": f0,
+            "counterpoint": "Remember: the goal isn't paranoia—it's calm clarity. Small redundant buffers beat dramatic last-second reactions every single time.",
+            "breakthrough": f"Check the hidden incentive, track the bottleneck, and respect feedback loops—that's the complete {short_title} playbook.",
+            "cliffhanger": "That wraps our 5-part deep dive! Subscribe for our brand-new 5-part topic starting tomorrow—and check out today's separate Shorts series too.",
+            "metrics": metrics[:3],
+            "bars": [
+                {"label": "Autopilot", "value": 22},
+                {"label": "Headline Reader", "value": 49},
+                {"label": "Pattern Spotter", "value": 76},
+                {"label": "Prepared Mind", "value": 96},
+            ],
+        },
+    ]
 
 
 def _draft_from_research_dossier(
@@ -270,13 +381,16 @@ def _draft_from_research_dossier(
     dossier: Dict[str, Any],
     source: str,
     rng: random.Random,
+    num_parts: int = 3,
+    track: str = "longform",
 ) -> Dict[str, Any]:
-    """Compose a real 3-part YouTube story arc grounded in live researched Wikipedia facts."""
+    """Compose a real multi-part YouTube story arc grounded in live researched Wikipedia facts."""
     sents = dossier.get("sentences", [])
     s1 = sents[0] if len(sents) > 0 else f"Most people completely underestimate how {topic_title} actually shapes everyday life."
     s2 = sents[1] if len(sents) > 1 else "Once you trace the cause-and-effect chain underneath the headline, the surprising pattern jumps straight out."
     s3 = sents[2] if len(sents) > 2 else "That unexpected feedback loop is why experts watch this closer than almost anything else."
     s4 = sents[3] if len(sents) > 3 else "And the biggest shift doesn't happen in the obvious place—it hits the quiet bottleneck nobody checks."
+    s5 = sents[4] if len(sents) > 4 else "Spotting that bottleneck early puts you way ahead of everyone reacting to headlines."
 
     metrics = dossier.get("metrics") or []
     while len(metrics) < 3:
@@ -300,28 +414,29 @@ def _draft_from_research_dossier(
     thumb_words = [w.upper() for w in re.findall(r"[A-Za-z0-9]+", short_title) if len(w) > 2][:3]
     thumb_text = _trim_words(" ".join(thumb_words) or "WATCH THIS", 18)
 
-    return {
-        "topic_id": _slugify(clean_title),
-        "niche": niche_id,
-        "style": style_id,
-        "hook_archetype": hook_archetype,
-        "title": clean_title,
-        "short_title": short_title,
-        "thumb_text": thumb_text,
-        "keywords": [short_title.lower(), f"{short_title.lower()} explained", "science psychology tech", "usa explainer"],
-        "domain": niche_id.replace("_", " ").title(),
-        "total_parts": 3,
-        "research_source": source,
-        "wiki_url": dossier.get("wiki_url", ""),
-        "source": f"channel_agent_live_research ({source})",
-        "parts": [
+    if num_parts >= 5:
+        parts = _build_extended_longform_parts(
+            short_title=short_title,
+            topic_title=clean_title,
+            facts=[s1, s2, s3, s4, s5],
+            hook_line=hook_line,
+            metrics=metrics,
+            style_id=style_id,
+            choices=[
+                {"id": "A", "label": "Trust First Instinct", "risk": "High blind-spot risk"},
+                {"id": "B", "label": "Ignore Until Later", "risk": "Misses key window"},
+                {"id": "C", "label": "Check The Data First", "risk": "WINNER — Smartest move"},
+            ] if style_id == "what_would_you_do" else None,
+        )
+    else:
+        parts = [
             {
                 "subtitle": "The Weird Truth Nobody Tells You",
                 "hook_stat": hook_line,
                 "conflict": f"{s1} {s2}",
                 "visual_fact": s2,
                 "breakthrough": f"When you zoom in closer, the whole story flips: {s3}",
-                "cliffhanger": f"That's just the surface—Part 2 opens the hood on {short_title} and shows the exact chain reaction.",
+                "cliffhanger": f"Wait for Part 2—it exposes the exact chain reaction inside {short_title}.",
                 "metrics": metrics[:3],
                 "timeline": [
                     {"year": "SPARK", "event": "The surprising trigger starts"},
@@ -339,11 +454,11 @@ def _draft_from_research_dossier(
             },
             {
                 "subtitle": "How The Hidden Mechanism Actually Works",
-                "hook_stat": f"Wait—if you thought Part 1 was strange, watch what actually happens underneath {short_title}.",
+                "hook_stat": f"Wait—if you thought Part 1 was strange, watch what happens underneath {short_title}.",
                 "conflict": f"{s3} {s4}",
                 "visual_fact": s4,
-                "breakthrough": "Put the pieces side by side and you can finally predict what breaks next before the crowd reacts.",
-                "cliffhanger": "So now you see the engine—Part 3 reveals the biggest takeaway and what this means for you next.",
+                "breakthrough": "Put the pieces side by side and you can predict what breaks next before the crowd reacts.",
+                "cliffhanger": "Final twist coming in Part 3—follow so you catch the payoff!",
                 "metrics": metrics[:3],
                 "diagram_nodes": ["Trigger", "Hidden Rule", "Feedback Loop", "Big Shift", "Result"],
                 "bars": [
@@ -353,12 +468,12 @@ def _draft_from_research_dossier(
                 ],
             },
             {
-                "subtitle": "The Verdict: Why This Changes How You Think",
-                "hook_stat": f"Here is the real payoff behind {short_title}—and it changes what you notice tomorrow.",
-                "conflict": f"Smart thinkers stop reacting to surface headlines and start watching the hidden rule behind {topic_title}.",
+                "subtitle": "The Verdict: Why This Changes Everything",
+                "hook_stat": f"Part 3 finale on {short_title}—and it changes what you notice tomorrow.",
+                "conflict": f"Smart thinkers watch the hidden rule behind {clean_title}.",
                 "visual_fact": s1,
-                "breakthrough": f"Whether it's science, money, tech, or your own brain, once you learn to spot this pattern you stay two steps ahead.",
-                "cliffhanger": "Subscribe for tomorrow's brand-new story—and comment which mystery our agent should investigate next.",
+                "breakthrough": "Once you learn to spot this pattern you stay two steps ahead.",
+                "cliffhanger": "Subscribe for our next 3-part Short series starting tomorrow!",
                 "metrics": metrics[:3],
                 "bars": [
                     {"label": "Before Knowing", "value": 25},
@@ -366,7 +481,24 @@ def _draft_from_research_dossier(
                     {"label": "Staying Ahead", "value": 95},
                 ],
             },
-        ],
+        ]
+
+    return {
+        "topic_id": _slugify(clean_title),
+        "track": track,
+        "niche": niche_id,
+        "style": style_id,
+        "hook_archetype": hook_archetype,
+        "title": clean_title,
+        "short_title": short_title,
+        "thumb_text": thumb_text,
+        "keywords": [short_title.lower(), f"{short_title.lower()} explained", "science psychology tech", "usa explainer"],
+        "domain": niche_id.replace("_", " ").title(),
+        "total_parts": len(parts),
+        "research_source": source,
+        "wiki_url": dossier.get("wiki_url", ""),
+        "source": f"channel_agent_live_research ({source})",
+        "parts": parts,
     }
 
 
@@ -374,32 +506,35 @@ def _draft_from_non_history_universe(
     item: Dict[str, Any],
     style_id: str,
     rng: random.Random,
+    num_parts: int = 3,
+    track: str = "longform",
 ) -> Dict[str, Any]:
-    """Build a crisp, non-history, human-sounding 3-part arc from our rich multi-domain universe."""
+    """Build a crisp, non-history, human-sounding multi-part arc (3 parts Shorts or 5 parts Long-Form)."""
     facts = item["facts"]
     subj = item["subject"]
     hook_arch = item.get("hook_archetype", "curiosity_gap")
-    return {
-        "topic_id": _slugify(subj),
-        "niche": item["niche"],
-        "style": style_id,
-        "hook_archetype": hook_arch,
-        "title": subj[:68],
-        "short_title": item["short_title"],
-        "thumb_text": item["thumb_text"],
-        "keywords": item["keywords"],
-        "domain": item["domain"],
-        "total_parts": 3,
-        "research_source": "agent_non_history_universe",
-        "source": "channel_agent_non_history",
-        "parts": [
+    hook_line = _pick_hook(hook_arch, subj, rng)
+
+    if num_parts >= 5:
+        parts = _build_extended_longform_parts(
+            short_title=item["short_title"],
+            topic_title=subj[:68],
+            facts=facts,
+            hook_line=hook_line,
+            metrics=item["metrics"],
+            style_id=style_id,
+            choices=item.get("choices"),
+            code_lines=item.get("code_lines"),
+        )
+    else:
+        parts = [
             {
-                "subtitle": f"The Moment Everything Clicks",
-                "hook_stat": _pick_hook(hook_arch, subj, rng),
+                "subtitle": "The Moment Everything Clicks",
+                "hook_stat": hook_line,
                 "conflict": f"{facts[0]} {facts[1]}",
                 "visual_fact": facts[0],
                 "breakthrough": facts[1],
-                "cliffhanger": f"And it gets even crazier—Part 2 shows the exact hidden chain reaction behind {item['short_title']}.",
+                "cliffhanger": f"Part 2 reveals the hidden chain reaction behind {item['short_title']}!",
                 "metrics": item["metrics"],
                 "choices": item.get("choices"),
                 "code_lines": item.get("code_lines"),
@@ -412,11 +547,11 @@ def _draft_from_non_history_universe(
             },
             {
                 "subtitle": "Zooming In On The Real Mechanism",
-                "hook_stat": f"Last time we saw the hook—now here's the exact mechanism driving {item['short_title']}.",
+                "hook_stat": f"Last time we saw the hook—now watch the exact mechanism behind {item['short_title']}.",
                 "conflict": f"{facts[1]} {facts[2]}",
                 "visual_fact": facts[2],
-                "breakthrough": "Once you see how the underlying rule scales, the weird outcome stops looking like luck and starts looking inevitable.",
-                "cliffhanger": "Hold on—Part 3 drops the practical verdict you can actually use in real life.",
+                "breakthrough": "Once you see how the underlying rule scales, the weird outcome looks inevitable.",
+                "cliffhanger": "Final verdict drops in Part 3—follow so you don't miss it!",
                 "metrics": item["metrics"],
                 "choices": item.get("choices"),
                 "code_lines": item.get("code_lines"),
@@ -424,11 +559,11 @@ def _draft_from_non_history_universe(
             },
             {
                 "subtitle": "The Verdict You Can Actually Use",
-                "hook_stat": f"Here's the final twist on {item['short_title']}: almost nobody adapts even after learning the truth.",
-                "conflict": f"{facts[2]} Knowing the rule puts you in the tiny minority that spots the trap early.",
+                "hook_stat": f"Final twist on {item['short_title']}: most people ignore it even after seeing the proof.",
+                "conflict": f"{facts[2]} Knowing the rule puts you ahead of the crowd.",
                 "visual_fact": facts[0],
-                "breakthrough": f"That's why our rule is simple: test the assumption, check the real number, and never panic on autopilot.",
-                "cliffhanger": "Subscribe for a brand-new researched story tomorrow—both 16:9 deep dive and 9:16 one-shot Short!",
+                "breakthrough": "Test the assumption, check the real number, and never panic on autopilot.",
+                "cliffhanger": "Subscribe for our next 3-part Short series tomorrow!",
                 "metrics": item["metrics"],
                 "bars": [
                     {"label": "Autopilot Guess", "value": 24},
@@ -436,7 +571,23 @@ def _draft_from_non_history_universe(
                     {"label": "Informed Move", "value": 94},
                 ],
             },
-        ],
+        ]
+
+    return {
+        "topic_id": _slugify(subj),
+        "track": track,
+        "niche": item["niche"],
+        "style": style_id,
+        "hook_archetype": hook_arch,
+        "title": subj[:68],
+        "short_title": item["short_title"],
+        "thumb_text": item["thumb_text"],
+        "keywords": item["keywords"],
+        "domain": item["domain"],
+        "total_parts": len(parts),
+        "research_source": "agent_non_history_universe",
+        "source": "channel_agent_non_history",
+        "parts": parts,
     }
 
 
@@ -448,21 +599,23 @@ def run_autonomous_channel_agent(
     config: Dict[str, Any],
     skip_network: bool = False,
     rng: Optional[random.Random] = None,
+    num_parts: int = 3,
+    track: str = "longform",
 ) -> Dict[str, Any]:
     """
     Execute the full autonomous human-like channel manager loop:
-    Observe -> Live Research -> Draft -> Self-Critique -> Return ready 3-part plan.
+    Observe -> Live Research -> Draft (5 parts for Long-Form, 3 parts for Shorts) -> Self-Critique.
+    `completed_ids` should include BOTH this track's completed topics AND the other track's
+    active/completed topics so Long-Form Videos and Shorts NEVER share the same topic!
     """
     rng = rng or random.Random()
     recent_niches = [v.get("niche", "") for v in recent_history[-5:]]
     recent_styles = [v.get("style", "") for v in recent_history[-5:]]
     recent_hooks = [v.get("hook_archetype", "") for v in recent_history[-5:]]
 
-    # Rotate across hook archetypes not used recently
     fresh_archetypes = [a for a in HOOK_ARCHETYPES.keys() if a not in recent_hooks[-3:]] or list(HOOK_ARCHETYPES.keys())
     picked_archetype = rng.choice(fresh_archetypes)
 
-    # 1. Optional Free LLM Upgrade (only if user adds GEMINI_API_KEY / GROQ_API_KEY later)
     candidates = research_fresh_topic_candidates(target_niche["id"], recent_niches, completed_ids, skip_network=skip_network)
 
     plan: Optional[Dict[str, Any]] = None
@@ -470,38 +623,39 @@ def run_autonomous_channel_agent(
         top = candidates[0]
         dossier = build_research_dossier(top["title"], skip_network=skip_network)
         prompt = (
-            f"Write a gripping 3-part US YouTube story series on: {top['title']}. "
+            f"Write a gripping {num_parts}-part US YouTube story series ({track}) on: {top['title']}. "
             f"Style: {picked_style}. Hook archetype: {picked_archetype}. Real facts: {dossier.get('sentences', [])}. "
-            f"Make it sound like a top human YouTuber (NOT history lecture unless topic demands it). Return strict JSON with title, short_title, thumb_text, keywords, domain, parts[3]."
+            f"Make it sound like a top human YouTuber (NOT history lecture unless topic demands it). Return strict JSON with title, short_title, thumb_text, keywords, domain, parts[{num_parts}]."
         )
         llm_res = call_free_llm(prompt, config)
-        if llm_res and isinstance(llm_res.get("parts"), list) and len(llm_res["parts"]) == 3:
+        if llm_res and isinstance(llm_res.get("parts"), list) and len(llm_res["parts"]) == num_parts:
             llm_res["topic_id"] = _slugify(llm_res.get("title", top["title"]))
+            llm_res["track"] = track
             llm_res["niche"] = top["niche"]
             llm_res["style"] = picked_style
             llm_res["hook_archetype"] = picked_archetype
-            llm_res["total_parts"] = 3
+            llm_res["total_parts"] = num_parts
             llm_res["research_source"] = top["source"]
             plan = llm_res
 
-    # 2. Pure Autonomous Algorithmic Agent (ZERO keys / $0 forever!)
-    # Prefer rich non-history universe topics matching style first, then live researched Wikipedia dossiers!
     if plan is None:
         unused_curated = [
             it for it in NON_HISTORY_TOPICS
             if _slugify(it["subject"]) not in completed_ids and (it["style"] == picked_style or it["niche"] == target_niche["id"])
         ]
-        if unused_curated and (not candidates or rng.random() < 0.45):
-            plan = _draft_from_non_history_universe(rng.choice(unused_curated), picked_style, rng)
+        if unused_curated and (not candidates or rng.random() < 0.50):
+            plan = _draft_from_non_history_universe(rng.choice(unused_curated), picked_style, rng, num_parts=num_parts, track=track)
         elif candidates:
             top = candidates[0]
             dossier = build_research_dossier(top["title"], skip_network=skip_network)
-            plan = _draft_from_research_dossier(top["title"], top["niche"], picked_style, picked_archetype, dossier, top["source"], rng)
+            plan = _draft_from_research_dossier(
+                top["title"], top["niche"], picked_style, picked_archetype, dossier, top["source"], rng, num_parts=num_parts, track=track
+            )
         else:
             fallback_pool = [it for it in NON_HISTORY_TOPICS if _slugify(it["subject"]) not in completed_ids] or NON_HISTORY_TOPICS
-            plan = _draft_from_non_history_universe(rng.choice(fallback_pool), picked_style, rng)
+            plan = _draft_from_non_history_universe(rng.choice(fallback_pool), picked_style, rng, num_parts=num_parts, track=track)
 
-    critique = _self_critique_plan(plan, recent_styles, recent_hooks)
+    critique = _self_critique_plan(plan, recent_styles, recent_hooks, expected_parts=num_parts)
     plan["agent_critique"] = critique
     plan["research_candidates_checked"] = len(candidates)
     plan["top_research_picks"] = [c["title"] for c in candidates[:3]]

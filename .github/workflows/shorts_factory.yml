@@ -1,17 +1,13 @@
-name: JARVIS YouTube Video Factory
+name: Shorts Series Factory (9:16, Part-by-Part)
 
 on:
   schedule:
-    # Runs daily at 16:30 UTC = 11:30 AM EST (peak USA YouTube window) = 10:00 PM IST
-    - cron: "30 16 * * *"
+    # Daily at 14:00 UTC = 9:00 AM EST = 7:30 PM IST (2.5 hours separate from Long-Form!)
+    - cron: "00 14 * * *"
   workflow_dispatch:
     inputs:
-      mode:
-        description: "auto (smart Part N continuation + finale Short) | part | oneshot | both"
-        required: false
-        default: "auto"
       style:
-        description: "Optional style override (history_story, what_if, what_would_you_do, fireship, vox, 3b1b, dataviz, sysdesign, shorts_quiz)"
+        description: "Optional style override (what_would_you_do, shorts_quiz, character_explainer, what_if, fireship, dataviz, 3b1b, vox, sysdesign, history_story)"
         required: false
         default: ""
       skip_upload:
@@ -20,13 +16,17 @@ on:
         type: boolean
         default: false
 
+concurrency:
+  group: shorts-factory
+  cancel-in-progress: false
+
 permissions:
   contents: write
 
 jobs:
-  jarvis-mission:
+  shorts-part:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -49,7 +49,7 @@ jobs:
           playwright install chromium
           playwright install-deps chromium
 
-      - name: Run Autonomous Channel Agent (Dual 16:9 + 9:16)
+      - name: Render & Upload Scripted 9:16 Short (Part-by-Part Series)
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -58,7 +58,7 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY || 'private' }}
         run: |
-          ARGS="run --mode ${{ inputs.mode || 'auto' }}"
+          ARGS="run --track shorts --mode auto"
           if [ -n "${{ inputs.style }}" ]; then
             ARGS="$ARGS --style ${{ inputs.style }}"
           fi
@@ -67,25 +67,25 @@ jobs:
           fi
           python3 scripts/jarvis.py $ARGS
 
-      - name: Upload Rendered Videos, Thumbnails & Briefing Artifacts
+      - name: Upload Short MP4 & Briefing Artifacts
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: jarvis-run-${{ github.run_number }}
+          name: shorts-run-${{ github.run_number }}
           path: |
-            output/**/*.mp4
-            output/**/*.png
-            output/**/metadata.json
-            output/jarvis_briefing.md
+            output/shorts/**/*.mp4
+            output/shorts/**/metadata.json
+            output/shorts/jarvis_briefing.md
           retention-days: 14
 
-      - name: Persist JARVIS Memory (Part N state, research history, UCB1 bandit)
+      - name: Persist Shorts State (Part 1->3 continuation & learning memory)
         run: |
-          git config user.name "jarvis-video-factory[bot]"
+          git config user.name "jarvis-shorts-bot"
           git config user.email "jarvis-bot@users.noreply.github.com"
-          git add state/
+          git add state/shorts_state.json state/analytics_memory.json state/jarvis_log.json
+          if [ -f state/upload_queue.json ]; then git add state/upload_queue.json; fi
           if ! git diff --cached --quiet; then
-            git commit -m "chore(agent): update series state & learning memory [run #${{ github.run_number }}]"
-            git pull --rebase origin main || true
+            git commit -m "chore(shorts): advance 9:16 part-by-part Short [run #${{ github.run_number }}]"
+            git pull --rebase -X ours origin main || true
             git push
           fi

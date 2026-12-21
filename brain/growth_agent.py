@@ -119,17 +119,24 @@ def _build_seo_package(
     short_title = series.get("short_title", base_title)
     subtitle = part_data.get("subtitle", "")
 
+    is_short_format = aspect_ratio == "9:16"
     if is_oneshot:
         primary_title = f"{short_title} in 60 Seconds #Shorts"
         alt_titles = [
             f"{base_title} (Full Story, 1 Shot) #Shorts",
             f"Why {short_title} Actually Matters #Shorts",
         ]
+    elif is_short_format:
+        primary_title = f"{short_title} (Part {part_num}/{total_parts}) #Shorts"
+        alt_titles = [
+            f"{subtitle} — {short_title} (Pt. {part_num}) #Shorts",
+            f"{base_title[:48]} (Part {part_num}/{total_parts}) #Shorts",
+        ]
     else:
         # Real YouTuber rule: front-load curiosity, tuck episode number at the end!
-        primary_title = f"{base_title} (Ep. {part_num})"
-        if len(primary_title) > 68:
-            primary_title = f"{short_title}: {subtitle} (Ep. {part_num})"
+        primary_title = f"{base_title} (Ep. {part_num}/{total_parts})"
+        if len(primary_title) > 74:
+            primary_title = f"{short_title}: {subtitle} (Ep. {part_num}/{total_parts})"
         alt_titles = [
             f"{subtitle} — {short_title} (Ep. {part_num})",
             f"The Truth About {short_title} (Part {part_num}/{total_parts})",
@@ -140,16 +147,21 @@ def _build_seo_package(
         f"0:{i*12:02d} {sc['label']}" for i, sc in enumerate(scenes[1:], start=1)
     ]
 
-    hashtags = ["#Shorts", "#Explained", "#USA"] if is_oneshot else ["#Documentary", "#Explained", "#USA"]
+    hashtags = ["#Shorts", "#Explained", "#USA"] if is_short_format else ["#Documentary", "#Explained", "#USA"]
     niche_tag = f"#{series.get('niche', 'tech').replace('_', '')}"
     if niche_tag not in hashtags:
         hashtags.append(niche_tag)
 
     if is_oneshot:
         desc_intro = f"The complete story of {base_title} — no parts, straight to the payoff."
+    elif is_short_format:
+        desc_intro = (
+            f"Shorts Series — Part {part_num} of {total_parts}: {subtitle}. "
+            f"{part_data.get('hook_stat', '')}"
+        )
     else:
         desc_intro = (
-            f"Episode {part_num} of {total_parts}: {subtitle}. "
+            f"Long-Form Deep Dive — Episode {part_num} of {total_parts}: {subtitle}. "
             f"{part_data.get('hook_stat', '')}"
         )
 
@@ -221,7 +233,15 @@ def _build_seo_package(
         "seo_notes": seo_health["notes"],
         "hashtags": hashtags,
         "pinned_comment": pinned_comment,
-        "playlist_title": f"{series['title']} (Full Series)" if not is_oneshot else "One-Shot Explained #Shorts",
+        "playlist_title": (
+            "One-Shot Explained #Shorts"
+            if is_oneshot
+            else (
+                f"{series['title']} (Part-by-Part #Shorts)"
+                if aspect_ratio == "9:16"
+                else f"{series['title']} (Full {total_parts}-Part Series)"
+            )
+        ),
         "recommended_upload_est": config.get("channel", {}).get("peak_upload_times_est", ["11:30"])[0] + " EST",
         "aspect_ratio": aspect_ratio,
         "is_oneshot": is_oneshot,
@@ -406,45 +426,73 @@ def _build_scenes_for_part(
     return scenes
 
 
-def decide_next_jobs(mode: str = "auto", forced_style: Optional[str] = None, skip_trends: bool = False) -> Tuple[List[Dict[str, Any]], Dict[str, Any], Dict[str, Any]]:
+def decide_next_jobs(
+    mode: str = "auto",
+    forced_style: Optional[str] = None,
+    skip_trends: bool = False,
+    track: str = "longform",
+) -> Tuple[List[Dict[str, Any]], Dict[str, Any], Dict[str, Any]]:
     """
-    Decide the next render job(s) using smart Part 1 -> Part 2 -> Finale state memory
-    plus the 80/20 AI growth bandit.
-    Returns (jobs_to_render, updated_series_state, updated_analytics_memory).
+    Decide the next render job(s) for an INDEPENDENT track:
+      - track="longform" -> 16:9, 5-part deeper story series (state/longform_state.json)
+      - track="shorts"   -> 9:16, 3-part scripted Shorts series (state/shorts_state.json)
+    Cross-excludes active and completed topics from the opposite track so Long-Form
+    and Shorts ALWAYS cover DIFFERENT topics!
     """
     config = load_yaml(CONFIG_PATH)
     styles = load_yaml(STYLES_PATH).get("styles", {})
+    tracks_cfg = config.get("tracks", {})
+    if track not in tracks_cfg:
+        track = "longform"
+    track_cfg = tracks_cfg.get(track, {})
+    state_rel = track_cfg.get("state_file", f"state/{track}_state.json")
+    state_path = ROOT / state_rel
+    track_aspect = track_cfg.get("aspect_ratio", "9:16" if track == "shorts" else "16:9")
+    track_parts = int(track_cfg.get("parts_per_series", 3 if track == "shorts" else 5))
+    output_subdir = track_cfg.get("output_subdir", track)
+
+    other_track = "shorts" if track == "longform" else "longform"
+    other_state_path = ROOT / tracks_cfg.get(other_track, {}).get("state_file", f"state/{other_track}_state.json")
+
     series_state = load_json(
-        SERIES_STATE_PATH,
+        state_path,
         {
+            "track": track,
             "active_series": None,
-            "pending_oneshot_short": None,
             "completed_topics": [],
+            "style_queue": list(track_cfg.get("style_rotation_order", list(styles.keys()))),
+            "round_robin_cycles": 1,
             "run_count": 0,
-            "last_aspect_ratio": "9:16",
             "last_run_utc": None,
         },
     )
+    other_state = load_json(other_state_path, {"active_series": None, "completed_topics": []})
+    legacy_state = load_json(SERIES_STATE_PATH, {"active_series": None, "completed_topics": []})
+
     analytics = load_json(ANALYTICS_PATH, {"niche_scores": {}, "style_scores": {}, "hook_scores": {}, "videos": []})
     rng = random.Random()
-    explore_rate = float(config.get("llm", {}).get("exploration_rate", 0.20))
 
-    def choose_aspect() -> str:
-        aspect_mode = config.get("series_policy", {}).get("series_aspect_mode", "16:9")
-        if aspect_mode == "alternate":
-            return "9:16" if series_state.get("last_aspect_ratio") == "16:9" else "16:9"
-        return aspect_mode if aspect_mode in {"16:9", "9:16"} else "16:9"
+    def _collect_excluded_topic_ids() -> set:
+        ids = set()
+        for st_obj in (series_state, other_state, legacy_state):
+            for t in st_obj.get("completed_topics", []):
+                if isinstance(t, dict) and t.get("topic_id"):
+                    ids.add(t["topic_id"])
+            act = st_obj.get("active_series")
+            if isinstance(act, dict) and act.get("topic_id"):
+                ids.add(act["topic_id"])
+        return ids
 
     def ensure_active_series() -> Dict[str, Any]:
         active = series_state.get("active_series")
-        if active and active.get("last_completed_part", 0) < active.get("total_parts", 3):
+        if active and active.get("last_completed_part", 0) < active.get("total_parts", track_parts):
             return active
 
         explore_c = float(config.get("brain", {}).get("ucb_explore_c", 0.75))
         niches = config.get("niches", [])
         niche_ids = [n["id"] for n in niches]
         rotation_mode = config.get("series_policy", {}).get("style_rotation_mode", "round_robin_all_styles")
-        rotation_order = list(config.get("series_policy", {}).get("style_rotation_order", list(styles.keys())))
+        rotation_order = list(track_cfg.get("style_rotation_order", list(styles.keys())))
 
         if forced_style and forced_style in styles:
             picked_style = forced_style
@@ -453,7 +501,6 @@ def decide_next_jobs(mode: str = "auto", forced_style: Optional[str] = None, ski
             queue = [s for s in series_state.get("style_queue", []) if s in styles]
             if not queue:
                 queue = list(rotation_order)
-                # Keep first round deterministic (all 10 styles in order); shuffle subsequent rounds
                 if int(series_state.get("round_robin_cycles", 0)) > 0:
                     rng.shuffle(queue)
                 series_state["round_robin_cycles"] = int(series_state.get("round_robin_cycles", 0)) + 1
@@ -465,25 +512,26 @@ def decide_next_jobs(mode: str = "auto", forced_style: Optional[str] = None, ski
             tmp_niche = next(n for n in niches if n["id"] == picked_niche_id_tmp)
             picked_style, style_ucb = ucb1_select(tmp_niche.get("default_styles", list(styles.keys())), analytics.get("style_scores", {}), explore_c=explore_c)
 
-        # Match a US niche aligned with the picked style (using UCB1 if multiple niches fit)
         matching_niches = [n["id"] for n in niches if picked_style in n.get("default_styles", [])] or niche_ids
         picked_niche_id, niche_ucb = ucb1_select(matching_niches, analytics.get("niche_scores", {}), explore_c=explore_c)
         picked_niche = next(n for n in niches if n["id"] == picked_niche_id)
 
         trends = {} if skip_trends else collect_us_trends(picked_niche["label"].split(",")[0].lower())
         ranked_trends = rank_live_trends(trends, picked_niche.get("label", "").split())
-        completed_ids = {t["topic_id"] for t in series_state.get("completed_topics", []) if isinstance(t, dict)}
+        excluded_ids = _collect_excluded_topic_ids()
         recent_history = analytics.get("videos", [])[-8:]
 
-        # Autonomous human-like Channel Agent: Observe -> Live Research -> Draft -> Self-Critique
+        # Autonomous Channel Agent: distinct topic guaranteed across Long-Form vs Shorts!
         plan = run_autonomous_channel_agent(
             target_niche=picked_niche,
             picked_style=picked_style,
-            completed_ids=completed_ids,
+            completed_ids=excluded_ids,
             recent_history=recent_history,
             config=config,
             skip_network=skip_trends,
             rng=rng,
+            num_parts=track_parts,
+            track=track,
         )
         plan["last_completed_part"] = 0
         plan["completed_summaries"] = []
@@ -491,7 +539,8 @@ def decide_next_jobs(mode: str = "auto", forced_style: Optional[str] = None, ski
         plan["trends_snapshot"] = trends
         critique = plan.get("agent_critique", {})
         plan["algo_trace"] = {
-            "engine": "autonomous_channel_agent_v2_no_llm",
+            "engine": f"autonomous_channel_agent_v3_{track}",
+            "track": track,
             "style_rotation_mode": rotation_mode,
             "remaining_style_queue": series_state.get("style_queue", []),
             "niche_ucb_scores": niche_ucb,
@@ -503,6 +552,7 @@ def decide_next_jobs(mode: str = "auto", forced_style: Optional[str] = None, ski
             "hook_archetype": plan.get("hook_archetype", "curiosity_gap"),
             "agent_critique_score": critique.get("quality_score", 0),
             "top_ranked_trends": ranked_trends[:5],
+            "cross_track_excluded_count": len(excluded_ids),
         }
         series_state["active_series"] = plan
         return plan
@@ -516,7 +566,6 @@ def decide_next_jobs(mode: str = "auto", forced_style: Optional[str] = None, ski
         total_parts = int(active.get("total_parts", len(active["parts"])))
         part_data = active["parts"][part_num - 1]
         prev_summary = active.get("completed_summaries", [])[-1] if active.get("completed_summaries") else None
-        aspect = choose_aspect()
         style_cfg = styles.get(active["style"], styles["vox"])
 
         hook_kind, winning_hook, hook_eval = run_algorithmic_hook_tournament(
@@ -529,16 +578,20 @@ def decide_next_jobs(mode: str = "auto", forced_style: Optional[str] = None, ski
         use_chars = char_mode == "auto_all" or active["style"] == "character_explainer"
         char_show = (
             build_character_show_spec(
-                active, part_data, part_num, total_parts, winning_hook, prev_summary, False, aspect, style_cfg, brand=brand_name
+                active, part_data, part_num, total_parts, winning_hook, prev_summary, False, track_aspect, style_cfg, brand=brand_name
             )
             if use_chars
             else None
         )
         scenes = char_show["scenes"] if char_show else _build_scenes_for_part(active, part_data, part_num, total_parts, winning_hook, prev_summary, is_oneshot=False)
-        seo = _build_seo_package(active, part_data, part_num, total_parts, False, aspect, config, scenes, skip_trends=skip_trends)
+        seo = _build_seo_package(active, part_data, part_num, total_parts, False, track_aspect, config, scenes, skip_trends=skip_trends)
 
         return {
-            "job_id": f"{active['topic_id']}_ep{part_num}",
+            "job_id": f"{track}_{active['topic_id']}_ep{part_num}",
+            "track": track,
+            "state_file": state_rel,
+            "output_subdir": output_subdir,
+            "fps": int(track_cfg.get("fps", config.get("render", {}).get("fps", 18))),
             "topic_id": active["topic_id"],
             "series_title": active["title"],
             "niche": active["niche"],
@@ -552,7 +605,7 @@ def decide_next_jobs(mode: str = "auto", forced_style: Optional[str] = None, ski
                 "winning_title_ctr_score": seo.get("title_ctr_score"),
                 "seo_score": seo.get("seo_score"),
             },
-            "aspect_ratio": aspect,
+            "aspect_ratio": track_aspect,
             "is_oneshot": False,
             "part_number": part_num,
             "total_parts": total_parts,
@@ -577,7 +630,11 @@ def decide_next_jobs(mode: str = "auto", forced_style: Optional[str] = None, ski
         scenes = char_show["scenes"] if char_show else _build_scenes_for_part(series_obj, p1, 1, 1, p1.get("hook_stat", ""), None, is_oneshot=True)
         seo = _build_seo_package(series_obj, p1, 1, 1, True, "9:16", config, scenes, skip_trends=skip_trends)
         return {
-            "job_id": f"{series_obj['topic_id']}_oneshot_short",
+            "job_id": f"{track}_{series_obj['topic_id']}_oneshot_short",
+            "track": track,
+            "state_file": state_rel,
+            "output_subdir": "shorts",
+            "fps": int(tracks_cfg.get("shorts", {}).get("fps", 18)),
             "topic_id": series_obj["topic_id"],
             "series_title": series_obj["title"],
             "niche": series_obj["niche"],
@@ -602,24 +659,10 @@ def decide_next_jobs(mode: str = "auto", forced_style: Optional[str] = None, ski
         }
 
     active = ensure_active_series()
-
     if mode == "oneshot":
         jobs.append(make_oneshot_job(active))
-    elif mode == "both":
-        jobs.append(make_part_job(active))
-        jobs.append(make_oneshot_job(active))
     else:
-        # "auto" or "part": emit next continuation part; on finale also emit one-shot Short if enabled
-        part_job = make_part_job(active)
-        jobs.append(part_job)
-        if (
-            config.get("series_policy", {}).get("emit_oneshot_short_every_run", False)
-            or (
-                config.get("series_policy", {}).get("emit_oneshot_short_on_finale", True)
-                and part_job["part_number"] == part_job["total_parts"]
-            )
-        ):
-            jobs.append(make_oneshot_job(active))
+        jobs.append(make_part_job(active))
 
     return jobs, series_state, analytics
 
@@ -630,7 +673,7 @@ def commit_job_completion(
     analytics: Dict[str, Any],
     video_id: Optional[str] = None,
 ) -> None:
-    """Persist smart Part N continuation & bandit run counts after a successful render."""
+    """Persist smart Part N continuation into the track's own isolated state file + bandit memory."""
     now = datetime.now(timezone.utc).isoformat()
     series_state["run_count"] = int(series_state.get("run_count", 0)) + 1
     series_state["last_run_utc"] = now
@@ -647,6 +690,7 @@ def commit_job_completion(
                 {
                     "topic_id": active["topic_id"],
                     "title": active["title"],
+                    "track": job.get("track", "longform"),
                     "niche": active["niche"],
                     "style": active["style"],
                     "completed_utc": now,
@@ -654,7 +698,6 @@ def commit_job_completion(
             )
             series_state["active_series"] = None
 
-    # Record run in analytics memory
     for bucket, key in [
         ("niche_scores", job["niche"]),
         ("style_scores", job["style"]),
@@ -666,6 +709,7 @@ def commit_job_completion(
     analytics.setdefault("videos", []).append(
         {
             "job_id": job["job_id"],
+            "track": job.get("track", "longform"),
             "topic_id": job["topic_id"],
             "title": job["seo"]["title"],
             "niche": job["niche"],
@@ -674,6 +718,7 @@ def commit_job_completion(
             "aspect_ratio": job["aspect_ratio"],
             "is_oneshot": job["is_oneshot"],
             "part_number": job["part_number"],
+            "total_parts": job.get("total_parts"),
             "youtube_video_id": video_id,
             "created_utc": now,
             "views": 0,
@@ -682,5 +727,6 @@ def commit_job_completion(
         }
     )
 
-    save_json(SERIES_STATE_PATH, series_state)
+    target_state_path = ROOT / job.get("state_file", "state/series_state.json")
+    save_json(target_state_path, series_state)
     save_json(ANALYTICS_PATH, analytics)

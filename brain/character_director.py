@@ -311,13 +311,32 @@ def build_character_show_spec(
             }
         )
 
+        # Extra Deep-Dive Act (Long-Form 16:9 only — makes videos substantially deeper!)
+        if aspect_ratio == "16:9" and part_data.get("deep_dive"):
+            scenes.append(
+                {
+                    "id": "skit_deep_dive",
+                    "label": "Deep Dive",
+                    "badge": "ACT 2 • DEEP DIVE",
+                    "speaker": expert,
+                    "bubble": _make_bubble(part_data.get("subtitle", "Zooming in deeper")),
+                    "narration": part_data["deep_dive"],
+                    "sfx": "pop",
+                    "board": _build_dynamic_board(part_data, series, "conflict", part_num, total_parts, False),
+                    "cast": [
+                        {"id": host, "x": left_x, "facing": 1, "gesture": "idle", "mood": "curious"},
+                        {"id": expert, "x": right_x, "facing": -1, "gesture": "point_board", "mood": "happy", "enterFrom": "right"},
+                    ],
+                }
+            )
+
         # Scene 4: Expert enters & breaks down the mechanism / A-B-C choice board!
         is_choice = bool(part_data.get("choices") and series.get("style") == "what_would_you_do")
         scenes.append(
             {
                 "id": "skit_mechanism",
                 "label": "Your Choice" if is_choice else "Escalation & Proof",
-                "badge": "DECISION POINT" if is_choice else "ACT 2 • ESCALATION",
+                "badge": "DECISION POINT" if is_choice else ("ACT 3 • PROOF & DATA" if aspect_ratio == "16:9" else "ACT 2 • PROOF"),
                 "speaker": expert,
                 "bubble": _make_bubble("Pick A, B, or C right now!" if is_choice else part_data.get("visual_fact", "")),
                 "narration": (
@@ -334,12 +353,31 @@ def build_character_show_spec(
             }
         )
 
+        # Extra Counterpoint Beat (Long-Form 16:9 only — skeptic pushes back like a real human!)
+        if aspect_ratio == "16:9" and part_data.get("counterpoint"):
+            scenes.append(
+                {
+                    "id": "skit_counterpoint",
+                    "label": "The Counter-Argument",
+                    "badge": "WAIT A SECOND...",
+                    "speaker": skeptic,
+                    "bubble": _make_bubble(part_data["counterpoint"]),
+                    "narration": part_data["counterpoint"],
+                    "sfx": "tick",
+                    "board": _build_dynamic_board(part_data, series, "hook", part_num, total_parts, False),
+                    "cast": [
+                        {"id": skeptic, "x": left_x, "facing": 1, "gesture": "shrug", "mood": "curious", "reaction": "question"},
+                        {"id": expert, "x": right_x, "facing": -1, "gesture": "idle", "mood": "smug"},
+                    ],
+                }
+            )
+
         # Scene 5: Turning Point / Aha! Twist
         scenes.append(
             {
                 "id": "skit_twist",
                 "label": "The Turning Point",
-                "badge": "ACT 3 • THE TWIST",
+                "badge": "ACT 4 • THE TWIST" if aspect_ratio == "16:9" else "THE TWIST",
                 "speaker": host,
                 "bubble": _make_bubble(part_data.get("breakthrough", "")),
                 "narration": f"And here is the twist nobody expected: {part_data.get('breakthrough', '')}",
@@ -357,7 +395,7 @@ def build_character_show_spec(
             {
                 "id": "skit_cliff",
                 "label": "Next Part Tease" if part_num < total_parts else "Series Finale",
-                "badge": f"UP NEXT • PART {part_num + 1}" if part_num < total_parts else "SERIES FINALE",
+                "badge": f"UP NEXT • PART {part_num + 1}/{total_parts}" if part_num < total_parts else f"FINALE • PART {part_num}/{total_parts}",
                 "speaker": skeptic,
                 "bubble": _make_bubble(
                     f"Wait—what happens in Part {part_num + 1}?" if part_num < total_parts else "Drop our next US topic!"

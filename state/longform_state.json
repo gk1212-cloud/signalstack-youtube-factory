@@ -1,0 +1,19 @@
+{
+  "track": "longform",
+  "active_series": null,
+  "completed_topics": [],
+  "style_queue": [
+    "what_if",
+    "vox",
+    "history_story",
+    "character_explainer",
+    "fireship",
+    "3b1b",
+    "sysdesign",
+    "dataviz",
+    "what_would_you_do"
+  ],
+  "round_robin_cycles": 1,
+  "run_count": 0,
+  "last_run_utc": null
+}

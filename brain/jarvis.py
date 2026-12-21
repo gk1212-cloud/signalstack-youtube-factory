@@ -177,7 +177,8 @@ def build_executive_briefing(
     if active:
         lines.append(f"- **Active Series:** {active['title']} (completed {active.get('last_completed_part', 0)}/{active.get('total_parts', 3)} parts)")
     for job in jobs:
-        tag = "ONE-SHOT SHORT (9:16, NO PARTS)" if job["is_oneshot"] else f"PART {job['part_number']}/{job['total_parts']} ({job['aspect_ratio']})"
+        trk = job.get("track", "longform").upper()
+        tag = f"{trk} • ONE-SHOT SHORT (9:16)" if job["is_oneshot"] else f"{trk} • PART {job['part_number']}/{job['total_parts']} ({job['aspect_ratio']})"
         lines.append(f"- **{tag}** → `{job['seo']['title']}`")
         lines.append(f"  - Niche: `{job['niche']}` | Style: `{job['style']}` | Winning Hook: `{job['hook_formula']}` | Title CTR Score: `{job['seo'].get('title_ctr_score')}`")
         if job.get("character_show"):

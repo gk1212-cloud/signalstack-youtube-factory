@@ -62,6 +62,11 @@ def _is_safe_and_clean(text: str) -> bool:
 def _clean_headline(raw: str) -> str:
     t = re.sub(r"^(TIL\s+(that|about)?\s*|ELI5:?\s*|PSA:?\s*)", "", raw.strip(), flags=re.I)
     t = re.sub(r"\s+", " ", t).strip(" .:-")
+    # If headline has a long subtitle after ':', keep the crisp hook clause when it's meaningful
+    if len(t) > 64 and ":" in t:
+        head = t.split(":", 1)[0].strip()
+        if 18 <= len(head) <= 64:
+            t = head
     return t[:110]
 
 

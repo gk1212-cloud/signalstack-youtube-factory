@@ -1,0 +1,20 @@
+{
+  "track": "shorts",
+  "active_series": null,
+  "completed_topics": [],
+  "style_queue": [
+    "what_would_you_do",
+    "shorts_quiz",
+    "character_explainer",
+    "what_if",
+    "fireship",
+    "dataviz",
+    "3b1b",
+    "vox",
+    "sysdesign",
+    "history_story"
+  ],
+  "round_robin_cycles": 1,
+  "run_count": 0,
+  "last_run_utc": null
+}

@@ -51,11 +51,48 @@ niches:
     default_styles: ["sysdesign", "vox", "character_explainer"]
     rpm_weight: 1.20
 
+tracks:
+  longform:
+    label: "Long-Form Deep-Dive Video (16:9)"
+    aspect_ratio: "16:9"
+    parts_per_series: 5          # Exceeds 4 parts (Part 1 -> Part 2 -> Part 3 -> Part 4 -> Part 5 Finale)
+    state_file: "state/longform_state.json"
+    output_subdir: "longform"
+    fps: 16                      # Smooth & fast cloud rendering for longer multi-act videos
+    schedule_utc: "30 16 * * *"  # Daily 16:30 UTC = 11:30 AM EST = 10:00 PM IST
+    style_rotation_order:
+      - "what_if"
+      - "vox"
+      - "history_story"
+      - "character_explainer"
+      - "fireship"
+      - "3b1b"
+      - "sysdesign"
+      - "dataviz"
+      - "what_would_you_do"
+  shorts:
+    label: "Scripted Part-by-Part Shorts (9:16)"
+    aspect_ratio: "9:16"
+    parts_per_series: 3          # Punchy vertical multi-part series (Part 1 -> Part 2 -> Part 3)
+    state_file: "state/shorts_state.json"
+    output_subdir: "shorts"
+    fps: 18
+    schedule_utc: "00 14 * * *"  # Daily 14:00 UTC = 9:00 AM EST = 7:30 PM IST (2.5h before long-form!)
+    style_rotation_order:
+      - "what_would_you_do"
+      - "shorts_quiz"
+      - "character_explainer"
+      - "what_if"
+      - "fireship"
+      - "dataviz"
+      - "3b1b"
+      - "vox"
+      - "sysdesign"
+      - "history_story"
+
 series_policy:
-  # Multi-part continuation: Run 1 = Part 1, Run 2 = Part 2, Run 3 = Finale
-  default_parts_min: 3
-  default_parts_max: 3
-  # "round_robin_all_styles" cycles through EVERY style one after another with fresh researched topics!
+  default_parts_min: 5
+  default_parts_max: 5
   style_rotation_mode: "round_robin_all_styles"
   style_rotation_order:
     - "what_if"
@@ -68,10 +105,9 @@ series_policy:
     - "sysdesign"
     - "shorts_quiz"
     - "history_story"
-  # 16:9 for multi-part deep dive + 9:16 One-Shot Short EVERY SINGLE RUN for dual-format growth!
   series_aspect_mode: "16:9"
-  emit_oneshot_short_on_finale: true
-  emit_oneshot_short_every_run: true
+  emit_oneshot_short_on_finale: false
+  emit_oneshot_short_every_run: false
 
 brain:
   # "algorithm_only" = pure CS/AI algorithms (UCB1 bandit, trend scorer, hook tournament, state machine) — zero model/key!
@@ -88,10 +124,9 @@ llm:
   exploration_rate: 0.20
 
 render:
-  # "auto_all" = every video (Parts & One-Shot Shorts across all niches) is acted out by the animated cast!
-  # "style_only" = only character_explainer style uses the cast; other styles use graphic motion engine.
+  # "auto_all" = every video (both Long-Form 16:9 & Shorts 9:16) is acted out by the animated cast!
   character_mode: "auto_all"
-  fps: 20
+  fps: 18
   landscape:
     width: 1280
     height: 720

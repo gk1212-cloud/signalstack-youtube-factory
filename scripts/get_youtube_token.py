@@ -36,9 +36,11 @@ def main() -> None:
     info = raw.get("installed") or raw.get("web") or {}
 
     print("\n=== SAVE THESE 3 VALUES AS GITHUB REPOSITORY SECRETS ===")
+    print("Go to: https://github.com/gk1212-cloud/signalstack-youtube-factory/settings/secrets/actions")
     print(f"YOUTUBE_CLIENT_ID={info.get('client_id', '')}")
     print(f"YOUTUBE_CLIENT_SECRET={info.get('client_secret', '')}")
     print(f"YOUTUBE_REFRESH_TOKEN={creds.refresh_token}")
+    print("Optional Variable (Settings -> Variables): YOUTUBE_PRIVACY = private (or public after audit)")
     print("========================================================\n")
 
 

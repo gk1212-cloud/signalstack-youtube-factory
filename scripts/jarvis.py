@@ -64,7 +64,8 @@ def _update_chapter_timestamps(job: Dict[str, Any], scene_durations: List[float]
 
 def _render_single_job(job: Dict[str, Any], config: Dict[str, Any], fps_override: int | None = None, fast_preview: bool = False) -> Dict[str, Any]:
     render_cfg = config.get("render", {})
-    job_dir = OUTPUT_DIR / job["job_id"]
+    subdir = job.get("output_subdir", job.get("track", "longform"))
+    job_dir = OUTPUT_DIR / subdir / job["job_id"]
     audio_dir = job_dir / "audio"
     audio_dir.mkdir(parents=True, exist_ok=True)
 
@@ -111,7 +112,7 @@ def _render_single_job(job: Dict[str, Any], config: Dict[str, Any], fps_override
 
     dim_key = "vertical" if job["aspect_ratio"] == "9:16" else "landscape"
     dims = render_cfg.get(dim_key, {"width": 1280, "height": 720})
-    fps = fps_override or int(render_cfg.get("fps", 20))
+    fps = fps_override or int(job.get("fps") or render_cfg.get("fps", 18))
     mp4_path = job_dir / f"{job['job_id']}.mp4"
     thumb_path = job_dir / f"{job['job_id']}_thumb.png"
 
@@ -151,6 +152,7 @@ def _render_single_job(job: Dict[str, Any], config: Dict[str, Any], fps_override
 
     return {
         "job_id": job["job_id"],
+        "track": job.get("track", "longform"),
         "mp4_path": str(mp4_path),
         "thumb_path": str(thumb_path),
         "metadata_path": str(metadata_path),
@@ -163,13 +165,14 @@ def _render_single_job(job: Dict[str, Any], config: Dict[str, Any], fps_override
 def main() -> int:
     parser = argparse.ArgumentParser(description="JARVIS Autonomous YouTube Video Factory")
     parser.add_argument("command", choices=["briefing", "run", "pivot"], nargs="?", default="briefing")
-    parser.add_argument("--mode", choices=["auto", "part", "oneshot", "both"], default="auto")
-    parser.add_argument("--style", default=None, help="Force one of the 9 visual styles for a new series")
+    parser.add_argument("--track", choices=["longform", "shorts"], default="longform", help="Independent pipeline track: longform (16:9, 5 parts) or shorts (9:16, 3 parts)")
+    parser.add_argument("--mode", choices=["auto", "part", "oneshot"], default="auto")
+    parser.add_argument("--style", default=None, help="Force one of the visual styles for a new series")
     parser.add_argument("--no-upload", action="store_true", help="Skip YouTube upload step")
     parser.add_argument("--skip-trends", action="store_true", help="Skip live trend RSS fetch")
     parser.add_argument("--fps", type=int, default=None, help="Override render FPS")
     parser.add_argument("--fast-preview", action="store_true", help="Cap scene duration for quick smoke test")
-    parser.add_argument("--no-commit-state", action="store_true", help="Do not update series_state.json")
+    parser.add_argument("--no-commit-state", action="store_true", help="Do not update track state JSON")
     args = parser.parse_args()
 
     config = load_yaml(CONFIG_PATH)
@@ -177,12 +180,13 @@ def main() -> int:
 
     if args.command == "run" and not args.no_upload:
         sync_res = sync_youtube_analytics()
-        print(f"[JARVIS] Analytics sync: {sync_res}")
+        print(f"[JARVIS:{args.track}] Analytics sync: {sync_res}")
 
     jobs, series_state, analytics = decide_next_jobs(
         mode=args.mode,
         forced_style=args.style,
         skip_trends=args.skip_trends,
+        track=args.track,
     )
     pivots = compute_pivot_recommendations(analytics)
 
@@ -190,23 +194,24 @@ def main() -> int:
         print(json.dumps({"pivots": pivots}, indent=2))
         return 0
 
+    track_out = OUTPUT_DIR / args.track
+    track_out.mkdir(parents=True, exist_ok=True)
+
     if args.command == "briefing":
         briefing = build_executive_briefing(diag, jobs, series_state, analytics, pivots)
-        OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        (OUTPUT_DIR / "jarvis_briefing.md").write_text(briefing, encoding="utf-8")
+        (track_out / "jarvis_briefing.md").write_text(briefing, encoding="utf-8")
         print(briefing)
         return 0
 
-    # Full autonomous mission
     if not diag["healthy"]:
-        print("[JARVIS] Pre-flight check failed:")
+        print(f"[JARVIS:{args.track}] Pre-flight check failed:")
         for w in diag["warnings"]:
             print(f"  - {w}")
         return 1
 
     results = []
     for job in jobs:
-        print(f"[JARVIS] Producing {job['job_id']} ({job['style']} | {job['aspect_ratio']})...")
+        print(f"[JARVIS:{args.track}] Producing {job['job_id']} ({job['style']} | {job['aspect_ratio']} | {job.get('part_number')}/{job.get('total_parts')})...")
         res = _render_single_job(job, config, fps_override=args.fps, fast_preview=args.fast_preview)
         if args.no_upload:
             res["upload_status"] = "skipped_no_upload_flag"
@@ -228,9 +233,8 @@ def main() -> int:
         results.append(res)
 
     briefing = build_executive_briefing(diag, jobs, series_state, analytics, pivots, render_results=results)
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    (OUTPUT_DIR / "jarvis_briefing.md").write_text(briefing, encoding="utf-8")
-    log_decision({"jobs": [r["job_id"] for r in results], "pivots": len(pivots), "healthy": diag["healthy"]})
+    (track_out / "jarvis_briefing.md").write_text(briefing, encoding="utf-8")
+    log_decision({"track": args.track, "jobs": [r["job_id"] for r in results], "pivots": len(pivots), "healthy": diag["healthy"]})
     print(briefing)
     return 0
 

@@ -1,62 +1,54 @@
-# SignalStack — JARVIS Autonomous YouTube Video Factory (\$0, No LLM)
+# SignalStack — Autonomous Dual-Track YouTube Factory (\$0, No LLM Required)
 
-A **100% free, code-only, USA-niche YouTube automation factory** powered by a **pure algorithmic JARVIS brain** (zero neural LLM models, zero paid API keys), scheduled free on **GitHub Actions**, with direct **YouTube Data API v3** uploads.
+Two **completely separate, autonomous pipelines** running free on **GitHub Actions**, uploading directly to **YouTube** via the official YouTube Data API v3, with **zero overlap** between Long-Form Videos and Shorts.
 
-## Why It's Built Like JARVIS (Without Any LLM Model)
-- **UCB1 Multi-Armed Bandit (`brain/algo_brain.py`)**: Balances exploiting winning USA niches, styles, and hook formulas while mathematically exploring under-tested arms.
-- **US Demand Trend Radar (`brain/trend_radar.py`)**: Mines live free Google Trends US RSS, Hacker News, and YouTube Autocomplete, then ranks topics by lexical curiosity + US high-RPM affinity.
-- **Genetic Hook Tournament**: Generates competing 3-second cold-open hooks, penalizes dead intros (*"welcome back"*), and picks the highest retention score.
-- **Smart Series Finite State Machine (`state/series_state.json`)**:
-  - **Run 1:** Generates/selects a fresh US topic → renders **Part 1**.
-  - **Run 2:** Automatically continues that exact series → renders **Part 2** (with 5-second recap bridge, deeper proof, and Part 3 cliffhanger).
-  - **Run 3 (Finale):** Renders **Part 3** + automatically emits a **One-Shot `9:16` Short (NO parts)** covering the whole story for cold discovery!
-  - **Run 4:** Archives the topic (never repeats!) and starts a brand-new US topic as **Part 1**.
-- **Executive Director (`brain/jarvis.py`)**: Runs pre-flight diagnostics, guards the free 10,000-unit daily YouTube quota, auto-queues failed/offline uploads to `state/upload_queue.json`, flags underperformers with A/B title-swap pivots, and writes `output/jarvis_briefing.md`.
+## Two Independent Tracks (Separate Workflows, Topics, State & Artifacts)
 
-## All 9 Built-In Code Video Styles
-1. `history_story` — Invention & History Sagas (e.g., Steam Engine, animated pistons/gears/timeline)
-2. `what_if` — Escalating "What If" domino scenarios (e.g., 30-day US grid failure)
-3. `what_would_you_do` — High-stakes A/B/C dilemmas with countdown timer (huge comment velocity!)
-4. `fireship` — Fast tech/coding explainers with animated IDE typing
-5. `vox` — Investigative US corridor maps, charts & doc highlights
-6. `3b1b` — Smooth math waves, geometry & physics systems
-7. `dataviz` — Animated bar-chart races & scaling counters
-8. `sysdesign` — Connected architecture node flows
-9. `shorts_quiz` — High-retention vertical hooks & trivia cards
+| Track | Workflow | Format | Parts / Series | Schedule | State Memory | Output Folder |
+|---|---|---|---|---|---|---|
+| **Long-Form Video** | [longform_video_factory.yml](.github/workflows/longform_video_factory.yml) | `16:9` (`1280×720`) | **5 Parts** (exceeds 4 parts! Deep 8-scene episodes) | Daily **`16:30 UTC`** (`11:30 AM EST` / `10:00 PM IST`) | `state/longform_state.json` | `output/longform/` |
+| **Shorts Series** | [shorts_factory.yml](.github/workflows/shorts_factory.yml) | `9:16` (`720×1280`) | **3 Parts** (punchy part-by-part vertical scripted series) | Daily **`14:00 UTC`** (`9:00 AM EST` / `7:30 PM IST`) | `state/shorts_state.json` | `output/shorts/` |
 
-## Local Commands
-```bash
-# Executive briefing & next-run decision preview (no render)
-python3 scripts/jarvis.py briefing
+**Cross-Track Topic Isolation:** Each track reads the other track's state file read-only and excludes its active & completed topics — so **Long-Form Videos and Shorts ALWAYS cover DIFFERENT topics**!
 
-# Render locally without uploading
-python3 scripts/jarvis.py run --no-upload
+## Autonomous Channel Agent Brain (`brain/`)
+- **Free Live Research** (`brain/live_researcher.py`): pulls fresh topics beyond history from Wikipedia, Reddit (`r/psychology`, `r/explainlikeimfive`, `r/todayilearned`, `r/science`, `r/technology`, `r/Economics`), Hacker News & Google Trends US.
+- **Human-Like Channel Manager** (`brain/channel_agent.py`): rotates 8 hook archetypes, drafts 5-part escalating long-form arcs or 3-part punchy Shorts arcs, and runs a `/100` self-critique pass.
+- **Multi-Voice Character Cast Director** (`brain/character_director.py` + `renderer/character_engine.html`): Alex, Sam, Dr. Maya & Exec act out every video in distinct free neural US voices with lip-sync, gestures, speech bubbles & dynamic boards.
+- **4-Tier Algorithmic SEO Engine** (`brain/seo_engine.py`): mines live US YouTube autocomplete, packs tags under 500 chars & scores SEO `/100`.
+- **UCB1 Learning Loop** (`brain/algo_brain.py` + `uploader/analytics_sync.py`): pulls real YouTube views/likes/comments and adapts future niche/style/hook selection automatically.
 
-# Force a specific style or emit BOTH part + one-shot Short
-python3 scripts/jarvis.py run --style what_would_you_do --mode both --no-upload
-
-# Inspect algorithmic pivot recommendations
-python3 scripts/jarvis.py pivot
-```
-
-## \$0 Scheduled Cloud Instance (GitHub Actions)
-1. Push this folder to a **public GitHub repository** (unlimited free Actions minutes; private gets 2,000 min/month free).
-2. The workflow [youtube_factory.yml](.github/workflows/youtube_factory.yml) automatically runs **every day at `16:30 UTC` (`11:30 AM EST` / `10:00 PM IST`)**—peak US YouTube viewing time.
-3. After each run it:
-   - Renders MP4 + `1280x720` thumbnail + synced chapters + SEO JSON
-   - Uploads directly to YouTube (if OAuth secrets are set)
-   - Saves workflow artifacts for 14 days
-   - Commits updated `state/` memory back to git so the next run picks up **Part N+1** automatically!
-
-## One-Time Direct YouTube Upload Setup (Free)
-1. Open Google Cloud Console → create a free project (no billing needed for Data API v3) → enable **YouTube Data API v3**.
-2. Create an **OAuth 2.0 Client ID** (Desktop app) and download `client_secret.json` to the repo root.
-3. Run:
+## Connect GitHub → YouTube (One-Time 5-Minute Setup)
+Google requires your personal consent screen to authorize uploads to your YouTube channel:
+1. Open [Google Cloud Console](https://console.cloud.google.com/) (free, no billing card required) → create a project → enable **YouTube Data API v3**.
+2. Go to **APIs & Services → OAuth consent screen** → External → add your Gmail as a **Test User**.
+3. Go to **Credentials → Create Credentials → OAuth client ID → Desktop app** → download JSON as `client_secret.json`.
+4. Run locally:
    ```bash
+   pip install google-auth-oauthlib google-api-python-client google-auth-httplib2
    python3 scripts/get_youtube_token.py
    ```
-4. Add the 3 printed values in **GitHub Repo → Settings → Secrets and variables → Actions**:
+5. Open **GitHub → Settings → Secrets and variables → Actions**:
+   https://github.com/gk1212-cloud/signalstack-youtube-factory/settings/secrets/actions
+   Add these **3 Repository Secrets**:
    - `YOUTUBE_CLIENT_ID`
    - `YOUTUBE_CLIENT_SECRET`
    - `YOUTUBE_REFRESH_TOKEN`
-5. *(Important YouTube caveat)* New unaudited Google API apps default uploads to **`private`** visibility. Flip videos public in YouTube Studio while testing, or submit Google's free YouTube API compliance audit to enable automatic `public` publishing.
+6. Click **Actions → Verify YouTube Connection → Run workflow** to confirm your channel connects cleanly (costs only **1** quota unit out of 10,000 daily).
+7. *(YouTube policy note)* New unaudited Google API apps default uploads to **`private`** visibility. Flip videos public in YouTube Studio while testing, or submit Google's free API compliance audit to set repo variable `YOUTUBE_PRIVACY=public`.
+
+## Local CLI Commands
+```bash
+# Preview next Long-Form episode (16:9, 5-part series)
+python3 scripts/jarvis.py briefing --track longform
+
+# Preview next Short episode (9:16, 3-part series — guaranteed DIFFERENT topic!)
+python3 scripts/jarvis.py briefing --track shorts
+
+# Render locally without uploading
+python3 scripts/jarvis.py run --track longform --no-upload
+python3 scripts/jarvis.py run --track shorts --no-upload
+
+# Verify YouTube OAuth connection
+python3 scripts/verify_youtube_connection.py
+```
