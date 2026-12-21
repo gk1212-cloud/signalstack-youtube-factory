@@ -8,7 +8,7 @@
       "score": 1.25
     },
     "us_money_econ": {
-      "runs": 0,
+      "runs": 1,
       "views": 0,
       "likes": 0,
       "comments": 0,
@@ -105,7 +105,7 @@
       "score": 1.25
     },
     "what_would_you_do": {
-      "runs": 0,
+      "runs": 1,
       "score": 1.3
     }
   },
@@ -119,7 +119,7 @@
       "score": 1.25
     },
     "stakes_countdown": {
-      "runs": 4,
+      "runs": 5,
       "score": 1.3
     },
     "mystery_gap": {
@@ -220,6 +220,24 @@
       "part_number": null,
       "youtube_video_id": null,
       "created_utc": "2026-12-21T11:36:09.386859+00:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "job_id": "shorts_why-free-credit-card-points-actually-c66767_ep1",
+      "track": "shorts",
+      "topic_id": "why-free-credit-card-points-actually-c66767",
+      "title": "The Hidden Card Fee (Part 1/3) #Shorts",
+      "niche": "us_money_econ",
+      "style": "what_would_you_do",
+      "hook_formula": "stakes_countdown",
+      "aspect_ratio": "9:16",
+      "is_oneshot": false,
+      "part_number": 1,
+      "total_parts": 3,
+      "youtube_video_id": null,
+      "created_utc": "2026-12-21T11:44:24.169328+00:00",
       "views": 0,
       "likes": 0,
       "comments": 0

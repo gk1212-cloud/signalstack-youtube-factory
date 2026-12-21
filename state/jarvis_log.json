@@ -66,6 +66,15 @@
       ],
       "pivots": 1,
       "healthy": true
+    },
+    {
+      "timestamp_utc": "2026-12-21T11:44:24.170634+00:00",
+      "track": "shorts",
+      "jobs": [
+        "shorts_why-free-credit-card-points-actually-c66767_ep1"
+      ],
+      "pivots": 1,
+      "healthy": true
     }
   ],
   "pivots": []
