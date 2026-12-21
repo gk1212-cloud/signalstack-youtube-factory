@@ -1,9 +1,352 @@
 {
   "track": "longform",
-  "active_series": null,
+  "active_series": {
+    "topic_id": "why-staying-up-one-night-hits-your-b-27a42e",
+    "track": "longform",
+    "niche": "psychology_mind",
+    "style": "what_if",
+    "hook_archetype": "myth_bust",
+    "title": "Why Staying Up One Night Hits Your Brain Like Being Drunk",
+    "short_title": "Sleep Loss Brain Test",
+    "thumb_text": "24 HRS NO SLEEP",
+    "keywords": [
+      "sleep deprivation brain",
+      "24 hours awake",
+      "psychology facts",
+      "health science"
+    ],
+    "domain": "Human Biology & Mind",
+    "total_parts": 5,
+    "research_source": "agent_non_history_universe",
+    "source": "channel_agent_non_history",
+    "parts": [
+      {
+        "subtitle": "The Shocking Anomaly Nobody Noticed",
+        "hook_stat": "Almost everything you were told about staying up one night hits your brain is backwards.",
+        "conflict": "After 17 to 19 hours awake, reaction time and focus drop to roughly a 0.05% blood-alcohol equivalent. Most casual observers only see the surface result and completely miss the trigger underneath.",
+        "deep_dive": "To understand why Sleep Loss Brain Test matters so much for everyday Americans, start with the baseline assumption everyone takes for granted. At 24 hours without sleep, cognitive impairment rivals 0.10%\u2014over the legal US driving limit. When those two facts collide, the textbook story falls apart fast.",
+        "visual_fact": "After 17 to 19 hours awake, reaction time and focus drop to roughly a 0.05% blood-alcohol equivalent.",
+        "counterpoint": "Wait\u2014if this pattern is so obvious once you zoom in, why do smart teams and regular people keep missing it year after year?",
+        "breakthrough": "Because short-term calm hides long-term buildup. At 24 hours without sleep, cognitive impairment rivals 0.10%\u2014over the legal US driving limit.",
+        "cliffhanger": "That's only chapter one of five\u2014Part 2 exposes the hidden origin and the first big mistake behind Sleep Loss Brain Test.",
+        "metrics": [
+          {
+            "label": "18 Hrs Awake",
+            "value": 0.05,
+            "unit": "%"
+          },
+          {
+            "label": "24 Hrs Awake",
+            "value": 0.1,
+            "unit": "%"
+          },
+          {
+            "label": "Micro-Sleep Risk",
+            "value": 4,
+            "unit": "x"
+          }
+        ],
+        "choices": null,
+        "code_lines": null,
+        "timeline": [
+          {
+            "year": "PHASE 1",
+            "event": "The quiet anomaly begins"
+          },
+          {
+            "year": "PHASE 2",
+            "event": "Surface headlines miss it"
+          },
+          {
+            "year": "PHASE 3",
+            "event": "Hidden pressure builds up"
+          },
+          {
+            "year": "PHASE 4",
+            "event": "First warning sign flashes"
+          }
+        ]
+      },
+      {
+        "subtitle": "Why The Obvious Explanation Fails",
+        "hook_stat": "If you guessed the usual headline explains Sleep Loss Brain Test, look closer\u2014the real failure started one layer deeper.",
+        "conflict": "At 24 hours without sleep, cognitive impairment rivals 0.10%\u2014over the legal US driving limit. People naturally blame the last event in the chain instead of the fragile setup that made it inevitable.",
+        "deep_dive": "Let's trace the real timeline step by step. First, incentives push the system to run hotter and leaner with smaller buffers. Second, small warning signals get dismissed as harmless noise. Worse, sleep-deprived brains lose the self-awareness to realize how badly they're slipping.",
+        "visual_fact": "At 24 hours without sleep, cognitive impairment rivals 0.10%\u2014over the legal US driving limit.",
+        "counterpoint": "Critics often argue better warnings alone would fix everything\u2014yet history and data show incentives beat warnings almost every time.",
+        "breakthrough": "Once you swap blame for systems thinking, the confusing puzzle clicks into one clean cause-and-effect map.",
+        "cliffhanger": "Now you see why the first guess fails\u2014Part 3 opens the hood on the exact mechanism powering Sleep Loss Brain Test.",
+        "metrics": [
+          {
+            "label": "18 Hrs Awake",
+            "value": 0.05,
+            "unit": "%"
+          },
+          {
+            "label": "24 Hrs Awake",
+            "value": 0.1,
+            "unit": "%"
+          },
+          {
+            "label": "Micro-Sleep Risk",
+            "value": 4,
+            "unit": "x"
+          }
+        ],
+        "choices": null,
+        "code_lines": null,
+        "timeline": [
+          {
+            "year": "STEP 1",
+            "event": "Incentives squeeze margins"
+          },
+          {
+            "year": "STEP 2",
+            "event": "Early warnings get ignored"
+          },
+          {
+            "year": "STEP 3",
+            "event": "Hidden rule takes control"
+          },
+          {
+            "year": "STEP 4",
+            "event": "Obvious fix backfires"
+          }
+        ]
+      },
+      {
+        "subtitle": "Inside The Engine: Step-By-Step Mechanics",
+        "hook_stat": "Part 3 is where the real mechanics behind Sleep Loss Brain Test snap into sharp focus.",
+        "conflict": "Worse, sleep-deprived brains lose the self-awareness to realize how badly they're slipping. Watch how one small input cascades across three separate layers before anyone can hit the brakes.",
+        "deep_dive": "Look at the architecture on the board: trigger flows into bottleneck, bottleneck feeds the amplifier, and the amplifier multiplies the final result. Experts warn that optimizing purely for speed wipes out the safety margin right before a crisis hits. That feedback loop is the secret engine driving the entire story.",
+        "visual_fact": "Worse, sleep-deprived brains lose the self-awareness to realize how badly they're slipping.",
+        "counterpoint": "People assume systems scale in a straight line\u2014double the input, double the output. In reality, feedback loops bend straight lines into sharp cliffs.",
+        "breakthrough": "When engineers map that exact loop, they can predict the stress point well before the public ever sees a headline about Sleep Loss Brain Test.",
+        "cliffhanger": "Seeing the engine is half the story\u2014Part 4 unleashes the full chain reaction at US scale.",
+        "metrics": [
+          {
+            "label": "18 Hrs Awake",
+            "value": 0.05,
+            "unit": "%"
+          },
+          {
+            "label": "24 Hrs Awake",
+            "value": 0.1,
+            "unit": "%"
+          },
+          {
+            "label": "Micro-Sleep Risk",
+            "value": 4,
+            "unit": "x"
+          }
+        ],
+        "code_lines": null,
+        "diagram_nodes": [
+          "Input",
+          "Bottleneck",
+          "Feedback",
+          "Amplifier",
+          "Outcome"
+        ]
+      },
+      {
+        "subtitle": "The Chain Reaction At Full Scale",
+        "hook_stat": "Here's the twist that turns Sleep Loss Brain Test from a neat curiosity into a high-stakes US reality.",
+        "conflict": "Experts warn that optimizing purely for speed wipes out the safety margin right before a crisis hits. When millions of people, devices, or dollars hit the same rule at the exact same moment, local glitches turn nationwide.",
+        "deep_dive": "Compare normal-day behavior against peak-stress behavior. Under calm conditions, everything looks effortless. Under stress, every hidden link gets exposed simultaneously. Adapting early isn't about guessing the future\u2014it's about spotting the bottleneck before everyone else.",
+        "visual_fact": "Experts warn that optimizing purely for speed wipes out the safety margin right before a crisis hits.",
+        "counterpoint": "The scariest misconception is thinking 'it hasn't broken yet, so it can't break.' Long quiet streaks actually breed overconfidence.",
+        "breakthrough": "That's why the smartest analysts measure resilience under worst-case stress instead of bragging about calm-day averages.",
+        "cliffhanger": "Everything builds to this\u2014Part 5 is the series finale with the full verdict on Sleep Loss Brain Test and your practical playbook.",
+        "metrics": [
+          {
+            "label": "18 Hrs Awake",
+            "value": 0.05,
+            "unit": "%"
+          },
+          {
+            "label": "24 Hrs Awake",
+            "value": 0.1,
+            "unit": "%"
+          },
+          {
+            "label": "Micro-Sleep Risk",
+            "value": 4,
+            "unit": "x"
+          }
+        ],
+        "bars": [
+          {
+            "label": "Calm Baseline",
+            "value": 24
+          },
+          {
+            "label": "Early Stress",
+            "value": 52
+          },
+          {
+            "label": "Peak Load",
+            "value": 81
+          },
+          {
+            "label": "Cascade Point",
+            "value": 98
+          }
+        ]
+      },
+      {
+        "subtitle": "Series Finale: The Verdict & Playbook",
+        "hook_stat": "Five episodes later, here is the final verdict on Why Staying Up One Night Hits Your Brain Like Being Drunk\u2014and what almost nobody applies tomorrow.",
+        "conflict": "Adapting early isn't about guessing the future\u2014it's about spotting the bottleneck before everyone else. Knowing the mechanics means you stop reacting on autopilot and start spotting the signal before the crowd.",
+        "deep_dive": "Let's connect the entire five-part arc: Part 1 exposed the anomaly, Part 2 shattered the obvious myth, Part 3 decoded the engine, and Part 4 stress-tested the cascade. Putting all four pieces together gives you a real mental model you can reuse anywhere.",
+        "visual_fact": "After 17 to 19 hours awake, reaction time and focus drop to roughly a 0.05% blood-alcohol equivalent.",
+        "counterpoint": "Remember: the goal isn't paranoia\u2014it's calm clarity. Small redundant buffers beat dramatic last-second reactions every single time.",
+        "breakthrough": "Check the hidden incentive, track the bottleneck, and respect feedback loops\u2014that's the complete Sleep Loss Brain Test playbook.",
+        "cliffhanger": "That wraps our 5-part deep dive! Subscribe for our brand-new 5-part topic starting tomorrow\u2014and check out today's separate Shorts series too.",
+        "metrics": [
+          {
+            "label": "18 Hrs Awake",
+            "value": 0.05,
+            "unit": "%"
+          },
+          {
+            "label": "24 Hrs Awake",
+            "value": 0.1,
+            "unit": "%"
+          },
+          {
+            "label": "Micro-Sleep Risk",
+            "value": 4,
+            "unit": "x"
+          }
+        ],
+        "bars": [
+          {
+            "label": "Autopilot",
+            "value": 22
+          },
+          {
+            "label": "Headline Reader",
+            "value": 49
+          },
+          {
+            "label": "Pattern Spotter",
+            "value": 76
+          },
+          {
+            "label": "Prepared Mind",
+            "value": 96
+          }
+        ]
+      }
+    ],
+    "agent_critique": {
+      "quality_score": 85,
+      "critique_notes": [],
+      "passed": true
+    },
+    "research_candidates_checked": 8,
+    "top_research_picks": [
+      "pick 3",
+      "Ask HN: What are your predictions for 2027?",
+      "is christmas eve a federal holiday"
+    ],
+    "last_completed_part": 1,
+    "completed_summaries": [
+      "After 17 to 19 hours awake, reaction time and focus drop to roughly a 0.05% blood-alcohol equivalent. Most casual observers only see the sur That's only chapter one of five\u2014Part 2 exposes the hidden origin and the first big mistake"
+    ],
+    "started_utc": "2026-12-21T11:43:11.018378+00:00",
+    "trends_snapshot": {
+      "google_trends_us": [
+        "pick 3",
+        "wnba",
+        "school delays",
+        "indiana fever",
+        "buffalo bills news",
+        "is christmas eve a federal holiday",
+        "weekend box office",
+        "ukraine news",
+        "ted lasso",
+        "school closings and delays"
+      ],
+      "hacker_news_top": [
+        "Working on Servo and improving the web platform for everyone",
+        "Formal Methods Theater",
+        "To Anthropic: \"Not a great way for paying back what you learned from others\"",
+        "Japan's smartphone act at one year: app fees fall, 4% switched browser or search",
+        "Ask HN: What are your predictions for 2027?",
+        "Unexpected goal drift during use of an internal model",
+        "Mistral 5 Architecture Notes",
+        "It took me 13 years to build a successor to Excel VBA"
+      ],
+      "youtube_autocomplete": [
+        "psychology",
+        "psychology in seattle",
+        "psychology of money",
+        "psychology facts",
+        "psychology podcast",
+        "psychology 101",
+        "psychology of verbal intelligence",
+        "psychology of sales"
+      ]
+    },
+    "algo_trace": {
+      "engine": "autonomous_channel_agent_v3_longform",
+      "track": "longform",
+      "style_rotation_mode": "round_robin_all_styles",
+      "remaining_style_queue": [
+        "vox",
+        "history_story",
+        "character_explainer",
+        "fireship",
+        "3b1b",
+        "sysdesign",
+        "dataviz",
+        "what_would_you_do"
+      ],
+      "niche_ucb_scores": {
+        "us_tech_ai": 2.0148,
+        "what_if_futures": 2.75,
+        "us_maps_infra": 2.8,
+        "psychology_mind": 2.82,
+        "space_science": 2.78
+      },
+      "picked_niche": "psychology_mind",
+      "style_ucb_scores": {
+        "what_if": 1.0
+      },
+      "picked_style": "what_if",
+      "research_source": "agent_non_history_universe",
+      "research_candidates_checked": 8,
+      "hook_archetype": "myth_bust",
+      "agent_critique_score": 85,
+      "top_ranked_trends": [
+        [
+          "Unexpected goal drift during use of an internal model",
+          0.7
+        ],
+        [
+          "psychology 101",
+          0.68
+        ],
+        [
+          "pick 3",
+          0.58
+        ],
+        [
+          "Ask HN: What are your predictions for 2027?",
+          0.58
+        ],
+        [
+          "Mistral 5 Architecture Notes",
+          0.58
+        ]
+      ],
+      "cross_track_excluded_count": 2
+    }
+  },
   "completed_topics": [],
   "style_queue": [
-    "what_if",
     "vox",
     "history_story",
     "character_explainer",
@@ -14,6 +357,7 @@
     "what_would_you_do"
   ],
   "round_robin_cycles": 1,
-  "run_count": 0,
-  "last_run_utc": null
+  "run_count": 1,
+  "last_run_utc": "2026-12-21T11:44:36.141662+00:00",
+  "last_aspect_ratio": "16:9"
 }
