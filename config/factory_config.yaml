@@ -38,31 +38,40 @@ niches:
     label: "US Maps, Geopolitics & Infrastructure"
     default_styles: ["vox", "dataviz", "what_if"]
     rpm_weight: 1.30
+  - id: "psychology_mind"
+    label: "Psychology, Brain Glitches & Human Behavior"
+    default_styles: ["character_explainer", "shorts_quiz", "what_if"]
+    rpm_weight: 1.25
+  - id: "space_science"
+    label: "Space, Extreme Physics & Future Science"
+    default_styles: ["what_if", "3b1b", "dataviz"]
+    rpm_weight: 1.22
+  - id: "everyday_secrets"
+    label: "Hidden Everyday Systems & Weird Truths"
+    default_styles: ["sysdesign", "vox", "character_explainer"]
+    rpm_weight: 1.20
 
 series_policy:
-  # Multi-part continuation: Run 1 = Part 1, Run 2 = Part 2, Run 3 = Finale (+ optional one-shot Short)
+  # Multi-part continuation: Run 1 = Part 1, Run 2 = Part 2, Run 3 = Finale
   default_parts_min: 3
   default_parts_max: 3
-  # "round_robin_all_styles" cycles through EVERY style one after another with fresh random topics!
-  # Set to "ucb1_bandit" to pick purely by UCB1 reward score.
+  # "round_robin_all_styles" cycles through EVERY style one after another with fresh researched topics!
   style_rotation_mode: "round_robin_all_styles"
   style_rotation_order:
-    - "history_story"
     - "what_if"
     - "what_would_you_do"
+    - "character_explainer"
     - "fireship"
     - "vox"
     - "3b1b"
     - "dataviz"
     - "sysdesign"
     - "shorts_quiz"
-    - "character_explainer"
-  # "16:9" for series parts (long-form), "9:16" for one-shot Short (no parts)
-  # Set series_aspect_mode: "alternate" if you want series parts to alternate 16:9 and 9:16
+    - "history_story"
+  # 16:9 for multi-part deep dive + 9:16 One-Shot Short EVERY SINGLE RUN for dual-format growth!
   series_aspect_mode: "16:9"
   emit_oneshot_short_on_finale: true
-  # Set true to generate BOTH the current part AND a one-shot Short every single run
-  emit_oneshot_short_every_run: false
+  emit_oneshot_short_every_run: true
 
 brain:
   # "algorithm_only" = pure CS/AI algorithms (UCB1 bandit, trend scorer, hook tournament, state machine) — zero model/key!

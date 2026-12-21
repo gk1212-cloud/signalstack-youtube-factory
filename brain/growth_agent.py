@@ -17,6 +17,7 @@ from brain.algo_brain import (
     ucb1_select,
 )
 from brain.character_director import build_character_show_spec
+from brain.channel_agent import run_autonomous_channel_agent
 from brain.seo_engine import build_tiered_tags, score_seo_package
 from brain.topic_engine import generate_new_series_plan
 from brain.trend_radar import collect_us_trends
@@ -187,7 +188,10 @@ def _build_seo_package(
     if series.get("style") == "what_would_you_do" and part_num == 1:
         pinned_comment = "Quick vote before Part 2 drops: Are you picking A, B, or C? Defend your move below!"
     elif series.get("style") == "what_if":
-        pinned_comment = f"Be honest: how many days would you last in this scenario? Drop your prediction below (Part {part_num}/{total_parts})."
+        if "grid" in series.get("title", "").lower() or "blackout" in series.get("title", "").lower():
+            pinned_comment = f"Be honest: how many days would you last in this scenario? Drop your prediction below (Part {part_num}/{total_parts})."
+        else:
+            pinned_comment = f"How do you think this plays out in America over the next 5 years? Drop your take below!"
     elif is_oneshot:
         pinned_comment = "Should we turn this into a deeper 3-part breakdown next? Comment your pick!"
     else:
@@ -469,20 +473,35 @@ def decide_next_jobs(mode: str = "auto", forced_style: Optional[str] = None, ski
         trends = {} if skip_trends else collect_us_trends(picked_niche["label"].split(",")[0].lower())
         ranked_trends = rank_live_trends(trends, picked_niche.get("label", "").split())
         completed_ids = {t["topic_id"] for t in series_state.get("completed_topics", []) if isinstance(t, dict)}
+        recent_history = analytics.get("videos", [])[-8:]
 
-        plan = generate_new_series_plan(picked_niche, picked_style, trends, completed_ids, config, rng=rng)
+        # Autonomous human-like Channel Agent: Observe -> Live Research -> Draft -> Self-Critique
+        plan = run_autonomous_channel_agent(
+            target_niche=picked_niche,
+            picked_style=picked_style,
+            completed_ids=completed_ids,
+            recent_history=recent_history,
+            config=config,
+            skip_network=skip_trends,
+            rng=rng,
+        )
         plan["last_completed_part"] = 0
         plan["completed_summaries"] = []
         plan["started_utc"] = datetime.now(timezone.utc).isoformat()
         plan["trends_snapshot"] = trends
+        critique = plan.get("agent_critique", {})
         plan["algo_trace"] = {
-            "engine": "pure_algorithm_ucb1_no_llm",
+            "engine": "autonomous_channel_agent_v2_no_llm",
             "style_rotation_mode": rotation_mode,
             "remaining_style_queue": series_state.get("style_queue", []),
             "niche_ucb_scores": niche_ucb,
             "picked_niche": plan.get("niche", picked_niche_id),
             "style_ucb_scores": style_ucb,
             "picked_style": plan.get("style", picked_style),
+            "research_source": plan.get("research_source", "offline"),
+            "research_candidates_checked": plan.get("research_candidates_checked", 0),
+            "hook_archetype": plan.get("hook_archetype", "curiosity_gap"),
+            "agent_critique_score": critique.get("quality_score", 0),
             "top_ranked_trends": ranked_trends[:5],
         }
         series_state["active_series"] = plan
@@ -565,6 +584,12 @@ def decide_next_jobs(mode: str = "auto", forced_style: Optional[str] = None, ski
             "style": series_obj["style"],
             "style_config": style_cfg,
             "hook_formula": "shock_stat",
+            "algo_trace": {
+                **series_obj.get("algo_trace", {}),
+                "character_mode": char_mode if use_chars else "motion_graphics",
+                "winning_title_ctr_score": seo.get("title_ctr_score"),
+                "seo_score": seo.get("seo_score"),
+            },
             "aspect_ratio": "9:16",
             "is_oneshot": True,
             "part_number": None,

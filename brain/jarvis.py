@@ -187,8 +187,10 @@ def build_executive_briefing(
         lines.append(f"  - Thumbnail Text: `{job['seo']['thumb_text']}` (`{job['seo']['thumb_badge']}`) | Peak US Slot: `{job['seo']['recommended_upload_est']}`")
         if job["seo"].get("seo_score") is not None:
             lines.append(f"  - SEO Health Score: `{job['seo']['seo_score']}/100` (`{job['seo'].get('tag_count', 0)}` tags, `{job['seo'].get('tag_chars', 0)}` chars)")
-        lines.append(f"  - Debate Comment: *{job['seo']['pinned_comment']}*")
         trace = job.get("algo_trace", {})
+        if trace.get("research_source"):
+            lines.append(f"  - Agent Research: `{trace['research_source']}` | Hook Archetype: `{trace.get('hook_archetype', 'auto')}` | Critique: `{trace.get('agent_critique_score', '-')}/100`")
+        lines.append(f"  - Debate Comment: *{job['seo']['pinned_comment']}*")
         if trace.get("hook_tournament"):
             top_h = trace["hook_tournament"][0]
             lines.append(f"  - Hook Tournament Winner Score: `{top_h['score']}` ({top_h['formula']})")

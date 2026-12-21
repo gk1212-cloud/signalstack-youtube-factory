@@ -48,6 +48,27 @@
       "likes": 0,
       "comments": 0,
       "score": 1.3
+    },
+    "psychology_mind": {
+      "runs": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "score": 1.32
+    },
+    "space_science": {
+      "runs": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "score": 1.28
+    },
+    "everyday_secrets": {
+      "runs": 0,
+      "views": 0,
+      "likes": 0,
+      "comments": 0,
+      "score": 1.26
     }
   },
   "style_scores": {

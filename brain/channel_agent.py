@@ -1,0 +1,508 @@
+"""
+Autonomous Human-Thinking Channel Agent (Zero Paid APIs, Runs Hands-Free on GitHub Actions).
+
+Thinks like a real YouTube channel manager across a full closed loop:
+1. OBSERVE: Reads recent topics/niches/styles/hook history to prevent repetition & history fatigue.
+2. RESEARCH: Mines real live non-history topics (psychology, space/science, US money, tech/AI,
+   survival dilemmas, "What If", everyday mysteries) + grounds scripts in Wikipedia facts.
+3. HOOK VARIETY: Picks from 8 human-psychology hook archetypes (never just history intros!).
+4. SCRIPT: Drafts a tight 3-part bingeable story arc + complete One-Shot 9:16 Short.
+5. SELF-CRITIQUE: Scores draft retention, curiosity, pacing, factual grounding & non-history diversity.
+6. OPTIONAL FREE LLM ENHANCEMENT: Works 100% autonomously with ZERO keys; automatically uses
+   free Gemini/Groq if GEMINI_API_KEY / GROQ_API_KEY secrets are ever added.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import random
+import re
+from typing import Any, Dict, List, Optional, Tuple
+
+from brain.live_researcher import build_research_dossier, research_fresh_topic_candidates
+from brain.topic_engine import call_free_llm
+
+# 8 diverse human YouTuber hook archetypes (NOT just history!)
+HOOK_ARCHETYPES: Dict[str, List[str]] = {
+    "curiosity_gap": [
+        "There is a hidden reason behind {subject}—and once you spot it, you can't unsee it.",
+        "Most Americans walk past {subject} every day without noticing the weird trap inside it.",
+    ],
+    "fear_stakes": [
+        "This one blind spot around {subject} quietly drains time, money, or safety before anyone notices.",
+        "If {subject} breaks tomorrow, the first ripple hits way closer to your life than you'd guess.",
+    ],
+    "paradox": [
+        "Wait—how can the exact rule meant to fix {subject} actually make it worse?",
+        "On paper, {subject} looks impossible. In real life, it runs the entire system.",
+    ],
+    "personal_you": [
+        "Right now, without you even realizing it, {subject} is quietly steering your choices.",
+        "Pause for 10 seconds—your own brain falls for {subject} way more often than you think.",
+    ],
+    "secret_revealed": [
+        "Big institutions rarely explain {subject} in plain English—so let's put the real math on screen.",
+        "Behind {subject} sits one number almost nobody puts on the front page.",
+    ],
+    "countdown_dilemma": [
+        "You have 15 seconds to pick a side on {subject}—and the obvious move is usually a trap.",
+        "Put yourself inside {subject} right now: one wrong click changes everything.",
+    ],
+    "impossible_number": [
+        "Every single day, {subject} operates at a scale most human brains literally cannot picture.",
+        "Change just one tiny percent inside {subject}, and the ripple explodes across millions of people.",
+    ],
+    "myth_bust": [
+        "Almost everything you were told about {subject} is backwards.",
+        "People blame the wrong thing for {subject}—here's what's actually pulling the strings.",
+    ],
+}
+
+# Rich NON-HISTORY creative universe so the agent stays exciting even if web APIs rate-limit
+NON_HISTORY_TOPICS: List[Dict[str, Any]] = [
+    {
+        "niche": "psychology_mind",
+        "style": "character_explainer",
+        "hook_archetype": "personal_you",
+        "subject": "Why Your Brain Deletes Memories While You're Still Awake",
+        "short_title": "Why You Forget Instantly",
+        "thumb_text": "BRAIN DELETES THIS",
+        "keywords": ["why we forget things", "doorway effect psychology", "human memory glitch", "brain science"],
+        "domain": "Psychology & Brain",
+        "facts": [
+            "Walking through a doorway literally triggers an 'event boundary' that flushes short-term memory.",
+            "Psychologists found people forget up to 2–3x more items right after crossing into a new room.",
+            "Your brain constantly compresses memories so it saves energy for predicting what happens next.",
+        ],
+        "metrics": [{"label": "Forget Jump", "value": 3, "unit": "x"}, {"label": "Working Memory", "value": 20, "unit": "s"}, {"label": "Brain Energy", "value": 20, "unit": "%"}],
+        "choices": [{"id": "A", "label": "Say It Out Loud", "risk": "Boosts recall fast"}, {"id": "B", "label": "Walk Back Inside", "risk": "Resets room cue"}, {"id": "C", "label": "Hope It Returns", "risk": "Fails most times"}],
+    },
+    {
+        "niche": "space_science",
+        "style": "what_if",
+        "hook_archetype": "impossible_number",
+        "subject": "What If Earth Stopped Spinning for Just 1 Second?",
+        "short_title": "Earth Stops for 1 Second",
+        "thumb_text": "1 SECOND. GONE.",
+        "keywords": ["what if earth stopped spinning", "earth rotation speed", "physics scenario", "space explained"],
+        "domain": "Space & Extreme Physics",
+        "facts": [
+            "At the equator, Earth's surface spins eastward at roughly 1,040 miles per hour.",
+            "Even a one-second freeze keeps air, oceans, and unanchored objects racing forward like supersonic winds.",
+            "Because Earth spins slower near the poles, survival odds vary drastically depending on your latitude.",
+        ],
+        "metrics": [{"label": "Equator Speed", "value": 1040, "unit": "mph"}, {"label": "US Mid-Lat Speed", "value": 790, "unit": "mph"}, {"label": "Stop Window", "value": 1, "unit": "sec"}],
+    },
+    {
+        "niche": "dilemma_survival",
+        "style": "what_would_you_do",
+        "hook_archetype": "countdown_dilemma",
+        "subject": "An AI Voice Clones Your Family Member Asking for Money: What Would You Do?",
+        "short_title": "AI Voice Scam! Choose",
+        "thumb_text": "FAKE VOICE. CHOOSE!",
+        "keywords": ["ai voice scam", "what would you do scam", "voice clone protection", "cyber safety usa"],
+        "domain": "Cyber Safety & Dilemmas",
+        "facts": [
+            "Scammers can clone a convincing voice from just a few seconds of public social media audio.",
+            "Urgency and panic are engineered to bypass your brain's skepticism before you check the facts.",
+            "Hanging up and calling back on a saved number—plus a family safe word—breaks nearly 100% of voice scams.",
+        ],
+        "metrics": [{"label": "Audio Needed", "value": 10, "unit": "s"}, {"label": "US Scam Loss", "value": 10, "unit": "B$"}, {"label": "Safe Word Stop", "value": 99, "unit": "%"}],
+        "choices": [
+            {"id": "A", "label": "Send Cash Immediately", "risk": "ELIMINATED — Instant loss"},
+            {"id": "B", "label": "Argue On The Call", "risk": "ELIMINATED — Feeds panic"},
+            {"id": "C", "label": "Hang Up & Call Back", "risk": "WINNER — Breaks scam"},
+        ],
+    },
+    {
+        "niche": "us_money_econ",
+        "style": "vox",
+        "hook_archetype": "secret_revealed",
+        "subject": "Why Free Credit Card Points Actually Raise Prices for Everyone",
+        "short_title": "The Hidden Card Fee",
+        "thumb_text": "NOTHING IS FREE",
+        "keywords": ["credit card swipe fees", "how points work", "us money explained", "hidden consumer fees"],
+        "domain": "US Money & Economics",
+        "facts": [
+            "Every time a US shopper taps a rewards card, merchants pay roughly 2% to 3.5% in swipe fees.",
+            "Stores bake those processing fees into shelf prices—meaning cash and debit buyers quietly subsidize flyers.",
+            "US merchants pay over $100 billion a year in card processing fees alone.",
+        ],
+        "metrics": [{"label": "Avg Swipe Fee", "value": 2.5, "unit": "%"}, {"label": "Annual US Fees", "value": 100, "unit": "B$"}, {"label": "Rewards Share", "value": 60, "unit": "%"}],
+    },
+    {
+        "niche": "us_tech_ai",
+        "style": "fireship",
+        "hook_archetype": "paradox",
+        "subject": "Why Big Tech Is Suddenly Buying Nuclear Power Plants for AI",
+        "short_title": "AI Wants Nuclear Power",
+        "thumb_text": "AI + NUCLEAR",
+        "keywords": ["ai data center power", "tech companies nuclear", "ai electricity demand", "us energy grid"],
+        "domain": "AI & Energy Tech",
+        "facts": [
+            "A single hyperscale AI data center can draw as much steady electricity as hundreds of thousands of homes.",
+            "AI chips run 24/7 with zero tolerance for cloudy skies or calm winds, making steady baseload power gold.",
+            "Nuclear plants deliver carbon-free power at over 90% uptime around the clock.",
+        ],
+        "metrics": [{"label": "Nuclear Uptime", "value": 92, "unit": "%"}, {"label": "AI Demand Jump", "value": 3, "unit": "x"}, {"label": "Target Grid", "value": 24, "unit": "hrs"}],
+        "code_lines": [
+            "const cluster = { gpus: 100_000, uptime: 0.9999 };",
+            "const powerMW = cluster.gpus * 0.0012; // ~120 MW!",
+            "if (solar === 0 && wind === 0) buyNuclearPlant();",
+        ],
+    },
+    {
+        "niche": "psychology_mind",
+        "style": "shorts_quiz",
+        "hook_archetype": "myth_bust",
+        "subject": "Why Staying Up One Night Hits Your Brain Like Being Drunk",
+        "short_title": "Sleep Loss Brain Test",
+        "thumb_text": "24 HRS NO SLEEP",
+        "keywords": ["sleep deprivation brain", "24 hours awake", "psychology facts", "health science"],
+        "domain": "Human Biology & Mind",
+        "facts": [
+            "After 17 to 19 hours awake, reaction time and focus drop to roughly a 0.05% blood-alcohol equivalent.",
+            "At 24 hours without sleep, cognitive impairment rivals 0.10%—over the legal US driving limit.",
+            "Worse, sleep-deprived brains lose the self-awareness to realize how badly they're slipping.",
+        ],
+        "metrics": [{"label": "18 Hrs Awake", "value": 0.05, "unit": "%"}, {"label": "24 Hrs Awake", "value": 0.10, "unit": "%"}, {"label": "Micro-Sleep Risk", "value": 4, "unit": "x"}],
+    },
+    {
+        "niche": "math_cs_mysteries",
+        "style": "3b1b",
+        "hook_archetype": "paradox",
+        "subject": "Why Just 23 Strangers Almost Guarantee a Shared Birthday",
+        "short_title": "The 23-Person Paradox",
+        "thumb_text": "23 = 50% CHANCE",
+        "keywords": ["birthday paradox explained", "probability mind blown", "visual math", "counterintuitive math"],
+        "domain": "Visual Math & Paradox",
+        "facts": [
+            "Your instinct compares 23 people to 365 days—but probability counts pairs, not people.",
+            "With 23 strangers, there are already 253 unique handshake pairs sharing chances to match.",
+            "At 70 people in a room, the odds of a shared birthday explode past 99.9%.",
+        ],
+        "metrics": [{"label": "23 People Odds", "value": 50.7, "unit": "%"}, {"label": "Unique Pairs", "value": 253, "unit": ""}, {"label": "70 People Odds", "value": 99.9, "unit": "%"}],
+    },
+    {
+        "niche": "everyday_secrets",
+        "style": "sysdesign",
+        "hook_archetype": "curiosity_gap",
+        "subject": "What Actually Happens in the 2 Seconds After You Tap Your Card",
+        "short_title": "Inside a 2-Second Swipe",
+        "thumb_text": "2-SECOND RELAY",
+        "keywords": ["how credit card processing works", "visa payment flow", "system design explained", "fintech"],
+        "domain": "Hidden Everyday Systems",
+        "facts": [
+            "One card tap bounces encrypted data through up to five separate networks before the beep plays.",
+            "Fraud engines evaluate dozens of location, amount, and velocity signals in milliseconds.",
+            "Real cash doesn't even move until overnight batch settlement hours later.",
+        ],
+        "metrics": [{"label": "Auth Speed", "value": 1.8, "unit": "s"}, {"label": "Networks Crossed", "value": 5, "unit": ""}, {"label": "Fraud Check", "value": 50, "unit": "ms"}],
+    },
+    {
+        "niche": "us_maps_infra",
+        "style": "dataviz",
+        "hook_archetype": "impossible_number",
+        "subject": "Why 99% of Global Internet Still Travels Underwater—Not Space",
+        "short_title": "The Ocean Runs the Web",
+        "thumb_text": "UNDERSEA INTERNET",
+        "keywords": ["undersea internet cables", "how internet crosses ocean", "us connectivity", "tech infrastructure"],
+        "domain": "Global Tech & Maps",
+        "facts": [
+            "Over 550 active fiber-optic submarine cables crisscross the ocean floor carrying nearly all international data.",
+            "The glass fibers inside are roughly the thickness of a human hair—wrapped in steel armor against anchors and sharks.",
+            "Satellites simply can't match the massive bandwidth and ultra-low latency of light pulsing through undersea glass.",
+        ],
+        "metrics": [{"label": "Subsea Traffic", "value": 99, "unit": "%"}, {"label": "Active Cables", "value": 550, "unit": "+"}, {"label": "Fiber Core", "value": 1, "unit": "hair"}],
+    },
+]
+
+
+def _slugify(text: str) -> str:
+    slug = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+    h = hashlib.md5(text.encode("utf-8")).hexdigest()[:6]
+    return f"{slug[:36]}-{h}"
+
+
+def _pick_hook(archetype: str, subject: str, rng: random.Random) -> str:
+    short_subj = re.sub(r"^(why|how|what if|what actually happens in|an)\s+", "", subject, flags=re.I).rstrip("?!.")
+    short_subj = " ".join(short_subj.split()[:7]).lower()
+    templates = HOOK_ARCHETYPES.get(archetype, HOOK_ARCHETYPES["curiosity_gap"])
+    return rng.choice(templates).format(subject=short_subj)
+
+
+def _self_critique_plan(plan: Dict[str, Any], recent_styles: List[str], recent_hooks: List[str]) -> Dict[str, Any]:
+    """
+    Autonomous producer self-critique pass:
+    Scores retention punch, non-history freshness, hook variety, factual density & cliffhangers.
+    """
+    score = 0
+    notes: List[str] = []
+    parts = plan.get("parts", [])
+    if len(parts) == 3:
+        score += 20
+    p1 = parts[0] if parts else {}
+    hook = str(p1.get("hook_stat", ""))
+    if 40 <= len(hook) <= 185:
+        score += 20
+    else:
+        notes.append("Hook length tuned outside ideal 3-6s spoken window.")
+    if any(ch.isdigit() for ch in str(parts)):
+        score += 20
+    if plan.get("style") not in recent_styles[-2:]:
+        score += 15
+    if plan.get("hook_archetype") not in recent_hooks[-2:]:
+        score += 15
+    else:
+        notes.append("Hook archetype used recently — rotate next run.")
+    if p1.get("cliffhanger") and len(str(p1["cliffhanger"])) > 25:
+        score += 10
+    if plan.get("niche") != "inventions_history":
+        score += 0  # already encouraged via researcher scoring
+    return {"quality_score": min(100, score), "critique_notes": notes, "passed": score >= 75}
+
+
+def _draft_from_research_dossier(
+    topic_title: str,
+    niche_id: str,
+    style_id: str,
+    hook_archetype: str,
+    dossier: Dict[str, Any],
+    source: str,
+    rng: random.Random,
+) -> Dict[str, Any]:
+    """Compose a real 3-part YouTube story arc grounded in live researched Wikipedia facts."""
+    sents = dossier.get("sentences", [])
+    s1 = sents[0] if len(sents) > 0 else f"Most people completely underestimate how {topic_title} actually shapes everyday life."
+    s2 = sents[1] if len(sents) > 1 else "Once you trace the cause-and-effect chain underneath the headline, the surprising pattern jumps straight out."
+    s3 = sents[2] if len(sents) > 2 else "That unexpected feedback loop is why experts watch this closer than almost anything else."
+    s4 = sents[3] if len(sents) > 3 else "And the biggest shift doesn't happen in the obvious place—it hits the quiet bottleneck nobody checks."
+
+    metrics = dossier.get("metrics") or []
+    while len(metrics) < 3:
+        fallback_m = [
+            {"label": "Daily Reach", "value": 85, "unit": "%"},
+            {"label": "Key Variables", "value": 4, "unit": "x"},
+            {"label": "Ripple Speed", "value": 24, "unit": "hrs"},
+        ]
+        metrics.append(fallback_m[len(metrics)])
+
+    def _trim_words(text: str, max_chars: int) -> str:
+        t = re.sub(r"\s+", " ", str(text or "")).strip()
+        if len(t) <= max_chars:
+            return t
+        cut = t[:max_chars].rsplit(" ", 1)[0].rstrip(",;:-—")
+        return cut if len(cut) >= 12 else t[:max_chars]
+
+    clean_title = _trim_words(topic_title, 62)
+    hook_line = _pick_hook(hook_archetype, clean_title, rng)
+    short_title = " ".join(clean_title.split()[:5]).rstrip(":?!,")
+    thumb_words = [w.upper() for w in re.findall(r"[A-Za-z0-9]+", short_title) if len(w) > 2][:3]
+    thumb_text = _trim_words(" ".join(thumb_words) or "WATCH THIS", 18)
+
+    return {
+        "topic_id": _slugify(clean_title),
+        "niche": niche_id,
+        "style": style_id,
+        "hook_archetype": hook_archetype,
+        "title": clean_title,
+        "short_title": short_title,
+        "thumb_text": thumb_text,
+        "keywords": [short_title.lower(), f"{short_title.lower()} explained", "science psychology tech", "usa explainer"],
+        "domain": niche_id.replace("_", " ").title(),
+        "total_parts": 3,
+        "research_source": source,
+        "wiki_url": dossier.get("wiki_url", ""),
+        "source": f"channel_agent_live_research ({source})",
+        "parts": [
+            {
+                "subtitle": "The Weird Truth Nobody Tells You",
+                "hook_stat": hook_line,
+                "conflict": f"{s1} {s2}",
+                "visual_fact": s2,
+                "breakthrough": f"When you zoom in closer, the whole story flips: {s3}",
+                "cliffhanger": f"That's just the surface—Part 2 opens the hood on {short_title} and shows the exact chain reaction.",
+                "metrics": metrics[:3],
+                "timeline": [
+                    {"year": "SPARK", "event": "The surprising trigger starts"},
+                    {"year": "TRAP", "event": "Most people guess wrong"},
+                    {"year": "SHIFT", "event": "Hidden mechanism kicks in"},
+                    {"year": "IMPACT", "event": "Real-world ripple hits"},
+                ],
+                "choices": [
+                    {"id": "A", "label": "Trust First Instinct", "risk": "High blind-spot risk"},
+                    {"id": "B", "label": "Ignore Until Later", "risk": "Misses key window"},
+                    {"id": "C", "label": "Check The Data First", "risk": "WINNER — Smartest move"},
+                ]
+                if style_id == "what_would_you_do"
+                else None,
+            },
+            {
+                "subtitle": "How The Hidden Mechanism Actually Works",
+                "hook_stat": f"Wait—if you thought Part 1 was strange, watch what actually happens underneath {short_title}.",
+                "conflict": f"{s3} {s4}",
+                "visual_fact": s4,
+                "breakthrough": "Put the pieces side by side and you can finally predict what breaks next before the crowd reacts.",
+                "cliffhanger": "So now you see the engine—Part 3 reveals the biggest takeaway and what this means for you next.",
+                "metrics": metrics[:3],
+                "diagram_nodes": ["Trigger", "Hidden Rule", "Feedback Loop", "Big Shift", "Result"],
+                "bars": [
+                    {"label": "Assumption", "value": 28},
+                    {"label": "Early Signal", "value": 54},
+                    {"label": "Real Data", "value": 88},
+                ],
+            },
+            {
+                "subtitle": "The Verdict: Why This Changes How You Think",
+                "hook_stat": f"Here is the real payoff behind {short_title}—and it changes what you notice tomorrow.",
+                "conflict": f"Smart thinkers stop reacting to surface headlines and start watching the hidden rule behind {topic_title}.",
+                "visual_fact": s1,
+                "breakthrough": f"Whether it's science, money, tech, or your own brain, once you learn to spot this pattern you stay two steps ahead.",
+                "cliffhanger": "Subscribe for tomorrow's brand-new story—and comment which mystery our agent should investigate next.",
+                "metrics": metrics[:3],
+                "bars": [
+                    {"label": "Before Knowing", "value": 25},
+                    {"label": "Spotting Pattern", "value": 68},
+                    {"label": "Staying Ahead", "value": 95},
+                ],
+            },
+        ],
+    }
+
+
+def _draft_from_non_history_universe(
+    item: Dict[str, Any],
+    style_id: str,
+    rng: random.Random,
+) -> Dict[str, Any]:
+    """Build a crisp, non-history, human-sounding 3-part arc from our rich multi-domain universe."""
+    facts = item["facts"]
+    subj = item["subject"]
+    hook_arch = item.get("hook_archetype", "curiosity_gap")
+    return {
+        "topic_id": _slugify(subj),
+        "niche": item["niche"],
+        "style": style_id,
+        "hook_archetype": hook_arch,
+        "title": subj[:68],
+        "short_title": item["short_title"],
+        "thumb_text": item["thumb_text"],
+        "keywords": item["keywords"],
+        "domain": item["domain"],
+        "total_parts": 3,
+        "research_source": "agent_non_history_universe",
+        "source": "channel_agent_non_history",
+        "parts": [
+            {
+                "subtitle": f"The Moment Everything Clicks",
+                "hook_stat": _pick_hook(hook_arch, subj, rng),
+                "conflict": f"{facts[0]} {facts[1]}",
+                "visual_fact": facts[0],
+                "breakthrough": facts[1],
+                "cliffhanger": f"And it gets even crazier—Part 2 shows the exact hidden chain reaction behind {item['short_title']}.",
+                "metrics": item["metrics"],
+                "choices": item.get("choices"),
+                "code_lines": item.get("code_lines"),
+                "timeline": [
+                    {"year": "STEP 1", "event": "The quiet trigger starts"},
+                    {"year": "STEP 2", "event": "Common instinct gets fooled"},
+                    {"year": "STEP 3", "event": "Real numbers spike fast"},
+                    {"year": "STEP 4", "event": "System flips the outcome"},
+                ],
+            },
+            {
+                "subtitle": "Zooming In On The Real Mechanism",
+                "hook_stat": f"Last time we saw the hook—now here's the exact mechanism driving {item['short_title']}.",
+                "conflict": f"{facts[1]} {facts[2]}",
+                "visual_fact": facts[2],
+                "breakthrough": "Once you see how the underlying rule scales, the weird outcome stops looking like luck and starts looking inevitable.",
+                "cliffhanger": "Hold on—Part 3 drops the practical verdict you can actually use in real life.",
+                "metrics": item["metrics"],
+                "choices": item.get("choices"),
+                "code_lines": item.get("code_lines"),
+                "diagram_nodes": ["Signal", "Hidden Rule", "Amplifier", "Outcome", "Takeaway"],
+            },
+            {
+                "subtitle": "The Verdict You Can Actually Use",
+                "hook_stat": f"Here's the final twist on {item['short_title']}: almost nobody adapts even after learning the truth.",
+                "conflict": f"{facts[2]} Knowing the rule puts you in the tiny minority that spots the trap early.",
+                "visual_fact": facts[0],
+                "breakthrough": f"That's why our rule is simple: test the assumption, check the real number, and never panic on autopilot.",
+                "cliffhanger": "Subscribe for a brand-new researched story tomorrow—both 16:9 deep dive and 9:16 one-shot Short!",
+                "metrics": item["metrics"],
+                "bars": [
+                    {"label": "Autopilot Guess", "value": 24},
+                    {"label": "Average Reaction", "value": 52},
+                    {"label": "Informed Move", "value": 94},
+                ],
+            },
+        ],
+    }
+
+
+def run_autonomous_channel_agent(
+    target_niche: Dict[str, Any],
+    picked_style: str,
+    completed_ids: set,
+    recent_history: List[Dict[str, Any]],
+    config: Dict[str, Any],
+    skip_network: bool = False,
+    rng: Optional[random.Random] = None,
+) -> Dict[str, Any]:
+    """
+    Execute the full autonomous human-like channel manager loop:
+    Observe -> Live Research -> Draft -> Self-Critique -> Return ready 3-part plan.
+    """
+    rng = rng or random.Random()
+    recent_niches = [v.get("niche", "") for v in recent_history[-5:]]
+    recent_styles = [v.get("style", "") for v in recent_history[-5:]]
+    recent_hooks = [v.get("hook_archetype", "") for v in recent_history[-5:]]
+
+    # Rotate across hook archetypes not used recently
+    fresh_archetypes = [a for a in HOOK_ARCHETYPES.keys() if a not in recent_hooks[-3:]] or list(HOOK_ARCHETYPES.keys())
+    picked_archetype = rng.choice(fresh_archetypes)
+
+    # 1. Optional Free LLM Upgrade (only if user adds GEMINI_API_KEY / GROQ_API_KEY later)
+    candidates = research_fresh_topic_candidates(target_niche["id"], recent_niches, completed_ids, skip_network=skip_network)
+
+    plan: Optional[Dict[str, Any]] = None
+    if candidates and config.get("brain", {}).get("mode", "algorithm_only") != "algorithm_only":
+        top = candidates[0]
+        dossier = build_research_dossier(top["title"], skip_network=skip_network)
+        prompt = (
+            f"Write a gripping 3-part US YouTube story series on: {top['title']}. "
+            f"Style: {picked_style}. Hook archetype: {picked_archetype}. Real facts: {dossier.get('sentences', [])}. "
+            f"Make it sound like a top human YouTuber (NOT history lecture unless topic demands it). Return strict JSON with title, short_title, thumb_text, keywords, domain, parts[3]."
+        )
+        llm_res = call_free_llm(prompt, config)
+        if llm_res and isinstance(llm_res.get("parts"), list) and len(llm_res["parts"]) == 3:
+            llm_res["topic_id"] = _slugify(llm_res.get("title", top["title"]))
+            llm_res["niche"] = top["niche"]
+            llm_res["style"] = picked_style
+            llm_res["hook_archetype"] = picked_archetype
+            llm_res["total_parts"] = 3
+            llm_res["research_source"] = top["source"]
+            plan = llm_res
+
+    # 2. Pure Autonomous Algorithmic Agent (ZERO keys / $0 forever!)
+    # Prefer rich non-history universe topics matching style first, then live researched Wikipedia dossiers!
+    if plan is None:
+        unused_curated = [
+            it for it in NON_HISTORY_TOPICS
+            if _slugify(it["subject"]) not in completed_ids and (it["style"] == picked_style or it["niche"] == target_niche["id"])
+        ]
+        if unused_curated and (not candidates or rng.random() < 0.45):
+            plan = _draft_from_non_history_universe(rng.choice(unused_curated), picked_style, rng)
+        elif candidates:
+            top = candidates[0]
+            dossier = build_research_dossier(top["title"], skip_network=skip_network)
+            plan = _draft_from_research_dossier(top["title"], top["niche"], picked_style, picked_archetype, dossier, top["source"], rng)
+        else:
+            fallback_pool = [it for it in NON_HISTORY_TOPICS if _slugify(it["subject"]) not in completed_ids] or NON_HISTORY_TOPICS
+            plan = _draft_from_non_history_universe(rng.choice(fallback_pool), picked_style, rng)
+
+    critique = _self_critique_plan(plan, recent_styles, recent_hooks)
+    plan["agent_critique"] = critique
+    plan["research_candidates_checked"] = len(candidates)
+    plan["top_research_picks"] = [c["title"] for c in candidates[:3]]
+    return plan

@@ -26,7 +26,7 @@ permissions:
 jobs:
   jarvis-mission:
     runs-on: ubuntu-latest
-    timeout-minutes: 35
+    timeout-minutes: 40
 
     steps:
       - name: Checkout repository
@@ -49,11 +49,13 @@ jobs:
           playwright install chromium
           playwright install-deps chromium
 
-      - name: Run JARVIS Autonomous Mission
+      - name: Run Autonomous Channel Agent (Dual 16:9 + 9:16)
         env:
           YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           YOUTUBE_PRIVACY: ${{ vars.YOUTUBE_PRIVACY || 'private' }}
         run: |
           ARGS="run --mode ${{ inputs.mode || 'auto' }}"
@@ -77,12 +79,13 @@ jobs:
             output/jarvis_briefing.md
           retention-days: 14
 
-      - name: Persist JARVIS Memory (Part N state, UCB1 bandit, logs)
+      - name: Persist JARVIS Memory (Part N state, research history, UCB1 bandit)
         run: |
           git config user.name "jarvis-video-factory[bot]"
           git config user.email "jarvis-bot@users.noreply.github.com"
           git add state/
           if ! git diff --cached --quiet; then
-            git commit -m "chore(jarvis): update series state & analytics memory [run #${{ github.run_number }}]"
+            git commit -m "chore(agent): update series state & learning memory [run #${{ github.run_number }}]"
+            git pull --rebase origin main || true
             git push
           fi
