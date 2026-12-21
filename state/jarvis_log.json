@@ -48,6 +48,15 @@
       ],
       "pivots": 1,
       "healthy": true
+    },
+    {
+      "timestamp_utc": "2026-12-21T11:18:20.525805+00:00",
+      "jobs": [
+        "the-steam-engine-that-built-modern-a-664a56_ep3",
+        "the-steam-engine-that-built-modern-a-664a56_oneshot_short"
+      ],
+      "pivots": 1,
+      "healthy": true
     }
   ],
   "pivots": []
