@@ -57,6 +57,15 @@
       ],
       "pivots": 1,
       "healthy": true
+    },
+    {
+      "timestamp_utc": "2026-12-21T11:36:09.388136+00:00",
+      "jobs": [
+        "japan-s-smartphone-act-at-one-year-a-268f4c_ep1",
+        "japan-s-smartphone-act-at-one-year-a-268f4c_oneshot_short"
+      ],
+      "pivots": 1,
+      "healthy": true
     }
   ],
   "pivots": []

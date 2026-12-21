@@ -1,5 +1,257 @@
 {
-  "active_series": null,
+  "active_series": {
+    "topic_id": "japan-s-smartphone-act-at-one-year-a-268f4c",
+    "niche": "us_tech_ai",
+    "style": "what_if",
+    "hook_archetype": "countdown_dilemma",
+    "title": "Japan's smartphone act at one year: app fees fall, 4%",
+    "short_title": "Japan's smartphone act at one",
+    "thumb_text": "JAPAN SMARTPHONE",
+    "keywords": [
+      "japan's smartphone act at one",
+      "japan's smartphone act at one explained",
+      "science psychology tech",
+      "usa explainer"
+    ],
+    "domain": "Us Tech Ai",
+    "total_parts": 3,
+    "research_source": "hacker_news",
+    "wiki_url": "https://en.wikipedia.org/wiki/Smartphone",
+    "source": "channel_agent_live_research (hacker_news)",
+    "parts": [
+      {
+        "subtitle": "The Weird Truth Nobody Tells You",
+        "hook_stat": "Put yourself inside japan's smartphone act at one year: app right now: one wrong click changes everything.",
+        "conflict": "A smartphone is a mobile device that combines the functionality of a traditional mobile phone with advanced computing capabilities. It typically has a touchscreen interface, allowing users to access a wide range of applications and services, such as web browsing, email, and social media, as well as multimedia playback and streaming.",
+        "visual_fact": "It typically has a touchscreen interface, allowing users to access a wide range of applications and services, such as web browsing, email, and social media, as well as multimedia playback and streaming.",
+        "breakthrough": "When you zoom in closer, the whole story flips: Smartphones have built-in cameras, GPS navigation, and support for various communication methods, including voice calls, text messaging, ad-hoc networking, and internet-based messaging apps.",
+        "cliffhanger": "That's just the surface\u2014Part 2 opens the hood on Japan's smartphone act at one and shows the exact chain reaction.",
+        "metrics": [
+          {
+            "label": "Daily Reach",
+            "value": 85,
+            "unit": "%"
+          },
+          {
+            "label": "Key Variables",
+            "value": 4,
+            "unit": "x"
+          },
+          {
+            "label": "Ripple Speed",
+            "value": 24,
+            "unit": "hrs"
+          }
+        ],
+        "timeline": [
+          {
+            "year": "SPARK",
+            "event": "The surprising trigger starts"
+          },
+          {
+            "year": "TRAP",
+            "event": "Most people guess wrong"
+          },
+          {
+            "year": "SHIFT",
+            "event": "Hidden mechanism kicks in"
+          },
+          {
+            "year": "IMPACT",
+            "event": "Real-world ripple hits"
+          }
+        ],
+        "choices": null
+      },
+      {
+        "subtitle": "How The Hidden Mechanism Actually Works",
+        "hook_stat": "Wait\u2014if you thought Part 1 was strange, watch what actually happens underneath Japan's smartphone act at one.",
+        "conflict": "Smartphones have built-in cameras, GPS navigation, and support for various communication methods, including voice calls, text messaging, ad-hoc networking, and internet-based messaging apps. Smartphones are distinguished from older-design feature phones by their more advanced hardware capabilities and extensive mobile operating systems, access to the internet, business applications, mobile payments, and multimedia functionality, including music, video, gaming, radio, and television.",
+        "visual_fact": "Smartphones are distinguished from older-design feature phones by their more advanced hardware capabilities and extensive mobile operating systems, access to the internet, business applications, mobile payments, and multimedia functionality, including music, video, gaming, radio, and television.",
+        "breakthrough": "Put the pieces side by side and you can finally predict what breaks next before the crowd reacts.",
+        "cliffhanger": "So now you see the engine\u2014Part 3 reveals the biggest takeaway and what this means for you next.",
+        "metrics": [
+          {
+            "label": "Daily Reach",
+            "value": 85,
+            "unit": "%"
+          },
+          {
+            "label": "Key Variables",
+            "value": 4,
+            "unit": "x"
+          },
+          {
+            "label": "Ripple Speed",
+            "value": 24,
+            "unit": "hrs"
+          }
+        ],
+        "diagram_nodes": [
+          "Trigger",
+          "Hidden Rule",
+          "Feedback Loop",
+          "Big Shift",
+          "Result"
+        ],
+        "bars": [
+          {
+            "label": "Assumption",
+            "value": 28
+          },
+          {
+            "label": "Early Signal",
+            "value": 54
+          },
+          {
+            "label": "Real Data",
+            "value": 88
+          }
+        ]
+      },
+      {
+        "subtitle": "The Verdict: Why This Changes How You Think",
+        "hook_stat": "Here is the real payoff behind Japan's smartphone act at one\u2014and it changes what you notice tomorrow.",
+        "conflict": "Smart thinkers stop reacting to surface headlines and start watching the hidden rule behind Japan's smartphone act at one year: app fees fall, 4% switched browser or search.",
+        "visual_fact": "A smartphone is a mobile device that combines the functionality of a traditional mobile phone with advanced computing capabilities.",
+        "breakthrough": "Whether it's science, money, tech, or your own brain, once you learn to spot this pattern you stay two steps ahead.",
+        "cliffhanger": "Subscribe for tomorrow's brand-new story\u2014and comment which mystery our agent should investigate next.",
+        "metrics": [
+          {
+            "label": "Daily Reach",
+            "value": 85,
+            "unit": "%"
+          },
+          {
+            "label": "Key Variables",
+            "value": 4,
+            "unit": "x"
+          },
+          {
+            "label": "Ripple Speed",
+            "value": 24,
+            "unit": "hrs"
+          }
+        ],
+        "bars": [
+          {
+            "label": "Before Knowing",
+            "value": 25
+          },
+          {
+            "label": "Spotting Pattern",
+            "value": 68
+          },
+          {
+            "label": "Staying Ahead",
+            "value": 95
+          }
+        ]
+      }
+    ],
+    "agent_critique": {
+      "quality_score": 100,
+      "critique_notes": [],
+      "passed": true
+    },
+    "research_candidates_checked": 8,
+    "top_research_picks": [
+      "Japan's smartphone act at one year: app fees fall, 4% switched browser or search",
+      "Ask HN: What are your predictions for 2027?",
+      "To Anthropic: \"Not a great way for paying back what you learned from others\""
+    ],
+    "last_completed_part": 1,
+    "completed_summaries": [
+      "A smartphone is a mobile device that combines the functionality of a traditional mobile phone with advanced computing capabilities. It typic That's just the surface\u2014Part 2 opens the hood on Japan's smartphone act at one and shows t"
+    ],
+    "started_utc": "2026-12-21T11:33:49.190386+00:00",
+    "trends_snapshot": {
+      "google_trends_us": [
+        "school delays",
+        "wnba",
+        "indiana fever",
+        "buffalo bills news",
+        "ukraine news",
+        "ted lasso",
+        "school closings and delays",
+        "\u6613\u70bc\u7ea2",
+        "yemen",
+        "epstein files released"
+      ],
+      "hacker_news_top": [
+        "Working on Servo and improving the web platform for everyone",
+        "Formal Methods Theater",
+        "To Anthropic: \"Not a great way for paying back what you learned from others\"",
+        "Japan's smartphone act at one year: app fees fall, 4% switched browser or search",
+        "Ask HN: What are your predictions for 2027?",
+        "Unexpected goal drift during use of an internal model",
+        "Mistral 5 Architecture Notes",
+        "It took me 13 years to build a successor to Excel VBA"
+      ],
+      "youtube_autocomplete": [
+        "psychology",
+        "psychology in seattle",
+        "psychology of money",
+        "psychology facts",
+        "psychology podcast",
+        "psychology 101",
+        "psychology of verbal intelligence",
+        "psychology of sales"
+      ]
+    },
+    "algo_trace": {
+      "engine": "autonomous_channel_agent_v2_no_llm",
+      "style_rotation_mode": "round_robin_all_styles",
+      "remaining_style_queue": [
+        "what_would_you_do",
+        "fireship",
+        "vox",
+        "3b1b",
+        "dataviz",
+        "sysdesign",
+        "shorts_quiz",
+        "character_explainer"
+      ],
+      "niche_ucb_scores": {
+        "us_tech_ai": 2.75,
+        "what_if_futures": 2.75,
+        "us_maps_infra": 2.8,
+        "psychology_mind": 2.82,
+        "space_science": 2.78
+      },
+      "picked_niche": "us_tech_ai",
+      "style_ucb_scores": {
+        "what_if": 1.0
+      },
+      "picked_style": "what_if",
+      "research_source": "hacker_news",
+      "research_candidates_checked": 8,
+      "hook_archetype": "countdown_dilemma",
+      "agent_critique_score": 100,
+      "top_ranked_trends": [
+        [
+          "Unexpected goal drift during use of an internal model",
+          0.7
+        ],
+        [
+          "psychology 101",
+          0.68
+        ],
+        [
+          "Ask HN: What are your predictions for 2027?",
+          0.58
+        ],
+        [
+          "Mistral 5 Architecture Notes",
+          0.58
+        ],
+        [
+          "ukraine news",
+          0.52
+        ]
+      ]
+    }
+  },
   "pending_oneshot_short": null,
   "completed_topics": [
     {
@@ -10,11 +262,10 @@
       "completed_utc": "2026-12-21T11:17:30.857736+00:00"
     }
   ],
-  "run_count": 4,
+  "run_count": 6,
   "last_aspect_ratio": "9:16",
-  "last_run_utc": "2026-12-21T11:18:20.524795+00:00",
+  "last_run_utc": "2026-12-21T11:36:09.386859+00:00",
   "style_queue": [
-    "what_if",
     "what_would_you_do",
     "fireship",
     "vox",

@@ -1,7 +1,7 @@
 {
   "niche_scores": {
     "us_tech_ai": {
-      "runs": 0,
+      "runs": 2,
       "views": 0,
       "likes": 0,
       "comments": 0,
@@ -101,7 +101,7 @@
       "score": 1.25
     },
     "what_if": {
-      "runs": 0,
+      "runs": 2,
       "score": 1.25
     },
     "what_would_you_do": {
@@ -111,7 +111,7 @@
   },
   "hook_scores": {
     "shock_stat": {
-      "runs": 1,
+      "runs": 2,
       "score": 1.2
     },
     "contradiction": {
@@ -119,7 +119,7 @@
       "score": 1.25
     },
     "stakes_countdown": {
-      "runs": 3,
+      "runs": 4,
       "score": 1.3
     },
     "mystery_gap": {
@@ -188,6 +188,38 @@
       "part_number": null,
       "youtube_video_id": null,
       "created_utc": "2026-12-21T11:18:20.524795+00:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "job_id": "japan-s-smartphone-act-at-one-year-a-268f4c_ep1",
+      "topic_id": "japan-s-smartphone-act-at-one-year-a-268f4c",
+      "title": "The Truth About Japan's smartphone act at one (Part 1/3)",
+      "niche": "us_tech_ai",
+      "style": "what_if",
+      "hook_formula": "stakes_countdown",
+      "aspect_ratio": "16:9",
+      "is_oneshot": false,
+      "part_number": 1,
+      "youtube_video_id": null,
+      "created_utc": "2026-12-21T11:35:16.543370+00:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 0
+    },
+    {
+      "job_id": "japan-s-smartphone-act-at-one-year-a-268f4c_oneshot_short",
+      "topic_id": "japan-s-smartphone-act-at-one-year-a-268f4c",
+      "title": "Why Japan's smartphone act at one Actually Matters #Shorts",
+      "niche": "us_tech_ai",
+      "style": "what_if",
+      "hook_formula": "shock_stat",
+      "aspect_ratio": "9:16",
+      "is_oneshot": true,
+      "part_number": null,
+      "youtube_video_id": null,
+      "created_utc": "2026-12-21T11:36:09.386859+00:00",
       "views": 0,
       "likes": 0,
       "comments": 0
