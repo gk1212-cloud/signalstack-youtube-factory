@@ -11,6 +11,15 @@ Two **completely separate, autonomous pipelines** running free on **GitHub Actio
 
 **Cross-Track Topic Isolation:** Each track reads the other track's state file read-only and excludes its active & completed topics — so **Long-Form Videos and Shorts ALWAYS cover DIFFERENT topics**!
 
+**Alternating Turn Baton (`state/turn_controller.json`):**
+Both workflows stay completely separate, coordinated by one tiny baton:
+1. **Shorts Story A:** `Part 1/3` → `Part 2/3` → `Part 3/3` *(story complete → baton flips to `longform`!)*
+2. **Long-Form Video:** **1 episode** (`Ep. 1/5`, on a DIFFERENT topic → baton immediately flips back to `shorts`!)
+3. **Shorts Story B:** `Part 1/3` → `Part 2/3` → `Part 3/3` *(story complete → baton flips to `longform`!)*
+4. **Long-Form Video:** **1 episode** (`Ep. 2/5` → baton flips back to `shorts`!) — *repeats forever!*
+
+*(Pass `force_run: true` in GitHub Actions or `--force` in CLI to run either track immediately out of turn.)*
+
 ## Autonomous Channel Agent Brain (`brain/`)
 - **Free Live Research** (`brain/live_researcher.py`): pulls fresh topics beyond history from Wikipedia, Reddit (`r/psychology`, `r/explainlikeimfive`, `r/todayilearned`, `r/science`, `r/technology`, `r/Economics`), Hacker News & Google Trends US.
 - **Human-Like Channel Manager** (`brain/channel_agent.py`): rotates 8 hook archetypes, drafts 5-part escalating long-form arcs or 3-part punchy Shorts arcs, and runs a `/100` self-critique pass.

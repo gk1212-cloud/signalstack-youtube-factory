@@ -31,6 +31,7 @@ from brain.jarvis import (
     log_decision,
     run_preflight_diagnostics,
 )
+from brain.turn_controller import advance_turn_after_job, check_turn_allowed, load_turn_state
 from renderer.character_renderer import render_character_mp4
 from renderer.thumbnail_renderer import render_thumbnail_png
 from renderer.video_renderer import render_video_mp4
@@ -164,7 +165,7 @@ def _render_single_job(job: Dict[str, Any], config: Dict[str, Any], fps_override
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="JARVIS Autonomous YouTube Video Factory")
-    parser.add_argument("command", choices=["briefing", "run", "pivot"], nargs="?", default="briefing")
+    parser.add_argument("command", choices=["briefing", "run", "pivot", "baton"], nargs="?", default="briefing")
     parser.add_argument("--track", choices=["longform", "shorts"], default="longform", help="Independent pipeline track: longform (16:9, 5 parts) or shorts (9:16, 3 parts)")
     parser.add_argument("--mode", choices=["auto", "part", "oneshot"], default="auto")
     parser.add_argument("--style", default=None, help="Force one of the visual styles for a new series")
@@ -173,10 +174,33 @@ def main() -> int:
     parser.add_argument("--fps", type=int, default=None, help="Override render FPS")
     parser.add_argument("--fast-preview", action="store_true", help="Cap scene duration for quick smoke test")
     parser.add_argument("--no-commit-state", action="store_true", help="Do not update track state JSON")
+    parser.add_argument("--force", action="store_true", help="Bypass the turn baton and run this track immediately")
     args = parser.parse_args()
+
+    if args.command == "baton":
+        print(json.dumps(load_turn_state(), indent=2))
+        return 0
 
     config = load_yaml(CONFIG_PATH)
     diag = run_preflight_diagnostics()
+    allowed, turn_reason, turn_state = check_turn_allowed(args.track, force=args.force)
+
+    track_out = OUTPUT_DIR / args.track
+    track_out.mkdir(parents=True, exist_ok=True)
+
+    # On scheduled/normal runs, cleanly skip (exit 0) if the baton belongs to the other track!
+    if args.command == "run" and not allowed:
+        msg = (
+            f"# JARVIS Turn Gate — SKIPPED (`{args.track}`)\n"
+            f"**Reason:** {turn_reason}\n"
+            f"**Next Turn:** `{turn_state.get('next_turn')}`  |  "
+            f"**Shorts Stories Completed:** {turn_state.get('shorts_stories_completed', 0)}  |  "
+            f"**Long-Form Videos Generated:** {turn_state.get('longform_videos_generated', 0)}\n\n"
+            f"Rule: Complete a full Shorts story first -> generate 1 Long-Form video -> next Shorts story -> repeat.\n"
+        )
+        (track_out / "jarvis_briefing.md").write_text(msg, encoding="utf-8")
+        print(msg)
+        return 0
 
     if args.command == "run" and not args.no_upload:
         sync_res = sync_youtube_analytics()
@@ -194,11 +218,15 @@ def main() -> int:
         print(json.dumps({"pivots": pivots}, indent=2))
         return 0
 
-    track_out = OUTPUT_DIR / args.track
-    track_out.mkdir(parents=True, exist_ok=True)
-
     if args.command == "briefing":
         briefing = build_executive_briefing(diag, jobs, series_state, analytics, pivots)
+        briefing += (
+            f"\n## Turn Baton Status\n"
+            f"- **Allowed Now (`{args.track}`):** `{allowed}` ({turn_reason})\n"
+            f"- **Next Turn:** `{turn_state.get('next_turn')}` | "
+            f"**Shorts Stories Completed:** {turn_state.get('shorts_stories_completed', 0)} | "
+            f"**Long-Form Videos Generated:** {turn_state.get('longform_videos_generated', 0)}\n"
+        )
         (track_out / "jarvis_briefing.md").write_text(briefing, encoding="utf-8")
         print(briefing)
         return 0
@@ -230,11 +258,15 @@ def main() -> int:
 
         if not args.no_commit_state:
             commit_job_completion(job, series_state, analytics, video_id=vid_id)
+            series_completed = (not job["is_oneshot"]) and (int(job.get("part_number") or 0) >= int(job.get("total_parts") or 1))
+            turn_state = advance_turn_after_job(job, series_completed=series_completed, force_used=args.force)
+            res["next_turn_after"] = turn_state["next_turn"]
         results.append(res)
 
     briefing = build_executive_briefing(diag, jobs, series_state, analytics, pivots, render_results=results)
+    briefing += f"\n## Turn Baton Updated\n- **Next Turn:** `{turn_state.get('next_turn')}` | **Shorts Stories Done:** {turn_state.get('shorts_stories_completed', 0)} | **Long-Form Videos Done:** {turn_state.get('longform_videos_generated', 0)}\n"
     (track_out / "jarvis_briefing.md").write_text(briefing, encoding="utf-8")
-    log_decision({"track": args.track, "jobs": [r["job_id"] for r in results], "pivots": len(pivots), "healthy": diag["healthy"]})
+    log_decision({"track": args.track, "jobs": [r["job_id"] for r in results], "next_turn": turn_state.get("next_turn"), "pivots": len(pivots), "healthy": diag["healthy"]})
     print(briefing)
     return 0
 
