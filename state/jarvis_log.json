@@ -1,5 +1,7 @@
 {
-  "quota_by_date": {},
+  "quota_by_date": {
+    "2026-12-22": 1650
+  },
   "decisions": [
     {
       "timestamp_utc": "2026-12-21T10:37:54.012922+00:00",
@@ -73,6 +75,16 @@
       "jobs": [
         "shorts_why-free-credit-card-points-actually-c66767_ep1"
       ],
+      "pivots": 1,
+      "healthy": true
+    },
+    {
+      "timestamp_utc": "2026-12-22T04:12:01.671644+00:00",
+      "track": "shorts",
+      "jobs": [
+        "shorts_why-free-credit-card-points-actually-c66767_ep2"
+      ],
+      "next_turn": "shorts",
       "pivots": 1,
       "healthy": true
     }
