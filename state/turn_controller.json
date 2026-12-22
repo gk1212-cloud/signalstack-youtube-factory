@@ -1,7 +1,7 @@
 {
-  "next_turn": "shorts",
+  "next_turn": "longform",
   "last_completed_turn": "shorts",
-  "shorts_stories_completed": 0,
+  "shorts_stories_completed": 1,
   "longform_videos_generated": 0,
   "turn_history": [
     {
@@ -12,7 +12,16 @@
       "part": "2/3",
       "next_turn_after": "shorts",
       "utc": "2026-12-22T04:12:01.671246+00:00"
+    },
+    {
+      "track": "shorts",
+      "event": "shorts_story_completed",
+      "job_id": "shorts_why-free-credit-card-points-actually-c66767_ep3",
+      "topic_id": "why-free-credit-card-points-actually-c66767",
+      "part": "3/3",
+      "next_turn_after": "longform",
+      "utc": "2026-12-22T23:56:15.455250+00:00"
     }
   ],
-  "updated_utc": "2026-12-22T04:12:01.671246+00:00"
+  "updated_utc": "2026-12-22T23:56:15.455250+00:00"
 }
