@@ -77,7 +77,7 @@ def upload_video_bundle(
     from googleapiclient.http import MediaFileUpload
 
     seo = job["seo"]
-    privacy = os.getenv("YOUTUBE_PRIVACY", yt_config.get("default_privacy", "private"))
+    privacy = os.getenv("YOUTUBE_PRIVACY", yt_config.get("default_privacy", "public"))
     body = {
         "snippet": {
             "title": seo["title"],

@@ -150,8 +150,9 @@ render:
   ffmpeg_crf: 23
 
 youtube:
-  # Default safely to "private" until your Google API app audit approves public uploads
-  default_privacy: "private"
+  # Google lifted the unverified-project private upload restriction in Nov 2026!
+  # Uploads publish directly as "public" within the default daily quota.
+  default_privacy: "public"
   category_id: "28"  # Science & Technology (use "27" for Education)
   made_for_kids: false
   contains_synthetic_media: true
