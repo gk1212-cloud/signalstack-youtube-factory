@@ -203,8 +203,11 @@ def main() -> int:
         return 0
 
     if args.command == "run" and not args.no_upload:
-        sync_res = sync_youtube_analytics()
-        print(f"[JARVIS:{args.track}] Analytics sync: {sync_res}")
+        try:
+            sync_res = sync_youtube_analytics()
+            print(f"[JARVIS:{args.track}] Analytics sync: {sync_res}")
+        except Exception as exc:
+            print(f"[JARVIS:{args.track}] Analytics sync skipped due to error: {type(exc).__name__}: {exc}")
 
     jobs, series_state, analytics = decide_next_jobs(
         mode=args.mode,

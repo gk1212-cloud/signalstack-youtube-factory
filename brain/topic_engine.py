@@ -488,62 +488,84 @@ def _extract_json_block(text: str) -> Optional[Dict[str, Any]]:
 
 
 def call_free_llm(prompt: str, config: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """Try free-tier Gemini API, then Groq free tier. Returns parsed JSON or None."""
+    """Try no-card free-tier Gemini models, then Groq free tier. Returns parsed JSON or None."""
     llm_cfg = config.get("llm", {})
     providers = llm_cfg.get("providers", ["gemini", "groq", "offline"])
     temperature = float(llm_cfg.get("temperature", 0.85))
+    system_prompt = (
+        "You are an elite US YouTube storytelling writer. "
+        "Write punchy, high-retention, human-sounding stories with concrete numbers, tension, and real twists. "
+        "Never use generic filler sentences or repeat phrases across parts. Return ONLY valid JSON."
+    )
 
     for provider in providers:
         if provider == "gemini":
             key = os.getenv("GEMINI_API_KEY", "").strip()
             if not key:
                 continue
-            model = llm_cfg.get("gemini_model", "gemini-2.0-flash")
-            url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
-            payload = {
-                "contents": [{"parts": [{"text": prompt}]}],
-                "generationConfig": {
-                    "temperature": temperature,
-                    "responseMimeType": "application/json",
-                },
-            }
-            try:
-                r = requests.post(url, json=payload, timeout=45)
-                r.raise_for_status()
-                text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-                parsed = _extract_json_block(text)
-                if parsed:
-                    parsed["_llm_provider"] = f"gemini:{model}"
-                    return parsed
-            except Exception:
-                continue
+            gemini_models = llm_cfg.get("gemini_models") or [
+                llm_cfg.get("gemini_model", "gemini-3.8-flash"),
+                "gemini-3.5-flash-lite",
+            ]
+            for model in gemini_models:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+                payload = {
+                    "systemInstruction": {"parts": [{"text": system_prompt}]},
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {
+                        "temperature": temperature,
+                        "responseMimeType": "application/json",
+                    },
+                }
+                try:
+                    r = requests.post(url, json=payload, timeout=45)
+                    if r.status_code == 429:
+                        print(f"[LLM] Gemini {model} rate-limited (429), trying fallback...")
+                        continue
+                    r.raise_for_status()
+                    text = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                    parsed = _extract_json_block(text)
+                    if parsed:
+                        parsed["_llm_provider"] = f"gemini:{model}"
+                        return parsed
+                except Exception as exc:
+                    print(f"[LLM] Gemini {model} unavailable ({type(exc).__name__}), trying fallback...")
+                    continue
 
         elif provider == "groq":
             key = os.getenv("GROQ_API_KEY", "").strip()
             if not key:
                 continue
-            model = llm_cfg.get("groq_model", "llama-3.3-70b-versatile")
+            groq_models = llm_cfg.get("groq_models") or [
+                llm_cfg.get("groq_model", "openai/gpt-oss-120b"),
+                "qwen/qwen3.8-27b",
+            ]
             url = "https://api.groq.com/openai/v1/chat/completions"
             headers = {"Authorization": f"Bearer {key}", "Content-Type": "application/json"}
-            payload = {
-                "model": model,
-                "temperature": temperature,
-                "response_format": {"type": "json_object"},
-                "messages": [
-                    {"role": "system", "content": "You are a top US YouTube producer & growth strategist. Return ONLY valid JSON."},
-                    {"role": "user", "content": prompt},
-                ],
-            }
-            try:
-                r = requests.post(url, headers=headers, json=payload, timeout=45)
-                r.raise_for_status()
-                text = r.json()["choices"][0]["message"]["content"]
-                parsed = _extract_json_block(text)
-                if parsed:
-                    parsed["_llm_provider"] = f"groq:{model}"
-                    return parsed
-            except Exception:
-                continue
+            for model in groq_models:
+                payload = {
+                    "model": model,
+                    "temperature": temperature,
+                    "response_format": {"type": "json_object"},
+                    "messages": [
+                        {"role": "system", "content": system_prompt},
+                        {"role": "user", "content": prompt},
+                    ],
+                }
+                try:
+                    r = requests.post(url, headers=headers, json=payload, timeout=45)
+                    if r.status_code == 429:
+                        print(f"[LLM] Groq {model} rate-limited (429), trying fallback...")
+                        continue
+                    r.raise_for_status()
+                    text = r.json()["choices"][0]["message"]["content"]
+                    parsed = _extract_json_block(text)
+                    if parsed:
+                        parsed["_llm_provider"] = f"groq:{model}"
+                        return parsed
+                except Exception as exc:
+                    print(f"[LLM] Groq {model} unavailable ({type(exc).__name__}), trying fallback...")
+                    continue
 
     return None
 

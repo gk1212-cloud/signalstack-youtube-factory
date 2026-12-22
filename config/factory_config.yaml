@@ -110,16 +110,22 @@ series_policy:
   emit_oneshot_short_every_run: false
 
 brain:
-  # "algorithm_only" = pure CS/AI algorithms (UCB1 bandit, trend scorer, hook tournament, state machine) — zero model/key!
-  # Set to "hybrid" only if you later want optional free Gemini/Groq text generation.
-  mode: "algorithm_only"
+  # Option 3 ("hybrid_story"):
+  #   1) Pulls next hand-crafted story from story_queue/<track>/ first
+  #   2) Falls back to free no-card GEMINI_API_KEY -> GROQ_API_KEY when queue is empty
+  #   3) Falls back to pure algorithmic channel agent if no API keys are set or rate-limited
+  mode: "hybrid_story"
+  story_only: true
+  use_story_queue: true
   ucb_explore_c: 0.75
   learning_rate: 0.25
 
 llm:
   providers: ["gemini", "groq", "offline"]
-  gemini_model: "gemini-2.0-flash"
-  groq_model: "llama-3.3-70b-versatile"
+  gemini_model: "gemini-3.8-flash"
+  gemini_models: ["gemini-3.8-flash", "gemini-3.5-flash-lite"]
+  groq_model: "openai/gpt-oss-120b"
+  groq_models: ["openai/gpt-oss-120b", "qwen/qwen3.8-27b"]
   temperature: 0.85
   exploration_rate: 0.20
 

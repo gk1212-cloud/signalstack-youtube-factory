@@ -93,6 +93,7 @@ jobs:
           git config user.email "jarvis-bot@users.noreply.github.com"
           git add state/longform_state.json state/turn_controller.json state/analytics_memory.json state/jarvis_log.json
           if [ -f state/upload_queue.json ]; then git add state/upload_queue.json; fi
+          if [ -f state/story_queue_state.json ]; then git add state/story_queue_state.json; fi
           if ! git diff --cached --quiet; then
             git commit -m "chore(longform): advance 5-part 16:9 series & hand baton to shorts [run #${{ github.run_number }}]"
             git pull --rebase -X ours origin main || true

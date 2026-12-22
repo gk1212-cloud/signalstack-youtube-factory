@@ -1,0 +1,190 @@
+{
+  "batch": "batch_01_story_only_shorts",
+  "description": "Hand-crafted high-retention standalone US story Shorts (instant 1.2s hooks, zero filler, real twists).",
+  "stories": [
+    {
+      "topic_id": "queue-the-one-dollar-airline-trap",
+      "niche": "us_money_econ",
+      "style": "character_explainer",
+      "hook_archetype": "impossible_number",
+      "title": "The Airline That Saved $40,000 With One Olive",
+      "short_title": "The $40K Olive Trick",
+      "thumb_text": "ONE OLIVE = $40K",
+      "keywords": ["american airlines olive story", "hidden airline cost", "business story", "us money story"],
+      "domain": "Business & Money Story",
+      "parts": [
+        {
+          "subtitle": "One Tiny Cut Nobody Noticed",
+          "hook_stat": "In 1987, an airline CEO removed a single olive from every first-class salad—and kept $40,000 in cash.",
+          "conflict": "American Airlines CEO Bob Crandall noticed cabin crews were throwing away half the olives from passenger trays every single flight. Nobody complained when he killed it.",
+          "visual_fact": "Cutting just one tiny ingredient across millions of meals unlocked roughly $40,000 in annual savings—with zero lost customers.",
+          "breakthrough": "The real twist? Today airlines use that exact playbook on legroom, checked bags, and boarding groups worth billions a year.",
+          "cliffhanger": "Next time you see a 'tiny' fee at checkout, ask how many millions are multiplying it. Follow for the next wild true story!",
+          "metrics": [
+            {"label": "Olives Cut", "value": 1, "unit": "/tray"},
+            {"label": "Cash Saved", "value": 40, "unit": "K$"},
+            {"label": "Complaints", "value": 0, "unit": ""}
+          ],
+          "bars": [
+            {"label": "One Salad", "value": 5},
+            {"label": "One Flight", "value": 28},
+            {"label": "Full Year", "value": 96}
+          ]
+        }
+      ]
+    },
+    {
+      "topic_id": "queue-netflix-blockbuster-50m-laugh",
+      "niche": "us_tech_ai",
+      "style": "vox",
+      "hook_archetype": "paradox",
+      "title": "The $50 Million Meeting That Killed Blockbuster",
+      "short_title": "Laughed Out of the Room",
+      "thumb_text": "WORST DEAL EVER",
+      "keywords": ["blockbuster rejected netflix", "50 million dollar mistake", "tech history story", "silicon valley"],
+      "domain": "Tech & Business Story",
+      "parts": [
+        {
+          "subtitle": "The Most Expensive Laugh in History",
+          "hook_stat": "In 2000, Blockbuster's CEO literally struggled not to laugh when offered Netflix for just $50 million.",
+          "conflict": "Reed Hastings flew to Dallas and pitched running Blockbuster's online arm while keeping their 9,000 stores. The board passed because late fees alone made them $800 million a year.",
+          "visual_fact": "Those late fees were their goldmine—and exactly why customers secretly hated walking back through their doors.",
+          "breakthrough": "Ten years later, Blockbuster filed for bankruptcy while Netflix raced past $200 billion in market value.",
+          "cliffhanger": "What company today is protecting a fee customers hate? Drop your guess below!",
+          "metrics": [
+            {"label": "Asking Price", "value": 50, "unit": "M$"},
+            {"label": "Late Fees/Yr", "value": 800, "unit": "M$"},
+            {"label": "Stores Lost", "value": 9000, "unit": ""}
+          ],
+          "timeline": [
+            {"year": "2000", "event": "Hastings offers Netflix for $50M"},
+            {"year": "2000", "event": "Blockbuster laughs & rejects deal"},
+            {"year": "2007", "event": "Netflix launches streaming"},
+            {"year": "2010", "event": "Blockbuster files bankruptcy"}
+          ]
+        }
+      ]
+    },
+    {
+      "topic_id": "queue-doorway-effect-brain-flush",
+      "niche": "psychology_mind",
+      "style": "what_if",
+      "hook_archetype": "personal_you",
+      "title": "Why Walking Through a Doorway Wipes Your Brain",
+      "short_title": "The Doorway Brain Glitch",
+      "thumb_text": "YOUR BRAIN RESET",
+      "keywords": ["doorway effect psychology", "why we forget instantly", "brain glitch story", "psychology shorts"],
+      "domain": "Psychology Story",
+      "parts": [
+        {
+          "subtitle": "Your Mind Just Hit 'Save & Clear'",
+          "hook_stat": "Ever walk into your kitchen and completely freeze? Your brain literally hit delete at the doorway.",
+          "conflict": "Notre Dame researchers tested people carrying objects across rooms—even inside virtual reality—and watched memory errors jump sharply the moment they crossed a frame.",
+          "visual_fact": "Neuroscientists call it an 'event boundary': your brain treats each room like a brand-new chapter and clears the old tab to stay fast.",
+          "breakthrough": "So forgetting why you stood up isn't bad memory—it's your brain ruthlessly closing background apps.",
+          "cliffhanger": "Try holding a mental image before stepping out the door today—watch how fast it vanishes!",
+          "metrics": [
+            {"label": "Error Spike", "value": 2, "unit": "x"},
+            {"label": "Trigger", "value": 1, "unit": "door"},
+            {"label": "Reset Speed", "value": 0.4, "unit": "s"}
+          ],
+          "diagram_nodes": ["Old Room", "Doorway", "Boundary", "Tab Cleared", "Blank Stare"]
+        }
+      ]
+    },
+    {
+      "topic_id": "queue-apollo-13-duct-tape-rescue",
+      "niche": "space_science",
+      "style": "what_would_you_do",
+      "hook_archetype": "countdown_dilemma",
+      "title": "3 Astronauts, Deadly Gas, and One Square Filter",
+      "short_title": "Square Filter, Round Hole",
+      "thumb_text": "DUCT TAPE RESCUE",
+      "keywords": ["apollo 13 filter story", "nasa survival story", "space dilemma", "true survival story"],
+      "domain": "Space Survival Story",
+      "parts": [
+        {
+          "subtitle": "Build It Only With Trash On Board",
+          "hook_stat": "200,000 miles from Earth, three astronauts had hours left before carbon dioxide poisoned them all.",
+          "conflict": "Apollo 13's command module had square air filters, while the cramped lunar lander only took round ones. Nothing on the ship matched.",
+          "visual_fact": "Engineers on the ground dumped every spare item on board onto a table: cardboard manuals, plastic bags, socks, and gray duct tape.",
+          "breakthrough": "In one frantic night they invented a mailbox-shaped adapter, radioed the instructions line by line, and dropped CO2 levels to safe in minutes.",
+          "cliffhanger": "Would you have trusted duct tape 200,000 miles from home? Comment YES or NO!",
+          "metrics": [
+            {"label": "Distance", "value": 200, "unit": "Kmi"},
+            {"label": "Crew", "value": 3, "unit": ""},
+            {"label": "Survival", "value": 100, "unit": "%"}
+          ],
+          "choices": [
+            {"label": "A", "text": "Wait & ration air"},
+            {"label": "B", "text": "Duct-tape adapter"},
+            {"label": "C", "text": "Open suit oxygen"}
+          ]
+        }
+      ]
+    },
+    {
+      "topic_id": "queue-decoy-popcorn-pricing-trap",
+      "niche": "us_money_econ",
+      "style": "dataviz",
+      "hook_archetype": "secret_revealed",
+      "title": "The Fake Medium Popcorn You Were Never Meant to Buy",
+      "short_title": "The Decoy Menu Trick",
+      "thumb_text": "DON'T BUY MEDIUM",
+      "keywords": ["decoy effect pricing", "movie popcorn trick", "psychology of money", "marketing trap"],
+      "domain": "Money Psychology Story",
+      "parts": [
+        {
+          "subtitle": "The Price That Exists Only to Fool You",
+          "hook_stat": "That $6.50 medium popcorn at the theater isn't there to be sold—it's bait for the $7 large.",
+          "conflict": "When menus offer only a $3 small and a $7 large, most shoppers grab the small to feel smart. Add a $6.50 medium in the middle and everything flips.",
+          "visual_fact": "Suddenly the large feels like 'double the popcorn for fifty cents more'—even though you just spent four extra dollars.",
+          "breakthrough": "Economists call it the decoy effect, and coffee chains, phone makers, and software apps use it on nearly every pricing page.",
+          "cliffhanger": "Next time you pick the 'best value' tier, cover the middle option first—watch your choice flip!",
+          "metrics": [
+            {"label": "Small Price", "value": 3, "unit": "$"},
+            {"label": "Decoy Med", "value": 6.5, "unit": "$"},
+            {"label": "Large Trap", "value": 7, "unit": "$"}
+          ],
+          "bars": [
+            {"label": "Small Only", "value": 32},
+            {"label": "Decoy Medium", "value": 12},
+            {"label": "Large Picked", "value": 86}
+          ]
+        }
+      ]
+    },
+    {
+      "topic_id": "queue-y2k-midnight-clock-bug",
+      "niche": "us_tech_ai",
+      "style": "fireship",
+      "hook_archetype": "myth_bust",
+      "title": "Y2K Wasn't a Hoax—You Just Never Saw the Rescue",
+      "short_title": "The Hidden Y2K Rescue",
+      "thumb_text": "Y2K WAS REAL",
+      "keywords": ["y2k bug truth", "coding disaster story", "software engineering story", "tech mystery"],
+      "domain": "Tech Story",
+      "parts": [
+        {
+          "subtitle": "Why Nothing Exploded at Midnight",
+          "hook_stat": "Everyone jokes Y2K was a fake panic—only because thousands of quiet coders stopped it before midnight.",
+          "conflict": "Early programmers saved precious memory by storing years as two digits, so '00' looked like 1900 to banks, power grids, and flight software.",
+          "visual_fact": "Over 300 billion dollars and years of emergency rewrites happened behind closed doors across utilities, hospitals, and Wall Street.",
+          "breakthrough": "When the ball dropped and the lights stayed on, the public mocked the fix for working too well.",
+          "cliffhanger": "Now ask yourself: the next real clock bug hits in 2038. Follow for that story!",
+          "metrics": [
+            {"label": "Fix Spend", "value": 300, "unit": "B$"},
+            {"label": "Digits Saved", "value": 2, "unit": ""},
+            {"label": "Next Bug", "value": 2038, "unit": ""}
+          ],
+          "timeline": [
+            {"year": "1960s", "event": "2-digit years save memory"},
+            {"year": "1998", "event": "Global code audit begins"},
+            {"year": "2000", "event": "Silent rescue holds steady"},
+            {"year": "2038", "event": "32-bit Unix clock overflows"}
+          ]
+        }
+      ]
+    }
+  ]
+}

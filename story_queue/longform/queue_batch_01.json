@@ -1,0 +1,106 @@
+{
+  "batch": "batch_01_story_only_longform",
+  "description": "Hand-crafted multi-part story-only 16:9 episodes with distinct facts, escalating stakes, and zero filler.",
+  "stories": [
+    {
+      "topic_id": "queue-lf-200-billion-coffee-illusion",
+      "niche": "us_money_econ",
+      "style": "character_explainer",
+      "hook_archetype": "secret_revealed",
+      "title": "How a 3-Cent Cup of Beans Turned Into a $7 Daily Habit",
+      "short_title": "The $7 Coffee Illusion",
+      "thumb_text": "3¢ TO $7 TRICK",
+      "keywords": ["coffee pricing psychology", "starbucks business story", "us money traps", "how companies price"],
+      "domain": "US Money & Psychology Story",
+      "parts": [
+        {
+          "subtitle": "Act 1: The Penny Bean Paradox",
+          "hook_stat": "Your $7 morning iced latte has less than 40 cents of actual coffee beans inside the cup.",
+          "conflict": "Walk into a grocery store and you can brew a solid mug at home for 25 cents. Yet millions of Americans happily wait twelve minutes in a drive-thru to pay twenty-eight times more.",
+          "visual_fact": "The beans aren't what you're buying—rent, milk, syrups, labor, and a carefully engineered status ritual dominate the receipt.",
+          "breakthrough": "Once coffee chains stopped selling 'caffeine' and started selling a 'third place' reward, price resistance collapsed overnight.",
+          "cliffhanger": "Next episode: the sneaky size trick on the menu that tricks your brain into skipping the cheap cup!",
+          "metrics": [
+            {"label": "Bean Cost", "value": 0.4, "unit": "$"},
+            {"label": "Retail Price", "value": 7, "unit": "$"},
+            {"label": "Markup", "value": 17, "unit": "x"}
+          ],
+          "bars": [
+            {"label": "Home Brew", "value": 10},
+            {"label": "Diner Mug", "value": 34},
+            {"label": "Chain Latte", "value": 98}
+          ]
+        },
+        {
+          "subtitle": "Act 2: The Secret App Bank",
+          "hook_stat": "Major coffee chains quietly sit on over $1.5 billion of unspent customer gift-card cash—at zero percent interest.",
+          "conflict": "Preload $25 onto an app for bonus stars, and your mind stops feeling the pain of each swipe. Economists call it decoupling payment from consumption.",
+          "visual_fact": "Every unspent dollar acts like a free loan to the company while pushing you to visit twice as often just to unlock a free drink.",
+          "breakthrough": "Millions of those prepaid dollars are forgotten completely—pure profit called 'breakage' straight on the balance sheet.",
+          "cliffhanger": "In Episode 3: why calling sizes Tall, Grande, and Venti silently rewired your wallet!",
+          "metrics": [
+            {"label": "Stored Cash", "value": 1.5, "unit": "B$"},
+            {"label": "Loan Interest", "value": 0, "unit": "%"},
+            {"label": "Visit Boost", "value": 2, "unit": "x"}
+          ],
+          "diagram_nodes": ["Reload $25", "Stars Hook", "No Swipe Pain", "More Visits", "Pure Float"]
+        },
+        {
+          "subtitle": "Act 3: Words That Erase Price Anchors",
+          "hook_stat": "When you call a 12-ounce cup 'Tall,' nobody knows what 'Small' sounds like anymore.",
+          "conflict": "Customers used to hesitate ordering the biggest drink on the board. Renaming the menu removed the feeling of over-ordering and moved the anchor right to the center.",
+          "visual_fact": "Add a pump of syrup, oat milk, and cold foam—each 90-cent add-on carries massive profit margins above 70 percent.",
+          "breakthrough": "By splitting the decision into five tiny upgrades, a $3 drink effortlessly crosses $7 without feeling expensive.",
+          "cliffhanger": "Episode 4 reveals the morning dopamine loop that turns a single receipt into a $2,500 yearly bill!",
+          "metrics": [
+            {"label": "Base Cup", "value": 3.5, "unit": "$"},
+            {"label": "Add-On Margin", "value": 75, "unit": "%"},
+            {"label": "Final Ticket", "value": 7.4, "unit": "$"}
+          ],
+          "timeline": [
+            {"year": "STEP 1", "event": "Base drink looks reasonable"},
+            {"year": "STEP 2", "event": "Renamed size hides anchor"},
+            {"year": "STEP 3", "event": "Tiny $0.90 add-ons stack"},
+            {"year": "STEP 4", "event": "Ticket doubles quietly"}
+          ]
+        },
+        {
+          "subtitle": "Act 4: The $2,500 Annual Compound",
+          "hook_stat": "One $7 treat every weekday adds up to $1,820 a year—before tips or weekend runs.",
+          "conflict": "Nobody feels hurt buying a single cup on Tuesday morning. Our brains underestimate small recurring habits while obsessing over giant one-time bills.",
+          "visual_fact": "Invest that same weekday habit at a historical 8% annual return and over 15 years it quietly snowballs past $49,000.",
+          "breakthrough": "The genius of modern retail isn't stealing big chunks—it's designing tiny frictionless rituals you defend yourself.",
+          "cliffhanger": "Finale next: the 10-second rule that lets you enjoy the coffee WITHOUT getting played by the pricing engine!",
+          "metrics": [
+            {"label": "Yearly Spend", "value": 1820, "unit": "$"},
+            {"label": "15-Yr Invested", "value": 49, "unit": "K$"},
+            {"label": "Habit Loop", "value": 5, "unit": "d/wk"}
+          ],
+          "bars": [
+            {"label": "1 Month", "value": 14},
+            {"label": "1 Year", "value": 42},
+            {"label": "15 Years", "value": 100}
+          ]
+        },
+        {
+          "subtitle": "Finale: Flipping the Game Back",
+          "hook_stat": "You don't have to quit coffee forever—just break the autopilot trigger once.",
+          "conflict": "Keep your favorite chain order as an intentional Friday reward instead of a sleepy Tuesday default, and you cut 80 percent of the spend while enjoying it twice as much.",
+          "visual_fact": "Brewing four days at home at 30 cents saves over $1,400 a year—enough for a real vacation instead of cardboard cups.",
+          "breakthrough": "The moment you spot the game—decoupled apps, decoy sizes, micro-upsells—you stop paying autopilot tax across every store in America.",
+          "cliffhanger": "Subscribe so you never miss our next deep-dive money mystery story!",
+          "metrics": [
+            {"label": "Saved/Year", "value": 1400, "unit": "$"},
+            {"label": "Enjoyment", "value": 2, "unit": "x"},
+            {"label": "Autopilot Tax", "value": 0, "unit": "%"}
+          ],
+          "choices": [
+            {"label": "A", "text": "Daily $7 autopilot"},
+            {"label": "B", "text": "Friday treat + home"},
+            {"label": "C", "text": "100% home brew"}
+          ]
+        }
+      ]
+    }
+  ]
+}

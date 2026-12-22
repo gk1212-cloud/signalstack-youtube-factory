@@ -622,21 +622,39 @@ def run_autonomous_channel_agent(
     if candidates and config.get("brain", {}).get("mode", "algorithm_only") != "algorithm_only":
         top = candidates[0]
         dossier = build_research_dossier(top["title"], skip_network=skip_network)
+        story_only = bool(config.get("brain", {}).get("story_only", True))
+        story_rule = (
+            "STORY-ONLY RULE: Frame this strictly as a gripping human/real-world story with characters, stakes, and a surprising twist—NOT a textbook lecture. "
+            if story_only
+            else ""
+        )
         prompt = (
-            f"Write a gripping {num_parts}-part US YouTube story series ({track}) on: {top['title']}. "
-            f"Style: {picked_style}. Hook archetype: {picked_archetype}. Real facts: {dossier.get('sentences', [])}. "
-            f"Make it sound like a top human YouTuber (NOT history lecture unless topic demands it). Return strict JSON with title, short_title, thumb_text, keywords, domain, parts[{num_parts}]."
+            f"Write a gripping {num_parts}-part US YouTube story series ({track}) about: {top['title']}. "
+            f"Style: {picked_style}. Hook archetype: {picked_archetype}. Verified facts: {dossier.get('sentences', [])}. "
+            f"{story_rule}"
+            "RETENTION RULES:\n"
+            "- hook_stat MUST be a punchy 1.2-second shock hook with a concrete number or bold twist (NO 'Big institutions rarely explain' or 'Last time we saw').\n"
+            "- NEVER repeat sentences between parts. ZERO generic filler.\n"
+            "- Each part needs distinct concrete details, rising tension, and a natural cliffhanger or sharp ending.\n"
+            f"Return ONLY valid JSON with keys: title, short_title, thumb_text (max 3 words), keywords (list of 4), domain, "
+            f"parts (list of exactly {num_parts} objects each with: subtitle, hook_stat, conflict, visual_fact, breakthrough, cliffhanger, "
+            "metrics (3 items of {label, value, unit}))."
         )
         llm_res = call_free_llm(prompt, config)
         if llm_res and isinstance(llm_res.get("parts"), list) and len(llm_res["parts"]) == num_parts:
-            llm_res["topic_id"] = _slugify(llm_res.get("title", top["title"]))
-            llm_res["track"] = track
-            llm_res["niche"] = top["niche"]
-            llm_res["style"] = picked_style
-            llm_res["hook_archetype"] = picked_archetype
-            llm_res["total_parts"] = num_parts
-            llm_res["research_source"] = top["source"]
-            plan = llm_res
+            req_fields = ("hook_stat", "conflict", "breakthrough", "cliffhanger")
+            valid = all(isinstance(p, dict) and all(str(p.get(k, "")).strip() for k in req_fields) for p in llm_res["parts"])
+            if valid:
+                provider = llm_res.pop("_llm_provider", "free_llm")
+                llm_res["topic_id"] = _slugify(llm_res.get("title", top["title"]))
+                llm_res["track"] = track
+                llm_res["niche"] = top["niche"]
+                llm_res["style"] = picked_style
+                llm_res["hook_archetype"] = picked_archetype
+                llm_res["total_parts"] = num_parts
+                llm_res["research_source"] = f"{provider}+{top['source']}"
+                llm_res["source"] = f"llm_{provider}"
+                plan = llm_res
 
     if plan is None:
         unused_curated = [

@@ -19,6 +19,7 @@ from brain.algo_brain import (
 from brain.character_director import build_character_show_spec
 from brain.channel_agent import run_autonomous_channel_agent
 from brain.seo_engine import build_tiered_tags, score_seo_package
+from brain.story_queue_manager import mark_story_consumed, pop_next_queued_story
 from brain.topic_engine import generate_new_series_plan
 from brain.trend_radar import collect_us_trends
 
@@ -121,11 +122,19 @@ def _build_seo_package(
 
     is_short_format = aspect_ratio == "9:16"
     if is_oneshot:
-        primary_title = f"{short_title} in 60 Seconds #Shorts"
-        alt_titles = [
-            f"{base_title} (Full Story, 1 Shot) #Shorts",
-            f"Why {short_title} Actually Matters #Shorts",
-        ]
+        src = str(series.get("source", ""))
+        if (src == "handcrafted_story_queue" or src.startswith("llm_")) and len(base_title) <= 78:
+            primary_title = f"{base_title} #Shorts"
+            alt_titles = [
+                f"{short_title} #Shorts",
+                f"{base_title} (True Story) #Shorts",
+            ]
+        else:
+            primary_title = f"{short_title} in 60 Seconds #Shorts"
+            alt_titles = [
+                f"{base_title} (Full Story, 1 Shot) #Shorts",
+                f"Why {short_title} Actually Matters #Shorts",
+            ]
     elif is_short_format:
         primary_title = f"{short_title} (Part {part_num}/{total_parts}) #Shorts"
         alt_titles = [
@@ -521,26 +530,38 @@ def decide_next_jobs(
         excluded_ids = _collect_excluded_topic_ids()
         recent_history = analytics.get("videos", [])[-8:]
 
-        # Autonomous Channel Agent: distinct topic guaranteed across Long-Form vs Shorts!
-        plan = run_autonomous_channel_agent(
-            target_niche=picked_niche,
-            picked_style=picked_style,
-            completed_ids=excluded_ids,
-            recent_history=recent_history,
-            config=config,
-            skip_network=skip_trends,
-            rng=rng,
-            num_parts=track_parts,
-            track=track,
-        )
+        # Option 3 priority #1: hand-crafted story queue!
+        plan = None
+        if config.get("brain", {}).get("use_story_queue", True):
+            queued = pop_next_queued_story(track, excluded_ids=excluded_ids)
+            if queued:
+                if queued.get("style") not in styles:
+                    queued["style"] = picked_style
+                plan = queued
+                print(f"[Option3:{track}] Picked hand-crafted story from queue: {plan['title']} ({len(plan['parts'])} part(s))")
+
+        # Option 3 priority #2 & #3: Free LLM (Gemini -> Groq) -> pure algorithmic fallback
+        if plan is None:
+            plan = run_autonomous_channel_agent(
+                target_niche=picked_niche,
+                picked_style=picked_style,
+                completed_ids=excluded_ids,
+                recent_history=recent_history,
+                config=config,
+                skip_network=skip_trends,
+                rng=rng,
+                num_parts=track_parts,
+                track=track,
+            )
         plan["last_completed_part"] = 0
         plan["completed_summaries"] = []
         plan["started_utc"] = datetime.now(timezone.utc).isoformat()
         plan["trends_snapshot"] = trends
         critique = plan.get("agent_critique", {})
         plan["algo_trace"] = {
-            "engine": f"autonomous_channel_agent_v3_{track}",
+            "engine": f"option3_{track}",
             "track": track,
+            "source_tier": plan.get("source", "algorithmic"),
             "style_rotation_mode": rotation_mode,
             "remaining_style_queue": series_state.get("style_queue", []),
             "niche_ucb_scores": niche_ucb,
@@ -584,7 +605,7 @@ def decide_next_jobs(
             else None
         )
         scenes = char_show["scenes"] if char_show else _build_scenes_for_part(active, part_data, part_num, total_parts, winning_hook, prev_summary, is_oneshot=False)
-        seo = _build_seo_package(active, part_data, part_num, total_parts, False, track_aspect, config, scenes, skip_trends=skip_trends)
+        seo = _build_seo_package(active, part_data, part_num, total_parts, total_parts == 1, track_aspect, config, scenes, skip_trends=skip_trends)
 
         return {
             "job_id": f"{track}_{active['topic_id']}_ep{part_num}",
@@ -696,6 +717,8 @@ def commit_job_completion(
                     "completed_utc": now,
                 }
             )
+            if active.get("source") == "handcrafted_story_queue":
+                mark_story_consumed(active["topic_id"], job.get("track", "longform"), active.get("title", ""))
             series_state["active_series"] = None
 
     for bucket, key in [
