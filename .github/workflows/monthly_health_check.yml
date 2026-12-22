@@ -1,0 +1,116 @@
+name: Monthly Health Update
+
+on:
+  schedule:
+    # 1st of every month at 09:00 UTC (2:30 PM IST / 4:00 AM EST)
+    - cron: "0 9 1 * *"
+  workflow_dispatch:
+    inputs:
+      open_issue_on_warning:
+        description: "Open a GitHub Issue alert even for advisory warnings (not just critical failures)"
+        required: false
+        type: boolean
+        default: false
+      open_issue_even_if_healthy:
+        description: "Always open a GitHub Issue with the monthly scorecard"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+
+concurrency:
+  group: monthly-health-update
+  cancel-in-progress: false
+
+jobs:
+  health-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Install system FFmpeg check tool
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Install Python dependencies
+        run: pip install -q -r requirements.txt
+
+      - name: Run Monthly System Health Audit (1 YouTube quota unit)
+        id: audit
+        env:
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 scripts/monthly_health_check.py --days 30 --output-dir health_report
+
+      - name: Save Monthly Report Artifact (90 days)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monthly-health-report-${{ steps.audit.outputs.report_month }}
+          path: health_report/
+          retention-days: 90
+
+      - name: Open or Update GitHub Issue Alert (emails you automatically)
+        if: >-
+          steps.audit.outputs.has_critical == 'true' ||
+          (inputs.open_issue_on_warning == true && steps.audit.outputs.has_warnings == 'true') ||
+          inputs.open_issue_even_if_healthy == true
+        uses: actions/github-script@v7
+        env:
+          REPORT_MONTH: ${{ steps.audit.outputs.report_month }}
+          OVERALL_STATUS: ${{ steps.audit.outputs.overall_status }}
+        with:
+          script: |
+            const fs = require("fs");
+            const month = process.env.REPORT_MONTH;
+            const status = process.env.OVERALL_STATUS;
+            const reportPath = `health_report/health_report_${month}.md`;
+            const body = fs.existsSync(reportPath)
+              ? fs.readFileSync(reportPath, "utf8")
+              : `Monthly health check finished with status: **${status}**.`;
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const fullBody = `${body}\n---\n*Workflow run:* ${runUrl}\n`;
+            const title =
+              status === "CRITICAL"
+                ? `Monthly Health Alert — ${month} (Action Required)`
+                : `Monthly Health Update — ${month} (${status})`;
+
+            const { data: existing } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 50,
+            });
+            const match = existing.find((issue) => issue.title === title);
+            if (match) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: match.number,
+                body: `### Updated Check\n\n${fullBody}`,
+              });
+              core.info(`Updated existing issue #${match.number}`);
+            } else {
+              const { data: created } = await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body: fullBody,
+              });
+              core.info(`Created issue #${created.number}`);
+            }
