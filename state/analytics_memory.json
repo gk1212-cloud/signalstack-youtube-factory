@@ -8,11 +8,11 @@
       "score": 1.25
     },
     "us_money_econ": {
-      "runs": 3,
+      "runs": 4,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 1.9891
+      "score": 2.0251
     },
     "inventions_history": {
       "runs": 4,
@@ -54,7 +54,7 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 1.32
+      "score": 1.24
     },
     "space_science": {
       "runs": 0,
@@ -102,11 +102,15 @@
     },
     "what_if": {
       "runs": 4,
-      "score": 1.25
+      "score": 1.1875
     },
     "what_would_you_do": {
       "runs": 3,
-      "score": 1.9469
+      "score": 2.0014
+    },
+    "character_explainer": {
+      "runs": 1,
+      "score": 1.0
     }
   },
   "hook_scores": {
@@ -119,8 +123,8 @@
       "score": 1.25
     },
     "stakes_countdown": {
-      "runs": 8,
-      "score": 1.9469
+      "runs": 9,
+      "score": 1.751
     },
     "mystery_gap": {
       "runs": 0,
@@ -294,6 +298,25 @@
       "total_parts": 5,
       "youtube_video_id": "_LAynLdKHPw",
       "created_utc": "2026-12-23T02:59:12.103294+00:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "reward": 1.0
+    },
+    {
+      "job_id": "shorts_queue-the-one-dollar-airline-trap_ep1",
+      "track": "shorts",
+      "topic_id": "queue-the-one-dollar-airline-trap",
+      "title": "The Airline That Saved $40,000 With One Olive #Shorts",
+      "niche": "us_money_econ",
+      "style": "character_explainer",
+      "hook_formula": "stakes_countdown",
+      "aspect_ratio": "9:16",
+      "is_oneshot": false,
+      "part_number": 1,
+      "total_parts": 1,
+      "youtube_video_id": "P6QodW-VHoM",
+      "created_utc": "2026-12-23T23:49:22.013011+00:00",
       "views": 0,
       "likes": 0,
       "comments": 0

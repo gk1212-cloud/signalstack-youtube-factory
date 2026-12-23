@@ -1,7 +1,7 @@
 {
   "quota_by_date": {
     "2026-12-22": 3350,
-    "2026-12-23": 1700
+    "2026-12-23": 3350
   },
   "decisions": [
     {
@@ -106,6 +106,16 @@
         "longform_why-staying-up-one-night-hits-your-b-27a42e_ep2"
       ],
       "next_turn": "shorts",
+      "pivots": 1,
+      "healthy": true
+    },
+    {
+      "timestamp_utc": "2026-12-23T23:49:22.014470+00:00",
+      "track": "shorts",
+      "jobs": [
+        "shorts_queue-the-one-dollar-airline-trap_ep1"
+      ],
+      "next_turn": "longform",
       "pivots": 1,
       "healthy": true
     }

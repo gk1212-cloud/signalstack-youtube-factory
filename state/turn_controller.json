@@ -1,7 +1,7 @@
 {
-  "next_turn": "shorts",
-  "last_completed_turn": "longform",
-  "shorts_stories_completed": 1,
+  "next_turn": "longform",
+  "last_completed_turn": "shorts",
+  "shorts_stories_completed": 2,
   "longform_videos_generated": 1,
   "turn_history": [
     {
@@ -30,7 +30,16 @@
       "part": "2/5",
       "next_turn_after": "shorts",
       "utc": "2026-12-23T02:59:12.104438+00:00"
+    },
+    {
+      "track": "shorts",
+      "event": "shorts_story_completed",
+      "job_id": "shorts_queue-the-one-dollar-airline-trap_ep1",
+      "topic_id": "queue-the-one-dollar-airline-trap",
+      "part": "1/1",
+      "next_turn_after": "longform",
+      "utc": "2026-12-23T23:49:22.014021+00:00"
     }
   ],
-  "updated_utc": "2026-12-23T02:59:12.104438+00:00"
+  "updated_utc": "2026-12-23T23:49:22.014021+00:00"
 }
