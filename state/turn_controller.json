@@ -1,8 +1,8 @@
 {
-  "next_turn": "longform",
-  "last_completed_turn": "shorts",
+  "next_turn": "shorts",
+  "last_completed_turn": "longform",
   "shorts_stories_completed": 1,
-  "longform_videos_generated": 0,
+  "longform_videos_generated": 1,
   "turn_history": [
     {
       "track": "shorts",
@@ -21,7 +21,16 @@
       "part": "3/3",
       "next_turn_after": "longform",
       "utc": "2026-12-22T23:56:15.455250+00:00"
+    },
+    {
+      "track": "longform",
+      "event": "longform_video_done",
+      "job_id": "longform_why-staying-up-one-night-hits-your-b-27a42e_ep2",
+      "topic_id": "why-staying-up-one-night-hits-your-b-27a42e",
+      "part": "2/5",
+      "next_turn_after": "shorts",
+      "utc": "2026-12-23T02:59:12.104438+00:00"
     }
   ],
-  "updated_utc": "2026-12-22T23:56:15.455250+00:00"
+  "updated_utc": "2026-12-23T02:59:12.104438+00:00"
 }
