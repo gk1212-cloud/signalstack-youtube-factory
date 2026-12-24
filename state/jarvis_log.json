@@ -1,7 +1,8 @@
 {
   "quota_by_date": {
     "2026-12-22": 3350,
-    "2026-12-23": 3350
+    "2026-12-23": 3350,
+    "2026-12-24": 1750
   },
   "decisions": [
     {
@@ -117,6 +118,16 @@
       ],
       "next_turn": "longform",
       "pivots": 1,
+      "healthy": true
+    },
+    {
+      "timestamp_utc": "2026-12-24T02:58:42.282839+00:00",
+      "track": "longform",
+      "jobs": [
+        "longform_why-staying-up-one-night-hits-your-b-27a42e_ep3"
+      ],
+      "next_turn": "shorts",
+      "pivots": 2,
       "healthy": true
     }
   ],
