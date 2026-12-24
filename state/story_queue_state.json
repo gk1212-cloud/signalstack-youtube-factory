@@ -1,6 +1,7 @@
 {
   "consumed_ids": [
-    "queue-the-one-dollar-airline-trap"
+    "queue-the-one-dollar-airline-trap",
+    "queue-netflix-blockbuster-50m-laugh"
   ],
   "history": [
     {
@@ -8,7 +9,13 @@
       "track": "shorts",
       "title": "The Airline That Saved $40,000 With One Olive",
       "consumed_utc": "2026-12-23T23:49:22.013048+00:00"
+    },
+    {
+      "topic_id": "queue-netflix-blockbuster-50m-laugh",
+      "track": "shorts",
+      "title": "The $50 Million Meeting That Killed Blockbuster",
+      "consumed_utc": "2026-12-24T23:40:03.246083+00:00"
     }
   ],
-  "updated_utc": "2026-12-23T23:49:22.013067+00:00"
+  "updated_utc": "2026-12-24T23:40:03.246104+00:00"
 }

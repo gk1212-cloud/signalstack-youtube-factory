@@ -17,10 +17,17 @@
       "niche": "us_money_econ",
       "style": "character_explainer",
       "completed_utc": "2026-12-23T23:49:22.013011+00:00"
+    },
+    {
+      "topic_id": "queue-netflix-blockbuster-50m-laugh",
+      "title": "The $50 Million Meeting That Killed Blockbuster",
+      "track": "shorts",
+      "niche": "us_tech_ai",
+      "style": "vox",
+      "completed_utc": "2026-12-24T23:40:03.246016+00:00"
     }
   ],
   "style_queue": [
-    "shorts_quiz",
     "character_explainer",
     "what_if",
     "fireship",
@@ -31,7 +38,7 @@
     "history_story"
   ],
   "round_robin_cycles": 1,
-  "run_count": 4,
-  "last_run_utc": "2026-12-23T23:49:22.013011+00:00",
+  "run_count": 5,
+  "last_run_utc": "2026-12-24T23:40:03.246016+00:00",
   "last_aspect_ratio": "9:16"
 }
