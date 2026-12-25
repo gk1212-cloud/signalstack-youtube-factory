@@ -25,10 +25,17 @@
       "niche": "us_tech_ai",
       "style": "vox",
       "completed_utc": "2026-12-24T23:40:03.246016+00:00"
+    },
+    {
+      "topic_id": "queue-doorway-effect-brain-flush",
+      "title": "Why Walking Through a Doorway Wipes Your Brain",
+      "track": "shorts",
+      "niche": "psychology_mind",
+      "style": "what_if",
+      "completed_utc": "2026-12-25T23:30:27.147358+00:00"
     }
   ],
   "style_queue": [
-    "character_explainer",
     "what_if",
     "fireship",
     "dataviz",
@@ -38,7 +45,7 @@
     "history_story"
   ],
   "round_robin_cycles": 1,
-  "run_count": 5,
-  "last_run_utc": "2026-12-24T23:40:03.246016+00:00",
+  "run_count": 6,
+  "last_run_utc": "2026-12-25T23:30:27.147358+00:00",
   "last_aspect_ratio": "9:16"
 }

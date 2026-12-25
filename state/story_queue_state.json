@@ -1,7 +1,8 @@
 {
   "consumed_ids": [
     "queue-the-one-dollar-airline-trap",
-    "queue-netflix-blockbuster-50m-laugh"
+    "queue-netflix-blockbuster-50m-laugh",
+    "queue-doorway-effect-brain-flush"
   ],
   "history": [
     {
@@ -15,7 +16,13 @@
       "track": "shorts",
       "title": "The $50 Million Meeting That Killed Blockbuster",
       "consumed_utc": "2026-12-24T23:40:03.246083+00:00"
+    },
+    {
+      "topic_id": "queue-doorway-effect-brain-flush",
+      "track": "shorts",
+      "title": "Why Walking Through a Doorway Wipes Your Brain",
+      "consumed_utc": "2026-12-25T23:30:27.147421+00:00"
     }
   ],
-  "updated_utc": "2026-12-24T23:40:03.246104+00:00"
+  "updated_utc": "2026-12-25T23:30:27.147440+00:00"
 }

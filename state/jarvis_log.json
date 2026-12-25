@@ -3,7 +3,7 @@
     "2026-12-22": 3350,
     "2026-12-23": 3350,
     "2026-12-24": 3450,
-    "2026-12-25": 1750
+    "2026-12-25": 3450
   },
   "decisions": [
     {
@@ -148,6 +148,16 @@
         "longform_why-staying-up-one-night-hits-your-b-27a42e_ep4"
       ],
       "next_turn": "shorts",
+      "pivots": 2,
+      "healthy": true
+    },
+    {
+      "timestamp_utc": "2026-12-25T23:30:27.148895+00:00",
+      "track": "shorts",
+      "jobs": [
+        "shorts_queue-doorway-effect-brain-flush_ep1"
+      ],
+      "next_turn": "longform",
       "pivots": 2,
       "healthy": true
     }
