@@ -251,11 +251,12 @@
       "Ask HN: What are your predictions for 2027?",
       "is christmas eve a federal holiday"
     ],
-    "last_completed_part": 3,
+    "last_completed_part": 4,
     "completed_summaries": [
       "After 17 to 19 hours awake, reaction time and focus drop to roughly a 0.05% blood-alcohol equivalent. Most casual observers only see the sur That's only chapter one of five\u2014Part 2 exposes the hidden origin and the first big mistake",
       "At 24 hours without sleep, cognitive impairment rivals 0.10%\u2014over the legal US driving limit. People naturally blame the last event in the c Now you see why the first guess fails\u2014Part 3 opens the hood on the exact mechanism powerin",
-      "Worse, sleep-deprived brains lose the self-awareness to realize how badly they're slipping. Watch how one small input cascades across three  Seeing the engine is half the story\u2014Part 4 unleashes the full chain reaction at US scale."
+      "Worse, sleep-deprived brains lose the self-awareness to realize how badly they're slipping. Watch how one small input cascades across three  Seeing the engine is half the story\u2014Part 4 unleashes the full chain reaction at US scale.",
+      "Experts warn that optimizing purely for speed wipes out the safety margin right before a crisis hits. When millions of people, devices, or d Everything builds to this\u2014Part 5 is the series finale with the full verdict on Sleep Loss "
     ],
     "started_utc": "2026-12-21T11:43:11.018378+00:00",
     "trends_snapshot": {
@@ -359,7 +360,7 @@
     "what_would_you_do"
   ],
   "round_robin_cycles": 1,
-  "run_count": 3,
-  "last_run_utc": "2026-12-24T02:58:42.281211+00:00",
+  "run_count": 4,
+  "last_run_utc": "2026-12-25T02:49:38.180525+00:00",
   "last_aspect_ratio": "16:9"
 }
