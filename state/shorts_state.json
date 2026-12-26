@@ -33,10 +33,17 @@
       "niche": "psychology_mind",
       "style": "what_if",
       "completed_utc": "2026-12-25T23:30:27.147358+00:00"
+    },
+    {
+      "topic_id": "queue-apollo-13-duct-tape-rescue",
+      "title": "3 Astronauts, Deadly Gas, and One Square Filter",
+      "track": "shorts",
+      "niche": "space_science",
+      "style": "what_would_you_do",
+      "completed_utc": "2026-12-26T22:55:19.222962+00:00"
     }
   ],
   "style_queue": [
-    "what_if",
     "fireship",
     "dataviz",
     "3b1b",
@@ -45,7 +52,7 @@
     "history_story"
   ],
   "round_robin_cycles": 1,
-  "run_count": 6,
-  "last_run_utc": "2026-12-25T23:30:27.147358+00:00",
+  "run_count": 7,
+  "last_run_utc": "2026-12-26T22:55:19.222962+00:00",
   "last_aspect_ratio": "9:16"
 }

@@ -4,7 +4,7 @@
     "2026-12-23": 3350,
     "2026-12-24": 3450,
     "2026-12-25": 3450,
-    "2026-12-26": 1750
+    "2026-12-26": 3450
   },
   "decisions": [
     {
@@ -167,6 +167,16 @@
       "track": "longform",
       "jobs": [
         "longform_why-staying-up-one-night-hits-your-b-27a42e_ep5"
+      ],
+      "next_turn": "shorts",
+      "pivots": 2,
+      "healthy": true
+    },
+    {
+      "timestamp_utc": "2026-12-26T22:55:19.235913+00:00",
+      "track": "shorts",
+      "jobs": [
+        "shorts_queue-apollo-13-duct-tape-rescue_ep1"
       ],
       "next_turn": "shorts",
       "pivots": 2,

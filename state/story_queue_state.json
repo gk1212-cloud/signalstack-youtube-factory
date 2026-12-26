@@ -2,7 +2,8 @@
   "consumed_ids": [
     "queue-the-one-dollar-airline-trap",
     "queue-netflix-blockbuster-50m-laugh",
-    "queue-doorway-effect-brain-flush"
+    "queue-doorway-effect-brain-flush",
+    "queue-apollo-13-duct-tape-rescue"
   ],
   "history": [
     {
@@ -22,7 +23,13 @@
       "track": "shorts",
       "title": "Why Walking Through a Doorway Wipes Your Brain",
       "consumed_utc": "2026-12-25T23:30:27.147421+00:00"
+    },
+    {
+      "topic_id": "queue-apollo-13-duct-tape-rescue",
+      "track": "shorts",
+      "title": "3 Astronauts, Deadly Gas, and One Square Filter",
+      "consumed_utc": "2026-12-26T22:55:19.223054+00:00"
     }
   ],
-  "updated_utc": "2026-12-25T23:30:27.147440+00:00"
+  "updated_utc": "2026-12-26T22:55:19.223091+00:00"
 }
