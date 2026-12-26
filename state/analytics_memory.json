@@ -5,14 +5,14 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 1.8762
+      "score": 2.0143
     },
     "us_money_econ": {
       "runs": 4,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 1.9498
+      "score": 1.9388
     },
     "inventions_history": {
       "runs": 4,
@@ -50,11 +50,11 @@
       "score": 1.3
     },
     "psychology_mind": {
-      "runs": 5,
+      "runs": 6,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 1.024
+      "score": 1.6
     },
     "space_science": {
       "runs": 0,
@@ -82,7 +82,7 @@
     },
     "vox": {
       "runs": 1,
-      "score": 1.8762
+      "score": 2.0143
     },
     "dataviz": {
       "runs": 0,
@@ -101,16 +101,16 @@
       "score": 1.25
     },
     "what_if": {
-      "runs": 7,
-      "score": 1.0188
+      "runs": 8,
+      "score": 1.5983
     },
     "what_would_you_do": {
       "runs": 3,
-      "score": 2.0644
+      "score": 2.0675
     },
     "character_explainer": {
       "runs": 1,
-      "score": 1.5766
+      "score": 1.619
     }
   },
   "hook_scores": {
@@ -123,8 +123,8 @@
       "score": 1.25
     },
     "stakes_countdown": {
-      "runs": 13,
-      "score": 1.5726
+      "runs": 14,
+      "score": 1.993
     },
     "mystery_gap": {
       "runs": 0,
@@ -393,6 +393,25 @@
       "total_parts": 1,
       "youtube_video_id": "o3JPM49u2_k",
       "created_utc": "2026-12-25T23:30:27.147358+00:00",
+      "views": 17,
+      "likes": 2,
+      "comments": 1,
+      "reward": 3.3696
+    },
+    {
+      "job_id": "longform_why-staying-up-one-night-hits-your-b-27a42e_ep5",
+      "track": "longform",
+      "topic_id": "why-staying-up-one-night-hits-your-b-27a42e",
+      "title": "The Truth About Sleep Loss Brain Test (Part 5/5)",
+      "niche": "psychology_mind",
+      "style": "what_if",
+      "hook_formula": "stakes_countdown",
+      "aspect_ratio": "16:9",
+      "is_oneshot": false,
+      "part_number": 5,
+      "total_parts": 5,
+      "youtube_video_id": "SqByLXo5w0Y",
+      "created_utc": "2026-12-26T02:41:40.669420+00:00",
       "views": 0,
       "likes": 0,
       "comments": 0
