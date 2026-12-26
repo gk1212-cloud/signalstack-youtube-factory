@@ -20,3 +20,28 @@ jobs:
           YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
           YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
         run: python3 scripts/verify_youtube_connection.py
+      - name: Test GEMINI_API_KEY (Free Tier, optional)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, requests
+          key = os.getenv("GEMINI_API_KEY", "").strip()
+          if not key:
+              print(json.dumps({"gemini_configured": False}))
+              raise SystemExit(0)
+          for model in ("gemini-3.8-flash", "gemini-3.5-flash-lite"):
+              url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={key}"
+              payload = {
+                  "contents": [{"parts": [{"text": 'Return JSON {"ok": true}'}]}],
+                  "generationConfig": {"responseMimeType": "application/json"},
+              }
+              try:
+                  r = requests.post(url, json=payload, timeout=20)
+                  print(json.dumps({"model": model, "http_status": r.status_code, "ok": r.status_code == 200}))
+                  if r.status_code == 200:
+                      raise SystemExit(0)
+              except Exception as exc:
+                  print(json.dumps({"model": model, "error": type(exc).__name__}))
+          raise SystemExit(1)
+          EOF

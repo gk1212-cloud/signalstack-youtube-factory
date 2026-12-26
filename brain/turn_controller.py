@@ -36,9 +36,22 @@ def load_turn_state() -> Dict[str, Any]:
     return load_json(TURN_STATE_PATH, dict(DEFAULT_TURN_STATE))
 
 
+def _is_shorts_only() -> bool:
+    try:
+        import yaml
+        cfg = yaml.safe_load((ROOT / "config" / "factory_config.yaml").read_text(encoding="utf-8")) or {}
+        return bool((cfg.get("tracks") or {}).get("shorts_only", False))
+    except Exception:
+        return False
+
+
 def check_turn_allowed(track: str, force: bool = False) -> Tuple[bool, str, Dict[str, Any]]:
     """Return (allowed, reason, turn_state) for the requested workflow track."""
     state = load_turn_state()
+    if _is_shorts_only():
+        if track == "shorts" or force:
+            return True, "shorts_only_mode_enabled", state
+        return False, "longform_retired (shorts_only_mode_enabled)", state
     expected = state.get("next_turn", "shorts")
     if force:
         return True, f"force_override (baton is currently '{expected}')", state
@@ -60,6 +73,7 @@ def advance_turn_after_job(
     part_num = job.get("part_number")
     total_parts = job.get("total_parts")
     now = datetime.now(timezone.utc).isoformat()
+    shorts_only = _is_shorts_only()
     was_my_turn = state.get("next_turn", "shorts") == track
 
     event = "part_done"
@@ -67,17 +81,19 @@ def advance_turn_after_job(
         if series_completed:
             event = "shorts_story_completed"
             state["shorts_stories_completed"] = int(state.get("shorts_stories_completed", 0)) + 1
-            if was_my_turn or not force_used:
+            if shorts_only:
+                state["next_turn"] = "shorts"
+            elif was_my_turn or not force_used:
                 state["next_turn"] = "longform"
         else:
             event = "shorts_part_done"
-            if was_my_turn or not force_used:
+            if shorts_only or was_my_turn or not force_used:
                 state["next_turn"] = "shorts"
     else:
         event = "longform_series_completed" if series_completed else "longform_video_done"
         state["longform_videos_generated"] = int(state.get("longform_videos_generated", 0)) + 1
         # Immediately hand the baton back to Shorts after 1 Long-Form video!
-        if was_my_turn or not force_used:
+        if shorts_only or was_my_turn or not force_used:
             state["next_turn"] = "shorts"
 
     state["last_completed_turn"] = track

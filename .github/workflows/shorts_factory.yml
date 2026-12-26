@@ -1,9 +1,12 @@
-name: Shorts Series Factory (9:16, Part-by-Part)
+name: Shorts Story Factory (9:16, Standalone Stories)
 
 on:
   schedule:
-    # Daily at 19:30 UTC = 2:30 PM EST / 11:30 AM PST / 1:00 AM IST (US lunch + after-school scroll wave; off-minute avoids GitHub cron lag)
+    # 2x daily at peak US Shorts scrolling windows:
+    #   19:30 UTC = 2:30 PM EST / 11:30 AM PST / 1:00 AM IST (lunch + after-school)
+    #   00:30 UTC = 7:30 PM EST / 4:30 PM PST / 6:00 AM IST (prime evening couch scroll)
     - cron: "30 19 * * *"
+    - cron: "30 0 * * *"
   workflow_dispatch:
     inputs:
       style:
@@ -16,7 +19,7 @@ on:
         type: boolean
         default: false
       force_run:
-        description: "Ignore turn baton and force a Short render even if Long-Form turn is waiting"
+        description: "Force a Short render immediately"
         required: false
         type: boolean
         default: false

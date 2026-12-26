@@ -5,8 +5,8 @@ channel:
   target_audience: "United States curious adults (18-44)"
   brand_name: "SignalStack"
   peak_upload_times_est:
-    - "14:30"  # Shorts: 2:30 PM EST / 11:30 AM PST (19:30 UTC)
-    - "17:45"  # Long-Form: 5:45 PM EST / 2:45 PM PST (22:45 UTC)
+    - "14:30"  # Shorts Slot 1: 2:30 PM EST / 11:30 AM PST (19:30 UTC / 1:00 AM IST)
+    - "19:30"  # Shorts Slot 2: 7:30 PM EST / 4:30 PM PST (00:30 UTC / 6:00 AM IST)
 
 # All-in-one USA high-RPM niches (auto-weighted by analytics_memory.json)
 niches:
@@ -52,14 +52,16 @@ niches:
     rpm_weight: 1.20
 
 tracks:
+  shorts_only: true
   longform:
-    label: "Long-Form Deep-Dive Video (16:9)"
+    enabled: false
+    label: "Long-Form Deep-Dive Video (16:9) [Retired]"
     aspect_ratio: "16:9"
-    parts_per_series: 5          # Exceeds 4 parts (Part 1 -> Part 2 -> Part 3 -> Part 4 -> Part 5 Finale)
+    parts_per_series: 5
     state_file: "state/longform_state.json"
     output_subdir: "longform"
-    fps: 16                      # Smooth & fast cloud rendering for longer multi-act videos
-    schedule_utc: "45 22 * * *"  # Daily 22:45 UTC = 5:45 PM EST / 2:45 PM PST / 4:15 AM IST
+    fps: 16
+    schedule_utc: ""
     style_rotation_order:
       - "what_if"
       - "vox"
@@ -71,13 +73,14 @@ tracks:
       - "dataviz"
       - "what_would_you_do"
   shorts:
-    label: "Scripted Part-by-Part Shorts (9:16)"
+    enabled: true
+    label: "Standalone Story Shorts (9:16)"
     aspect_ratio: "9:16"
-    parts_per_series: 3          # Punchy vertical multi-part series (Part 1 -> Part 2 -> Part 3)
+    parts_per_series: 1          # Standalone story Shorts beat (Part X/Y) titles 68x on live channel data!
     state_file: "state/shorts_state.json"
     output_subdir: "shorts"
     fps: 18
-    schedule_utc: "30 19 * * *"  # Daily 19:30 UTC = 2:30 PM EST / 11:30 AM PST / 1:00 AM IST
+    schedule_utc: "30 19,0 * * *"  # 2x/day: 19:30 UTC (2:30 PM EST) & 00:30 UTC (7:30 PM EST)
     style_rotation_order:
       - "what_would_you_do"
       - "shorts_quiz"

@@ -666,7 +666,7 @@ def check_github_runs(days: int = 30) -> list[CheckResult]:
             bucket["success"] += 1
         elif concl in ("failure", "timed_out"):
             bucket["failure"] += 1
-            if wf_name in ("Shorts Series Factory", "Long-Form Video Factory"):
+            if "Shorts" in wf_name or "Long-Form" in wf_name:
                 recent_failures.append(f"{wf_name} ({r.get('created_at', '')[:10]}): {r.get('html_url')}")
         else:
             bucket["other"] += 1
@@ -687,7 +687,7 @@ def check_github_runs(days: int = 30) -> list[CheckResult]:
         rate = (counts["success"] / total * 100.0) if total else 0.0
         status = PASS
         hint = ""
-        if wf_name in ("Shorts Series Factory", "Long-Form Video Factory"):
+        if "Shorts" in wf_name or "Long-Form" in wf_name:
             if counts["success"] == 0 and counts["failure"] > 0:
                 status = FAIL
                 hint = "All runs failed in the last 30 days — inspect the linked run logs immediately."
