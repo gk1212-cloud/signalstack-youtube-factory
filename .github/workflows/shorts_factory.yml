@@ -85,6 +85,7 @@ jobs:
           name: shorts-run-${{ github.run_number }}
           path: |
             output/shorts/**/*.mp4
+            output/shorts/**/*_contact_sheet.png
             output/shorts/**/metadata.json
             output/shorts/jarvis_briefing.md
           retention-days: 14

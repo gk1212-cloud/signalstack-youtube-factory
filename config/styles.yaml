@@ -108,3 +108,14 @@ styles:
     text: "#F8FAFC"
     mood: "wonder"
     visual_motif: "character_stage"
+
+  bean_world:
+    label: "BeanWorld Painted Cartoon Shorts"
+    voice: "energetic"
+    bg_primary: "#F6EBDA"
+    bg_secondary: "#ECD0A0"
+    accent: "#FFD60A"
+    accent_2: "#E63946"
+    text: "#221A14"
+    mood: "hype"
+    visual_motif: "painted_bean_3d"

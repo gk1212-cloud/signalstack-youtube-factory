@@ -383,15 +383,19 @@ def check_brain_smoke() -> list[CheckResult]:
         "brain.live_researcher",
         "brain.channel_agent",
         "brain.topic_engine",
+        "brain.bean_director",
         "brain.character_director",
         "brain.seo_engine",
         "brain.growth_agent",
         "brain.turn_controller",
+        "brain.story_queue_manager",
+        "brain.visual_critic",
         "brain.jarvis",
         "audio.tts_engine",
         "audio.sound_design",
         "renderer.video_renderer",
         "renderer.character_renderer",
+        "renderer.bean_world_renderer",
         "renderer.thumbnail_renderer",
         "uploader.youtube_uploader",
         "uploader.analytics_sync",
@@ -425,7 +429,7 @@ def check_brain_smoke() -> list[CheckResult]:
     # Confirm renderer HTML assets exist
     missing_assets = [
         rel
-        for rel in ("renderer/scene_engine.html", "renderer/character_engine.html")
+        for rel in ("renderer/scene_engine.html", "renderer/character_engine.html", "renderer/bean_world_engine.html")
         if not (ROOT / rel).exists()
     ]
     if missing_assets:
@@ -443,7 +447,7 @@ def check_brain_smoke() -> list[CheckResult]:
                 category="Codebase",
                 name="Renderer HTML Assets",
                 status=PASS,
-                summary="Both scene_engine.html and character_engine.html present",
+                summary="scene_engine.html, character_engine.html, and bean_world_engine.html present",
             )
         )
 

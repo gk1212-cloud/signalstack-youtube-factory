@@ -23,6 +23,7 @@ sys.path.insert(0, str(ROOT))
 
 from audio.sound_design import mix_master_audio
 from audio.tts_engine import synthesize_scene_audio
+from brain.bean_director import BEAN_VOICES
 from brain.character_director import CAST_VOICES
 from brain.growth_agent import CONFIG_PATH, commit_job_completion, decide_next_jobs, load_yaml
 from brain.jarvis import (
@@ -32,6 +33,8 @@ from brain.jarvis import (
     run_preflight_diagnostics,
 )
 from brain.turn_controller import advance_turn_after_job, check_turn_allowed, load_turn_state
+from brain.visual_critic import run_visual_critic
+from renderer.bean_world_renderer import render_bean_world_mp4
 from renderer.character_renderer import render_character_mp4
 from renderer.thumbnail_renderer import render_thumbnail_png
 from renderer.video_renderer import render_video_mp4
@@ -82,9 +85,15 @@ def _render_single_job(job: Dict[str, Any], config: Dict[str, Any], fps_override
     cursor = 0.0
 
     char_show = job.get("character_show")
+    bean_show = job.get("bean_show")
     for sc in job["scenes"]:
         speaker_id = sc.get("speaker")
-        sc_voice = CAST_VOICES.get(speaker_id, voice_name) if (char_show and speaker_id) else voice_name
+        if bean_show and speaker_id:
+            sc_voice = BEAN_VOICES.get(speaker_id, voice_name)
+        elif char_show and speaker_id:
+            sc_voice = CAST_VOICES.get(speaker_id, voice_name)
+        else:
+            sc_voice = voice_name
         ap, dur, timings, engine = synthesize_scene_audio(
             sc["narration"], sc_voice, rate, audio_dir, sc["id"]
         )
@@ -113,11 +122,29 @@ def _render_single_job(job: Dict[str, Any], config: Dict[str, Any], fps_override
 
     dim_key = "vertical" if job["aspect_ratio"] == "9:16" else "landscape"
     dims = render_cfg.get(dim_key, {"width": 1280, "height": 720})
-    fps = fps_override or int(job.get("fps") or render_cfg.get("fps", 18))
+    fps = fps_override or int(job.get("fps") or render_cfg.get("fps", 20))
     mp4_path = job_dir / f"{job['job_id']}.mp4"
     thumb_path = job_dir / f"{job['job_id']}_thumb.png"
+    sheet_path = job_dir / f"{job['job_id']}_contact_sheet.png"
 
-    if char_show:
+    if bean_show:
+        render_bean_world_mp4(
+            bean_show=bean_show,
+            scene_durations=scene_durs,
+            scene_word_timings=scene_timings,
+            master_audio_path=master_audio,
+            out_mp4=mp4_path,
+            width=int(dims["width"]),
+            height=int(dims["height"]),
+            fps=fps,
+            preset=render_cfg.get("ffmpeg_preset", "veryfast"),
+            crf=int(render_cfg.get("ffmpeg_crf", 21)),
+            contact_sheet_path=sheet_path,
+        )
+        critic_res = run_visual_critic(sheet_path, title=job.get("seo", {}).get("title", ""))
+        job["visual_critic"] = critic_res
+        print(f"[VisualCritic] {critic_res}")
+    elif char_show:
         render_character_mp4(
             character_show=char_show,
             scene_durations=scene_durs,

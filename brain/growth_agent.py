@@ -16,6 +16,7 @@ from brain.algo_brain import (
     score_title_ctr,
     ucb1_select,
 )
+from brain.bean_director import build_bean_show_spec
 from brain.character_director import build_character_show_spec
 from brain.channel_agent import run_autonomous_channel_agent
 from brain.seo_engine import build_tiered_tags, score_seo_package
@@ -596,7 +597,15 @@ def decide_next_jobs(
             total_parts,
             analytics.get("hook_scores", {}),
         )
-        use_chars = char_mode == "auto_all" or active["style"] == "character_explainer"
+        use_bean = char_mode == "bean_world" or active["style"] == "bean_world"
+        use_chars = (not use_bean) and (char_mode == "auto_all" or active["style"] == "character_explainer")
+        bean_show = (
+            build_bean_show_spec(
+                active, part_data, part_num, total_parts, winning_hook, prev_summary, total_parts == 1, track_aspect, style_cfg, brand=brand_name
+            )
+            if use_bean
+            else None
+        )
         char_show = (
             build_character_show_spec(
                 active, part_data, part_num, total_parts, winning_hook, prev_summary, False, track_aspect, style_cfg, brand=brand_name
@@ -604,7 +613,13 @@ def decide_next_jobs(
             if use_chars
             else None
         )
-        scenes = char_show["scenes"] if char_show else _build_scenes_for_part(active, part_data, part_num, total_parts, winning_hook, prev_summary, is_oneshot=False)
+        scenes = (
+            bean_show["scenes"]
+            if bean_show
+            else char_show["scenes"]
+            if char_show
+            else _build_scenes_for_part(active, part_data, part_num, total_parts, winning_hook, prev_summary, is_oneshot=False)
+        )
         seo = _build_seo_package(active, part_data, part_num, total_parts, total_parts == 1, track_aspect, config, scenes, skip_trends=skip_trends)
 
         return {
@@ -612,7 +627,7 @@ def decide_next_jobs(
             "track": track,
             "state_file": state_rel,
             "output_subdir": output_subdir,
-            "fps": int(track_cfg.get("fps", config.get("render", {}).get("fps", 18))),
+            "fps": int(track_cfg.get("fps", config.get("render", {}).get("fps", 20))),
             "topic_id": active["topic_id"],
             "series_title": active["title"],
             "niche": active["niche"],
@@ -621,7 +636,7 @@ def decide_next_jobs(
             "hook_formula": hook_kind,
             "algo_trace": {
                 **active.get("algo_trace", {}),
-                "character_mode": char_mode if use_chars else "motion_graphics",
+                "character_mode": "bean_world" if use_bean else (char_mode if use_chars else "motion_graphics"),
                 "hook_tournament": hook_eval,
                 "winning_title_ctr_score": seo.get("title_ctr_score"),
                 "seo_score": seo.get("seo_score"),
@@ -633,6 +648,7 @@ def decide_next_jobs(
             "source": active.get("source", "offline"),
             "scenes": scenes,
             "character_show": char_show,
+            "bean_show": bean_show,
             "seo": seo,
             "part_summary": part_data.get("conflict", "")[:140] + " " + part_data.get("cliffhanger", "")[:90],
         }
@@ -640,7 +656,15 @@ def decide_next_jobs(
     def make_oneshot_job(series_obj: Dict[str, Any]) -> Dict[str, Any]:
         style_cfg = styles.get(series_obj["style"], styles["vox"])
         p1 = series_obj["parts"][0]
-        use_chars = char_mode == "auto_all" or series_obj["style"] == "character_explainer"
+        use_bean = char_mode == "bean_world" or series_obj["style"] == "bean_world"
+        use_chars = (not use_bean) and (char_mode == "auto_all" or series_obj["style"] == "character_explainer")
+        bean_show = (
+            build_bean_show_spec(
+                series_obj, p1, 1, 1, p1.get("hook_stat", ""), None, True, "9:16", style_cfg, brand=brand_name
+            )
+            if use_bean
+            else None
+        )
         char_show = (
             build_character_show_spec(
                 series_obj, p1, 1, 1, p1.get("hook_stat", ""), None, True, "9:16", style_cfg, brand=brand_name
@@ -648,14 +672,20 @@ def decide_next_jobs(
             if use_chars
             else None
         )
-        scenes = char_show["scenes"] if char_show else _build_scenes_for_part(series_obj, p1, 1, 1, p1.get("hook_stat", ""), None, is_oneshot=True)
+        scenes = (
+            bean_show["scenes"]
+            if bean_show
+            else char_show["scenes"]
+            if char_show
+            else _build_scenes_for_part(series_obj, p1, 1, 1, p1.get("hook_stat", ""), None, is_oneshot=True)
+        )
         seo = _build_seo_package(series_obj, p1, 1, 1, True, "9:16", config, scenes, skip_trends=skip_trends)
         return {
             "job_id": f"{track}_{series_obj['topic_id']}_oneshot_short",
             "track": track,
             "state_file": state_rel,
             "output_subdir": "shorts",
-            "fps": int(tracks_cfg.get("shorts", {}).get("fps", 18)),
+            "fps": int(tracks_cfg.get("shorts", {}).get("fps", 20)),
             "topic_id": series_obj["topic_id"],
             "series_title": series_obj["title"],
             "niche": series_obj["niche"],
@@ -664,7 +694,7 @@ def decide_next_jobs(
             "hook_formula": "shock_stat",
             "algo_trace": {
                 **series_obj.get("algo_trace", {}),
-                "character_mode": char_mode if use_chars else "motion_graphics",
+                "character_mode": "bean_world" if use_bean else (char_mode if use_chars else "motion_graphics"),
                 "winning_title_ctr_score": seo.get("title_ctr_score"),
                 "seo_score": seo.get("seo_score"),
             },
@@ -675,6 +705,7 @@ def decide_next_jobs(
             "source": series_obj.get("source", "offline"),
             "scenes": scenes,
             "character_show": char_show,
+            "bean_show": bean_show,
             "seo": seo,
             "part_summary": "One-shot summary short",
         }

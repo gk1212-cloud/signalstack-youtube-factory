@@ -133,9 +133,10 @@ llm:
   exploration_rate: 0.20
 
 render:
-  # "auto_all" = every video (both Long-Form 16:9 & Shorts 9:16) is acted out by the animated cast!
-  character_mode: "auto_all"
-  fps: 18
+  # "bean_world" = painted 2D-in-3D cartoon bean characters + whip-pan cuts + Gemini visual critic!
+  # Other modes: "auto_all" (SVG character stage), "motion" (classic kinetic slides)
+  character_mode: "bean_world"
+  fps: 20
   landscape:
     width: 1280
     height: 720
