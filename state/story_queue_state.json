@@ -4,7 +4,8 @@
     "queue-netflix-blockbuster-50m-laugh",
     "queue-doorway-effect-brain-flush",
     "queue-apollo-13-duct-tape-rescue",
-    "queue-decoy-popcorn-pricing-trap"
+    "queue-decoy-popcorn-pricing-trap",
+    "queue-y2k-midnight-clock-bug"
   ],
   "history": [
     {
@@ -36,7 +37,13 @@
       "track": "shorts",
       "title": "The Fake Medium Popcorn You Were Never Meant to Buy",
       "consumed_utc": "2026-12-27T06:14:19.039914+00:00"
+    },
+    {
+      "topic_id": "queue-y2k-midnight-clock-bug",
+      "track": "shorts",
+      "title": "Y2K Wasn't a Hoax\u2014You Just Never Saw the Rescue",
+      "consumed_utc": "2026-12-27T23:03:03.121056+00:00"
     }
   ],
-  "updated_utc": "2026-12-27T06:14:19.039949+00:00"
+  "updated_utc": "2026-12-27T23:03:03.121079+00:00"
 }

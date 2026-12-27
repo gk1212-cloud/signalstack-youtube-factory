@@ -1,18 +1,18 @@
 {
   "niche_scores": {
     "us_tech_ai": {
-      "runs": 3,
+      "runs": 4,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 2.1955
+      "score": 2.2537
     },
     "us_money_econ": {
       "runs": 5,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 1.9322
+      "score": 1.7681
     },
     "inventions_history": {
       "runs": 4,
@@ -54,14 +54,14 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 1.3061
+      "score": 1.2927
     },
     "space_science": {
       "runs": 1,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 1.7147
+      "score": 1.9687
     },
     "everyday_secrets": {
       "runs": 0,
@@ -77,16 +77,16 @@
       "score": 1.1
     },
     "fireship": {
-      "runs": 0,
+      "runs": 1,
       "score": 1.2
     },
     "vox": {
       "runs": 1,
-      "score": 2.1955
+      "score": 2.2537
     },
     "dataviz": {
       "runs": 1,
-      "score": 1.15
+      "score": 1.1888
     },
     "sysdesign": {
       "runs": 0,
@@ -102,15 +102,15 @@
     },
     "what_if": {
       "runs": 8,
-      "score": 1.3059
+      "score": 1.2927
     },
     "what_would_you_do": {
       "runs": 4,
-      "score": 2.3074
+      "score": 2.3359
     },
     "character_explainer": {
       "runs": 1,
-      "score": 1.6746
+      "score": 1.6835
     }
   },
   "hook_scores": {
@@ -123,8 +123,8 @@
       "score": 1.25
     },
     "stakes_countdown": {
-      "runs": 16,
-      "score": 1.8939
+      "runs": 17,
+      "score": 1.706
     },
     "mystery_gap": {
       "runs": 0,
@@ -317,10 +317,10 @@
       "total_parts": 1,
       "youtube_video_id": "P6QodW-VHoM",
       "created_utc": "2026-12-23T23:49:22.013011+00:00",
-      "views": 34,
+      "views": 36,
       "likes": 0,
       "comments": 1,
-      "reward": 1.7462
+      "reward": 1.7101
     },
     {
       "job_id": "longform_why-staying-up-one-night-hits-your-b-27a42e_ep3",
@@ -431,10 +431,10 @@
       "total_parts": 1,
       "youtube_video_id": "qgRIhCe71HM",
       "created_utc": "2026-12-26T22:55:19.222962+00:00",
-      "views": 12,
+      "views": 14,
       "likes": 0,
       "comments": 1,
-      "reward": 3.0189
+      "reward": 2.7308
     },
     {
       "job_id": "shorts_queue-decoy-popcorn-pricing-trap_ep1",
@@ -450,6 +450,25 @@
       "total_parts": 1,
       "youtube_video_id": "FmkR8Ip68lQ",
       "created_utc": "2026-12-27T06:14:19.039836+00:00",
+      "views": 205,
+      "likes": 0,
+      "comments": 1,
+      "reward": 1.3051
+    },
+    {
+      "job_id": "shorts_queue-y2k-midnight-clock-bug_ep1",
+      "track": "shorts",
+      "topic_id": "queue-y2k-midnight-clock-bug",
+      "title": "Y2K Wasn't a Hoax\u2014You Just Never Saw the Rescue #Shorts",
+      "niche": "us_tech_ai",
+      "style": "fireship",
+      "hook_formula": "stakes_countdown",
+      "aspect_ratio": "9:16",
+      "is_oneshot": false,
+      "part_number": 1,
+      "total_parts": 1,
+      "youtube_video_id": "GD6KNCGmdqI",
+      "created_utc": "2026-12-27T23:03:03.120986+00:00",
       "views": 0,
       "likes": 0,
       "comments": 0

@@ -5,7 +5,7 @@
     "2026-12-24": 3450,
     "2026-12-25": 3450,
     "2026-12-26": 3450,
-    "2026-12-27": 1700
+    "2026-12-27": 3400
   },
   "decisions": [
     {
@@ -191,6 +191,16 @@
       ],
       "next_turn": "shorts",
       "pivots": 2,
+      "healthy": true
+    },
+    {
+      "timestamp_utc": "2026-12-27T23:03:03.134749+00:00",
+      "track": "shorts",
+      "jobs": [
+        "shorts_queue-y2k-midnight-clock-bug_ep1"
+      ],
+      "next_turn": "shorts",
+      "pivots": 4,
       "healthy": true
     }
   ],
