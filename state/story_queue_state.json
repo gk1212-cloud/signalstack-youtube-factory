@@ -3,7 +3,8 @@
     "queue-the-one-dollar-airline-trap",
     "queue-netflix-blockbuster-50m-laugh",
     "queue-doorway-effect-brain-flush",
-    "queue-apollo-13-duct-tape-rescue"
+    "queue-apollo-13-duct-tape-rescue",
+    "queue-decoy-popcorn-pricing-trap"
   ],
   "history": [
     {
@@ -29,7 +30,13 @@
       "track": "shorts",
       "title": "3 Astronauts, Deadly Gas, and One Square Filter",
       "consumed_utc": "2026-12-26T22:55:19.223054+00:00"
+    },
+    {
+      "topic_id": "queue-decoy-popcorn-pricing-trap",
+      "track": "shorts",
+      "title": "The Fake Medium Popcorn You Were Never Meant to Buy",
+      "consumed_utc": "2026-12-27T06:14:19.039914+00:00"
     }
   ],
-  "updated_utc": "2026-12-26T22:55:19.223091+00:00"
+  "updated_utc": "2026-12-27T06:14:19.039949+00:00"
 }

@@ -41,10 +41,17 @@
       "niche": "space_science",
       "style": "what_would_you_do",
       "completed_utc": "2026-12-26T22:55:19.222962+00:00"
+    },
+    {
+      "topic_id": "queue-decoy-popcorn-pricing-trap",
+      "title": "The Fake Medium Popcorn You Were Never Meant to Buy",
+      "track": "shorts",
+      "niche": "us_money_econ",
+      "style": "dataviz",
+      "completed_utc": "2026-12-27T06:14:19.039836+00:00"
     }
   ],
   "style_queue": [
-    "fireship",
     "dataviz",
     "3b1b",
     "vox",
@@ -52,7 +59,7 @@
     "history_story"
   ],
   "round_robin_cycles": 1,
-  "run_count": 7,
-  "last_run_utc": "2026-12-26T22:55:19.222962+00:00",
+  "run_count": 8,
+  "last_run_utc": "2026-12-27T06:14:19.039836+00:00",
   "last_aspect_ratio": "9:16"
 }
