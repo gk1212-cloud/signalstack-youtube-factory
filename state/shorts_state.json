@@ -57,16 +57,23 @@
       "niche": "us_tech_ai",
       "style": "fireship",
       "completed_utc": "2026-12-27T23:03:03.120986+00:00"
+    },
+    {
+      "topic_id": "the-seahawks-5th-seed-math-shock-ed3ec8",
+      "title": "The Seahawks 5th Seed Math Shock",
+      "track": "shorts",
+      "niche": "space_science",
+      "style": "3b1b",
+      "completed_utc": "2026-12-28T07:09:24.362985+00:00"
     }
   ],
   "style_queue": [
-    "3b1b",
     "vox",
     "sysdesign",
     "history_story"
   ],
   "round_robin_cycles": 1,
-  "run_count": 9,
-  "last_run_utc": "2026-12-27T23:03:03.120986+00:00",
+  "run_count": 10,
+  "last_run_utc": "2026-12-28T07:09:24.362985+00:00",
   "last_aspect_ratio": "9:16"
 }
