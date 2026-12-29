@@ -73,14 +73,21 @@
       "niche": "us_tech_ai",
       "style": "vox",
       "completed_utc": "2026-12-29T02:33:48.865646+00:00"
+    },
+    {
+      "topic_id": "the-single-command-that-wiped-a-nati-89f293",
+      "title": "The Single Command That Wiped A Nation's Servers",
+      "track": "shorts",
+      "niche": "us_tech_ai",
+      "style": "sysdesign",
+      "completed_utc": "2026-12-29T07:31:36.891523+00:00"
     }
   ],
   "style_queue": [
-    "sysdesign",
     "history_story"
   ],
   "round_robin_cycles": 1,
-  "run_count": 11,
-  "last_run_utc": "2026-12-29T02:33:48.865646+00:00",
+  "run_count": 12,
+  "last_run_utc": "2026-12-29T07:31:36.891523+00:00",
   "last_aspect_ratio": "9:16"
 }

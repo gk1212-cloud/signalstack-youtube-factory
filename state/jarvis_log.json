@@ -7,7 +7,7 @@
     "2026-12-26": 3450,
     "2026-12-27": 3400,
     "2026-12-28": 1700,
-    "2026-12-29": 1700
+    "2026-12-29": 3400
   },
   "decisions": [
     {
@@ -220,6 +220,16 @@
       "track": "shorts",
       "jobs": [
         "shorts_the-2027-copyright-time-bomb-02185a_ep1"
+      ],
+      "next_turn": "shorts",
+      "pivots": 5,
+      "healthy": true
+    },
+    {
+      "timestamp_utc": "2026-12-29T07:31:36.901099+00:00",
+      "track": "shorts",
+      "jobs": [
+        "shorts_the-single-command-that-wiped-a-nati-89f293_ep1"
       ],
       "next_turn": "shorts",
       "pivots": 5,
