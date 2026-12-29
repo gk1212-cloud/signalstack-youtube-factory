@@ -65,15 +65,22 @@
       "niche": "space_science",
       "style": "3b1b",
       "completed_utc": "2026-12-28T07:09:24.362985+00:00"
+    },
+    {
+      "topic_id": "the-2027-copyright-time-bomb-02185a",
+      "title": "The 2027 Copyright Time Bomb",
+      "track": "shorts",
+      "niche": "us_tech_ai",
+      "style": "vox",
+      "completed_utc": "2026-12-29T02:33:48.865646+00:00"
     }
   ],
   "style_queue": [
-    "vox",
     "sysdesign",
     "history_story"
   ],
   "round_robin_cycles": 1,
-  "run_count": 10,
-  "last_run_utc": "2026-12-28T07:09:24.362985+00:00",
+  "run_count": 11,
+  "last_run_utc": "2026-12-29T02:33:48.865646+00:00",
   "last_aspect_ratio": "9:16"
 }
