@@ -1,18 +1,18 @@
 {
   "niche_scores": {
     "us_tech_ai": {
-      "runs": 6,
+      "runs": 7,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 2.4687
+      "score": 2.7667
     },
     "us_money_econ": {
       "runs": 5,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 1.6943
+      "score": 1.6926
     },
     "inventions_history": {
       "runs": 4,
@@ -61,7 +61,7 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 2.314
+      "score": 2.3306
     },
     "everyday_secrets": {
       "runs": 0,
@@ -74,30 +74,30 @@
   "style_scores": {
     "3b1b": {
       "runs": 1,
-      "score": 1.5514
+      "score": 1.6805
     },
     "fireship": {
       "runs": 1,
-      "score": 2.1781
+      "score": 2.5086
     },
     "vox": {
       "runs": 2,
-      "score": 2.2076
+      "score": 2.1802
     },
     "dataviz": {
       "runs": 1,
-      "score": 1.2558
+      "score": 1.268
     },
     "sysdesign": {
       "runs": 1,
-      "score": 1.1
+      "score": 1.7
     },
     "shorts_quiz": {
       "runs": 0,
       "score": 1.15
     },
     "history_story": {
-      "runs": 4,
+      "runs": 5,
       "score": 1.25
     },
     "what_if": {
@@ -106,11 +106,11 @@
     },
     "what_would_you_do": {
       "runs": 4,
-      "score": 2.355
+      "score": 2.3559
     },
     "character_explainer": {
       "runs": 1,
-      "score": 1.6988
+      "score": 1.7016
     }
   },
   "hook_scores": {
@@ -123,8 +123,8 @@
       "score": 1.25
     },
     "stakes_countdown": {
-      "runs": 20,
-      "score": 2.0517
+      "runs": 21,
+      "score": 2.4391
     },
     "mystery_gap": {
       "runs": 0,
@@ -450,10 +450,10 @@
       "total_parts": 1,
       "youtube_video_id": "FmkR8Ip68lQ",
       "created_utc": "2026-12-27T06:14:19.039836+00:00",
-      "views": 209,
+      "views": 211,
       "likes": 0,
       "comments": 1,
-      "reward": 1.3047
+      "reward": 1.3046
     },
     {
       "job_id": "shorts_queue-y2k-midnight-clock-bug_ep1",
@@ -488,10 +488,10 @@
       "total_parts": 1,
       "youtube_video_id": "CUHCMXkbjyQ",
       "created_utc": "2026-12-28T07:09:24.362985+00:00",
-      "views": 30,
+      "views": 31,
       "likes": 1,
       "comments": 1,
-      "reward": 2.1005
+      "reward": 2.0677
     },
     {
       "job_id": "shorts_the-2027-copyright-time-bomb-02185a_ep1",
@@ -507,10 +507,10 @@
       "total_parts": 1,
       "youtube_video_id": "teDwk6Bk-qc",
       "created_utc": "2026-12-29T02:33:48.865646+00:00",
-      "views": 33,
-      "likes": 0,
+      "views": 36,
+      "likes": 1,
       "comments": 1,
-      "reward": 1.7659
+      "reward": 1.9324
     },
     {
       "job_id": "shorts_the-single-command-that-wiped-a-nati-89f293_ep1",
@@ -526,6 +526,25 @@
       "total_parts": 1,
       "youtube_video_id": "aV9mIoZhSsE",
       "created_utc": "2026-12-29T07:31:36.891523+00:00",
+      "views": 1,
+      "likes": 0,
+      "comments": 1,
+      "reward": 3.5
+    },
+    {
+      "job_id": "shorts_the-26-year-old-bug-that-blew-open-l-7c6a8e_ep1",
+      "track": "shorts",
+      "topic_id": "the-26-year-old-bug-that-blew-open-l-7c6a8e",
+      "title": "The 26-Year-Old Bug That Blew Open Linux Root #Shorts",
+      "niche": "us_tech_ai",
+      "style": "history_story",
+      "hook_formula": "stakes_countdown",
+      "aspect_ratio": "9:16",
+      "is_oneshot": false,
+      "part_number": 1,
+      "total_parts": 1,
+      "youtube_video_id": "cvTpJLRoEig",
+      "created_utc": "2026-12-30T00:54:43.446090+00:00",
       "views": 0,
       "likes": 0,
       "comments": 0
