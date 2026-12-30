@@ -1,18 +1,18 @@
 {
   "niche_scores": {
     "us_tech_ai": {
-      "runs": 7,
+      "runs": 8,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 2.7667
+      "score": 2.5602
     },
     "us_money_econ": {
       "runs": 5,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 1.6926
+      "score": 1.6921
     },
     "inventions_history": {
       "runs": 4,
@@ -61,7 +61,7 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 2.3306
+      "score": 2.3399
     },
     "everyday_secrets": {
       "runs": 0,
@@ -74,23 +74,23 @@
   "style_scores": {
     "3b1b": {
       "runs": 1,
-      "score": 1.6805
+      "score": 1.7773
     },
     "fireship": {
       "runs": 1,
-      "score": 2.5086
+      "score": 2.7565
     },
     "vox": {
       "runs": 2,
-      "score": 2.1802
+      "score": 2.1489
     },
     "dataviz": {
       "runs": 1,
-      "score": 1.268
+      "score": 1.2772
     },
     "sysdesign": {
       "runs": 1,
-      "score": 1.7
+      "score": 2.15
     },
     "shorts_quiz": {
       "runs": 0,
@@ -98,7 +98,7 @@
     },
     "history_story": {
       "runs": 5,
-      "score": 1.25
+      "score": 1.3609
     },
     "what_if": {
       "runs": 8,
@@ -106,11 +106,11 @@
     },
     "what_would_you_do": {
       "runs": 4,
-      "score": 2.3559
+      "score": 2.3562
     },
     "character_explainer": {
-      "runs": 1,
-      "score": 1.7016
+      "runs": 2,
+      "score": 1.7037
     }
   },
   "hook_scores": {
@@ -123,8 +123,8 @@
       "score": 1.25
     },
     "stakes_countdown": {
-      "runs": 21,
-      "score": 2.4391
+      "runs": 22,
+      "score": 2.2477
     },
     "mystery_gap": {
       "runs": 0,
@@ -507,10 +507,10 @@
       "total_parts": 1,
       "youtube_video_id": "teDwk6Bk-qc",
       "created_utc": "2026-12-29T02:33:48.865646+00:00",
-      "views": 36,
+      "views": 39,
       "likes": 1,
       "comments": 1,
-      "reward": 1.9324
+      "reward": 1.8687
     },
     {
       "job_id": "shorts_the-single-command-that-wiped-a-nati-89f293_ep1",
@@ -545,6 +545,25 @@
       "total_parts": 1,
       "youtube_video_id": "cvTpJLRoEig",
       "created_utc": "2026-12-30T00:54:43.446090+00:00",
+      "views": 37,
+      "likes": 0,
+      "comments": 1,
+      "reward": 1.6937
+    },
+    {
+      "job_id": "shorts_a-26-year-old-glibc-bug-that-gives-y-d3e22c_ep1",
+      "track": "shorts",
+      "topic_id": "a-26-year-old-glibc-bug-that-gives-y-d3e22c",
+      "title": "A 26-year-old glibc bug that (Part 1/3) #Shorts",
+      "niche": "us_tech_ai",
+      "style": "character_explainer",
+      "hook_formula": "stakes_countdown",
+      "aspect_ratio": "9:16",
+      "is_oneshot": false,
+      "part_number": 1,
+      "total_parts": 3,
+      "youtube_video_id": "A4Kz6HXcPTw",
+      "created_utc": "2026-12-30T06:58:30.781578+00:00",
       "views": 0,
       "likes": 0,
       "comments": 0
