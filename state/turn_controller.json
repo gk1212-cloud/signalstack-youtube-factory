@@ -1,7 +1,7 @@
 {
   "next_turn": "shorts",
   "last_completed_turn": "shorts",
-  "shorts_stories_completed": 11,
+  "shorts_stories_completed": 12,
   "longform_videos_generated": 4,
   "turn_history": [
     {
@@ -165,7 +165,16 @@
       "part": "2/3",
       "next_turn_after": "shorts",
       "utc": "2026-12-31T00:34:07.384957+00:00"
+    },
+    {
+      "track": "shorts",
+      "event": "shorts_story_completed",
+      "job_id": "shorts_a-26-year-old-glibc-bug-that-gives-y-d3e22c_ep3",
+      "topic_id": "a-26-year-old-glibc-bug-that-gives-y-d3e22c",
+      "part": "3/3",
+      "next_turn_after": "shorts",
+      "utc": "2026-12-31T07:00:18.610851+00:00"
     }
   ],
-  "updated_utc": "2026-12-31T00:34:07.384957+00:00"
+  "updated_utc": "2026-12-31T07:00:18.610851+00:00"
 }

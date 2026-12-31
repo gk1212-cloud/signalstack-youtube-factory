@@ -1,269 +1,6 @@
 {
   "track": "shorts",
-  "active_series": {
-    "topic_id": "a-26-year-old-glibc-bug-that-gives-y-d3e22c",
-    "track": "shorts",
-    "niche": "us_tech_ai",
-    "style": "character_explainer",
-    "hook_archetype": "curiosity_gap",
-    "title": "A 26-year-old glibc bug that gives you root without a password",
-    "short_title": "A 26-year-old glibc bug that",
-    "thumb_text": "YEAR OLD GLIBC",
-    "keywords": [
-      "a 26-year-old glibc bug that",
-      "a 26-year-old glibc bug that explained",
-      "science psychology tech",
-      "usa explainer"
-    ],
-    "domain": "Us Tech Ai",
-    "total_parts": 3,
-    "research_source": "hacker_news",
-    "wiki_url": "https://en.wikipedia.org/wiki/Glibc",
-    "source": "channel_agent_live_research (hacker_news)",
-    "parts": [
-      {
-        "subtitle": "The Weird Truth Nobody Tells You",
-        "hook_stat": "There is a hidden reason behind a 26-year-old glibc bug that gives you\u2014and once you spot it, you can't unsee it.",
-        "conflict": "The GNU C Library, commonly known as glibc, is the GNU Project implementation of the C standard library. It provides a wrapper around the system calls of the Linux kernel and other kernels for application use.",
-        "visual_fact": "It provides a wrapper around the system calls of the Linux kernel and other kernels for application use.",
-        "breakthrough": "When you zoom in closer, the whole story flips: Despite its name, it now also directly supports C++.",
-        "cliffhanger": "Wait for Part 2\u2014it exposes the exact chain reaction inside A 26-year-old glibc bug that.",
-        "metrics": [
-          {
-            "label": "Key Stat",
-            "value": 1980,
-            "unit": ""
-          },
-          {
-            "label": "Key Variables",
-            "value": 4,
-            "unit": "x"
-          },
-          {
-            "label": "Ripple Speed",
-            "value": 24,
-            "unit": "hrs"
-          }
-        ],
-        "timeline": [
-          {
-            "year": "SPARK",
-            "event": "The surprising trigger starts"
-          },
-          {
-            "year": "TRAP",
-            "event": "Most people guess wrong"
-          },
-          {
-            "year": "SHIFT",
-            "event": "Hidden mechanism kicks in"
-          },
-          {
-            "year": "IMPACT",
-            "event": "Real-world ripple hits"
-          }
-        ],
-        "choices": null
-      },
-      {
-        "subtitle": "How The Hidden Mechanism Actually Works",
-        "hook_stat": "Wait\u2014if you thought Part 1 was strange, watch what happens underneath A 26-year-old glibc bug that.",
-        "conflict": "Despite its name, it now also directly supports C++. It was started in the 1980s by the Free Software Foundation (FSF) for the GNU operating system.",
-        "visual_fact": "It was started in the 1980s by the Free Software Foundation (FSF) for the GNU operating system.",
-        "breakthrough": "Put the pieces side by side and you can predict what breaks next before the crowd reacts.",
-        "cliffhanger": "Final twist coming in Part 3\u2014follow so you catch the payoff!",
-        "metrics": [
-          {
-            "label": "Key Stat",
-            "value": 1980,
-            "unit": ""
-          },
-          {
-            "label": "Key Variables",
-            "value": 4,
-            "unit": "x"
-          },
-          {
-            "label": "Ripple Speed",
-            "value": 24,
-            "unit": "hrs"
-          }
-        ],
-        "diagram_nodes": [
-          "Trigger",
-          "Hidden Rule",
-          "Feedback Loop",
-          "Big Shift",
-          "Result"
-        ],
-        "bars": [
-          {
-            "label": "Assumption",
-            "value": 28
-          },
-          {
-            "label": "Early Signal",
-            "value": 54
-          },
-          {
-            "label": "Real Data",
-            "value": 88
-          }
-        ]
-      },
-      {
-        "subtitle": "The Verdict: Why This Changes Everything",
-        "hook_stat": "Part 3 finale on A 26-year-old glibc bug that\u2014and it changes what you notice tomorrow.",
-        "conflict": "Smart thinkers watch the hidden rule behind A 26-year-old glibc bug that gives you root without a password.",
-        "visual_fact": "The GNU C Library, commonly known as glibc, is the GNU Project implementation of the C standard library.",
-        "breakthrough": "Once you learn to spot this pattern you stay two steps ahead.",
-        "cliffhanger": "Subscribe for our next 3-part Short series starting tomorrow!",
-        "metrics": [
-          {
-            "label": "Key Stat",
-            "value": 1980,
-            "unit": ""
-          },
-          {
-            "label": "Key Variables",
-            "value": 4,
-            "unit": "x"
-          },
-          {
-            "label": "Ripple Speed",
-            "value": 24,
-            "unit": "hrs"
-          }
-        ],
-        "bars": [
-          {
-            "label": "Before Knowing",
-            "value": 25
-          },
-          {
-            "label": "Spotting Pattern",
-            "value": 68
-          },
-          {
-            "label": "Staying Ahead",
-            "value": 95
-          }
-        ]
-      }
-    ],
-    "agent_critique": {
-      "quality_score": 80,
-      "critique_notes": [
-        "Part count mismatch (3 vs expected 1)."
-      ],
-      "passed": true
-    },
-    "research_candidates_checked": 8,
-    "top_research_picks": [
-      "A 26-year-old glibc bug that gives you root without a password",
-      "Happy 17th Birthday to Krebsonsecurity.com",
-      "a24"
-    ],
-    "last_completed_part": 2,
-    "completed_summaries": [
-      "The GNU C Library, commonly known as glibc, is the GNU Project implementation of the C standard library. It provides a wrapper around the sy Wait for Part 2\u2014it exposes the exact chain reaction inside A 26-year-old glibc bug that.",
-      "Despite its name, it now also directly supports C++. It was started in the 1980s by the Free Software Foundation (FSF) for the GNU operating Final twist coming in Part 3\u2014follow so you catch the payoff!"
-    ],
-    "started_utc": "2026-12-30T06:57:22.908998+00:00",
-    "trends_snapshot": {
-      "google_trends_us": [
-        "fresno weather",
-        "lakers standings",
-        "a24",
-        "sfgate",
-        "louisville vs auburn prediction",
-        "ryan gosling movies",
-        "rebecca ferguson",
-        "aaron taylor johnson",
-        "quentin grimes",
-        "lebron james age"
-      ],
-      "hacker_news_top": [
-        "A 26-year-old glibc bug that gives you root without a password",
-        "France's National Assembly website defaced",
-        "Ask HN: Best short but information dense books?",
-        "Happy 17th Birthday to Krebsonsecurity.com",
-        "Europe's Electricity, Live",
-        "Japan engineer behind QR code drew inspiration from Go board games with father",
-        "Beating Neural Nets with Code",
-        "The next wave of software innovation will come from removing layers"
-      ],
-      "youtube_autocomplete": [
-        "us technology news",
-        "us tech outages",
-        "us tech tree war thunder",
-        "us tech force",
-        "us tech",
-        "us technology",
-        "us tech news",
-        "us tech job market"
-      ]
-    },
-    "algo_trace": {
-      "engine": "option3_shorts",
-      "track": "shorts",
-      "source_tier": "channel_agent_live_research (hacker_news)",
-      "style_rotation_mode": "round_robin_all_styles",
-      "remaining_style_queue": [
-        "what_if",
-        "3b1b",
-        "sysdesign",
-        "vox",
-        "fireship",
-        "what_would_you_do",
-        "shorts_quiz",
-        "dataviz",
-        "history_story"
-      ],
-      "niche_ucb_scores": {
-        "us_tech_ai": 3.0855,
-        "us_money_econ": 2.3136,
-        "inventions_history": 1.8949,
-        "what_if_futures": 2.75,
-        "dilemma_survival": 2.8,
-        "math_cs_mysteries": 2.7,
-        "psychology_mind": 1.8559,
-        "everyday_secrets": 2.76
-      },
-      "picked_niche": "us_tech_ai",
-      "style_ucb_scores": {
-        "character_explainer": 1.0
-      },
-      "picked_style": "character_explainer",
-      "research_source": "hacker_news",
-      "research_candidates_checked": 8,
-      "hook_archetype": "curiosity_gap",
-      "agent_critique_score": 80,
-      "top_ranked_trends": [
-        [
-          "us tech outages",
-          0.75
-        ],
-        [
-          "us tech tree war thunder",
-          0.75
-        ],
-        [
-          "us tech force",
-          0.75
-        ],
-        [
-          "us tech",
-          0.75
-        ],
-        [
-          "us tech news",
-          0.75
-        ]
-      ],
-      "cross_track_excluded_count": 14
-    }
-  },
+  "active_series": null,
   "completed_topics": [
     {
       "topic_id": "why-free-credit-card-points-actually-c66767",
@@ -352,6 +89,14 @@
       "niche": "us_tech_ai",
       "style": "history_story",
       "completed_utc": "2026-12-30T00:54:43.446090+00:00"
+    },
+    {
+      "topic_id": "a-26-year-old-glibc-bug-that-gives-y-d3e22c",
+      "title": "A 26-year-old glibc bug that gives you root without a password",
+      "track": "shorts",
+      "niche": "us_tech_ai",
+      "style": "character_explainer",
+      "completed_utc": "2026-12-31T07:00:18.609581+00:00"
     }
   ],
   "style_queue": [
@@ -366,7 +111,7 @@
     "history_story"
   ],
   "round_robin_cycles": 2,
-  "run_count": 15,
-  "last_run_utc": "2026-12-31T00:34:07.383905+00:00",
+  "run_count": 16,
+  "last_run_utc": "2026-12-31T07:00:18.609581+00:00",
   "last_aspect_ratio": "9:16"
 }
