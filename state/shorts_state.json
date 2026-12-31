@@ -164,9 +164,10 @@
       "Happy 17th Birthday to Krebsonsecurity.com",
       "a24"
     ],
-    "last_completed_part": 1,
+    "last_completed_part": 2,
     "completed_summaries": [
-      "The GNU C Library, commonly known as glibc, is the GNU Project implementation of the C standard library. It provides a wrapper around the sy Wait for Part 2\u2014it exposes the exact chain reaction inside A 26-year-old glibc bug that."
+      "The GNU C Library, commonly known as glibc, is the GNU Project implementation of the C standard library. It provides a wrapper around the sy Wait for Part 2\u2014it exposes the exact chain reaction inside A 26-year-old glibc bug that.",
+      "Despite its name, it now also directly supports C++. It was started in the 1980s by the Free Software Foundation (FSF) for the GNU operating Final twist coming in Part 3\u2014follow so you catch the payoff!"
     ],
     "started_utc": "2026-12-30T06:57:22.908998+00:00",
     "trends_snapshot": {
@@ -365,7 +366,7 @@
     "history_story"
   ],
   "round_robin_cycles": 2,
-  "run_count": 14,
-  "last_run_utc": "2026-12-30T06:58:30.781578+00:00",
+  "run_count": 15,
+  "last_run_utc": "2026-12-31T00:34:07.383905+00:00",
   "last_aspect_ratio": "9:16"
 }
