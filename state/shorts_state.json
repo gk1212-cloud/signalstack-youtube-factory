@@ -105,10 +105,17 @@
       "niche": "space_science",
       "style": "what_if",
       "completed_utc": "2027-01-01T00:52:14.647234+00:00"
+    },
+    {
+      "topic_id": "why-giving-away-a-2-66t-model-broke--6301c2",
+      "title": "Why Giving Away a 2.66T Model Broke Big Tech",
+      "track": "shorts",
+      "niche": "us_tech_ai",
+      "style": "3b1b",
+      "completed_utc": "2027-01-01T07:26:10.291635+00:00"
     }
   ],
   "style_queue": [
-    "3b1b",
     "sysdesign",
     "vox",
     "fireship",
@@ -118,7 +125,7 @@
     "history_story"
   ],
   "round_robin_cycles": 2,
-  "run_count": 17,
-  "last_run_utc": "2027-01-01T00:52:14.647234+00:00",
+  "run_count": 18,
+  "last_run_utc": "2027-01-01T07:26:10.291635+00:00",
   "last_aspect_ratio": "9:16"
 }
