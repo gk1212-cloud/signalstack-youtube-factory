@@ -5,7 +5,7 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 2.2343
+      "score": 2.0651
     },
     "us_money_econ": {
       "runs": 5,
@@ -57,11 +57,11 @@
       "score": 1.2885
     },
     "space_science": {
-      "runs": 2,
+      "runs": 3,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 2.3404
+      "score": 2.3306
     },
     "everyday_secrets": {
       "runs": 0,
@@ -74,23 +74,23 @@
   "style_scores": {
     "3b1b": {
       "runs": 1,
-      "score": 1.8967
+      "score": 1.9246
     },
     "fireship": {
       "runs": 1,
-      "score": 3.0818
+      "score": 3.1864
     },
     "vox": {
       "runs": 2,
-      "score": 2.1214
+      "score": 2.1208
     },
     "dataviz": {
       "runs": 1,
-      "score": 1.2892
+      "score": 1.293
     },
     "sysdesign": {
       "runs": 1,
-      "score": 2.7406
+      "score": 2.9304
     },
     "shorts_quiz": {
       "runs": 0,
@@ -98,10 +98,10 @@
     },
     "history_story": {
       "runs": 5,
-      "score": 1.4933
+      "score": 1.5359
     },
     "what_if": {
-      "runs": 8,
+      "runs": 9,
       "score": 1.2885
     },
     "what_would_you_do": {
@@ -110,7 +110,7 @@
     },
     "character_explainer": {
       "runs": 4,
-      "score": 1.7997
+      "score": 1.7902
     }
   },
   "hook_scores": {
@@ -123,8 +123,8 @@
       "score": 1.25
     },
     "stakes_countdown": {
-      "runs": 24,
-      "score": 2.1256
+      "runs": 25,
+      "score": 1.9825
     },
     "mystery_gap": {
       "runs": 0,
@@ -488,10 +488,10 @@
       "total_parts": 1,
       "youtube_video_id": "CUHCMXkbjyQ",
       "created_utc": "2026-12-28T07:09:24.362985+00:00",
-      "views": 32,
+      "views": 33,
       "likes": 1,
       "comments": 1,
-      "reward": 2.0371
+      "reward": 2.0084
     },
     {
       "job_id": "shorts_the-2027-copyright-time-bomb-02185a_ep1",
@@ -507,10 +507,10 @@
       "total_parts": 1,
       "youtube_video_id": "teDwk6Bk-qc",
       "created_utc": "2026-12-29T02:33:48.865646+00:00",
-      "views": 39,
+      "views": 38,
       "likes": 1,
       "comments": 1,
-      "reward": 1.8687
+      "reward": 1.8887
     },
     {
       "job_id": "shorts_the-single-command-that-wiped-a-nati-89f293_ep1",
@@ -564,10 +564,10 @@
       "total_parts": 3,
       "youtube_video_id": "A4Kz6HXcPTw",
       "created_utc": "2026-12-30T06:58:30.781578+00:00",
-      "views": 74,
+      "views": 75,
       "likes": 0,
       "comments": 1,
-      "reward": 1.4189
+      "reward": 1.4157
     },
     {
       "job_id": "shorts_a-26-year-old-glibc-bug-that-gives-y-d3e22c_ep2",
@@ -583,10 +583,10 @@
       "total_parts": 3,
       "youtube_video_id": "9bjcCPyAx1E",
       "created_utc": "2026-12-31T00:34:07.383905+00:00",
-      "views": 23,
+      "views": 22,
       "likes": 1,
       "comments": 1,
-      "reward": 2.4144
+      "reward": 2.4763
     },
     {
       "job_id": "shorts_a-26-year-old-glibc-bug-that-gives-y-d3e22c_ep3",
@@ -602,6 +602,25 @@
       "total_parts": 3,
       "youtube_video_id": "nQhf95Tb7Yw",
       "created_utc": "2026-12-31T07:00:18.609581+00:00",
+      "views": 55,
+      "likes": 0,
+      "comments": 1,
+      "reward": 1.5078
+    },
+    {
+      "job_id": "shorts_what-if-from-season-5-traps-harold-p-dba231_ep1",
+      "track": "shorts",
+      "topic_id": "what-if-from-season-5-traps-harold-p-dba231",
+      "title": "What If From Season 5 Traps Harold Perrineau in a 60-Second Loop? #Shorts",
+      "niche": "space_science",
+      "style": "what_if",
+      "hook_formula": "stakes_countdown",
+      "aspect_ratio": "9:16",
+      "is_oneshot": false,
+      "part_number": 1,
+      "total_parts": 1,
+      "youtube_video_id": "Sfh4g7vgvqw",
+      "created_utc": "2027-01-01T00:52:14.647234+00:00",
       "views": 0,
       "likes": 0,
       "comments": 0

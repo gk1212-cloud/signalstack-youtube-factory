@@ -97,10 +97,17 @@
       "niche": "us_tech_ai",
       "style": "character_explainer",
       "completed_utc": "2026-12-31T07:00:18.609581+00:00"
+    },
+    {
+      "topic_id": "what-if-from-season-5-traps-harold-p-dba231",
+      "title": "What If From Season 5 Traps Harold Perrineau in a 60-Second Loop?",
+      "track": "shorts",
+      "niche": "space_science",
+      "style": "what_if",
+      "completed_utc": "2027-01-01T00:52:14.647234+00:00"
     }
   ],
   "style_queue": [
-    "what_if",
     "3b1b",
     "sysdesign",
     "vox",
@@ -111,7 +118,7 @@
     "history_story"
   ],
   "round_robin_cycles": 2,
-  "run_count": 16,
-  "last_run_utc": "2026-12-31T07:00:18.609581+00:00",
+  "run_count": 17,
+  "last_run_utc": "2027-01-01T00:52:14.647234+00:00",
   "last_aspect_ratio": "9:16"
 }

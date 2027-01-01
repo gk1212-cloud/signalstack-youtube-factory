@@ -9,7 +9,8 @@
     "2026-12-28": 1700,
     "2026-12-29": 3400,
     "2026-12-30": 3350,
-    "2026-12-31": 3400
+    "2026-12-31": 3400,
+    "2027-01-01": 1700
   },
   "decisions": [
     {
@@ -272,6 +273,16 @@
       "track": "shorts",
       "jobs": [
         "shorts_a-26-year-old-glibc-bug-that-gives-y-d3e22c_ep3"
+      ],
+      "next_turn": "shorts",
+      "pivots": 4,
+      "healthy": true
+    },
+    {
+      "timestamp_utc": "2027-01-01T00:52:14.658690+00:00",
+      "track": "shorts",
+      "jobs": [
+        "shorts_what-if-from-season-5-traps-harold-p-dba231_ep1"
       ],
       "next_turn": "shorts",
       "pivots": 4,
