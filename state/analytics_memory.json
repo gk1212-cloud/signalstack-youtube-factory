@@ -5,7 +5,7 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 2.0292
+      "score": 2.0276
     },
     "us_money_econ": {
       "runs": 5,
@@ -43,7 +43,7 @@
       "score": 1.2
     },
     "us_maps_infra": {
-      "runs": 0,
+      "runs": 1,
       "views": 0,
       "likes": 0,
       "comments": 0,
@@ -61,36 +61,36 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 2.1835
+      "score": 2.1203
     },
     "everyday_secrets": {
       "runs": 1,
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 1.26
+      "score": 1.195
     }
   },
   "style_scores": {
     "3b1b": {
       "runs": 2,
-      "score": 1.9771
+      "score": 1.9948
     },
     "fireship": {
       "runs": 1,
-      "score": 3.3236
+      "score": 3.3677
     },
     "vox": {
-      "runs": 2,
-      "score": 2.1152
+      "runs": 3,
+      "score": 2.1123
     },
     "dataviz": {
       "runs": 1,
-      "score": 1.2981
+      "score": 1.2997
     },
     "sysdesign": {
       "runs": 2,
-      "score": 3.1796
+      "score": 2.6948
     },
     "shorts_quiz": {
       "runs": 0,
@@ -98,11 +98,11 @@
     },
     "history_story": {
       "runs": 5,
-      "score": 1.5883
+      "score": 1.6037
     },
     "what_if": {
       "runs": 9,
-      "score": 1.4526
+      "score": 1.4341
     },
     "what_would_you_do": {
       "runs": 4,
@@ -110,7 +110,7 @@
     },
     "character_explainer": {
       "runs": 4,
-      "score": 1.7729
+      "score": 1.7685
     }
   },
   "hook_scores": {
@@ -123,8 +123,8 @@
       "score": 1.25
     },
     "stakes_countdown": {
-      "runs": 27,
-      "score": 1.9413
+      "runs": 28,
+      "score": 1.7057
     },
     "mystery_gap": {
       "runs": 0,
@@ -659,6 +659,25 @@
       "total_parts": 1,
       "youtube_video_id": "IlfZFzH77-M",
       "created_utc": "2027-01-02T00:52:02.137082+00:00",
+      "views": 0,
+      "likes": 0,
+      "comments": 1,
+      "reward": 1.0
+    },
+    {
+      "job_id": "shorts_the-23-episode-trap-that-nearly-brok-513fb8_ep1",
+      "track": "shorts",
+      "topic_id": "the-23-episode-trap-that-nearly-brok-513fb8",
+      "title": "The 23-Episode Trap That Nearly Broke Lost #Shorts",
+      "niche": "us_maps_infra",
+      "style": "vox",
+      "hook_formula": "stakes_countdown",
+      "aspect_ratio": "9:16",
+      "is_oneshot": false,
+      "part_number": 1,
+      "total_parts": 1,
+      "youtube_video_id": "ahR6XXtXWUs",
+      "created_utc": "2027-01-02T06:56:58.680376+00:00",
       "views": 0,
       "likes": 0,
       "comments": 0

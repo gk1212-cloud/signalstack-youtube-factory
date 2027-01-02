@@ -121,10 +121,17 @@
       "niche": "everyday_secrets",
       "style": "sysdesign",
       "completed_utc": "2027-01-02T00:52:02.137082+00:00"
+    },
+    {
+      "topic_id": "the-23-episode-trap-that-nearly-brok-513fb8",
+      "title": "The 23-Episode Trap That Nearly Broke Lost",
+      "track": "shorts",
+      "niche": "us_maps_infra",
+      "style": "vox",
+      "completed_utc": "2027-01-02T06:56:58.680376+00:00"
     }
   ],
   "style_queue": [
-    "vox",
     "fireship",
     "what_would_you_do",
     "shorts_quiz",
@@ -132,7 +139,7 @@
     "history_story"
   ],
   "round_robin_cycles": 2,
-  "run_count": 19,
-  "last_run_utc": "2027-01-02T00:52:02.137082+00:00",
+  "run_count": 20,
+  "last_run_utc": "2027-01-02T06:56:58.680376+00:00",
   "last_aspect_ratio": "9:16"
 }

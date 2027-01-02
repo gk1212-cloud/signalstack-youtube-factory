@@ -11,7 +11,7 @@
     "2026-12-30": 3350,
     "2026-12-31": 3400,
     "2027-01-01": 3400,
-    "2027-01-02": 1700
+    "2027-01-02": 3400
   },
   "decisions": [
     {
@@ -304,6 +304,16 @@
       "track": "shorts",
       "jobs": [
         "shorts_the-1-2b-secret-behind-the-2027-nati-85c331_ep1"
+      ],
+      "next_turn": "shorts",
+      "pivots": 3,
+      "healthy": true
+    },
+    {
+      "timestamp_utc": "2027-01-02T06:56:58.690645+00:00",
+      "track": "shorts",
+      "jobs": [
+        "shorts_the-23-episode-trap-that-nearly-brok-513fb8_ep1"
       ],
       "next_turn": "shorts",
       "pivots": 3,
