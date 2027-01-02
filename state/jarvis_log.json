@@ -10,7 +10,8 @@
     "2026-12-29": 3400,
     "2026-12-30": 3350,
     "2026-12-31": 3400,
-    "2027-01-01": 3400
+    "2027-01-01": 3400,
+    "2027-01-02": 1700
   },
   "decisions": [
     {
@@ -293,6 +294,16 @@
       "track": "shorts",
       "jobs": [
         "shorts_why-giving-away-a-2-66t-model-broke--6301c2_ep1"
+      ],
+      "next_turn": "shorts",
+      "pivots": 3,
+      "healthy": true
+    },
+    {
+      "timestamp_utc": "2027-01-02T00:52:02.152229+00:00",
+      "track": "shorts",
+      "jobs": [
+        "shorts_the-1-2b-secret-behind-the-2027-nati-85c331_ep1"
       ],
       "next_turn": "shorts",
       "pivots": 3,

@@ -113,10 +113,17 @@
       "niche": "us_tech_ai",
       "style": "3b1b",
       "completed_utc": "2027-01-01T07:26:10.291635+00:00"
+    },
+    {
+      "topic_id": "the-1-2b-secret-behind-the-2027-nati-85c331",
+      "title": "The $1.2B Secret Behind the 2027 National Championship",
+      "track": "shorts",
+      "niche": "everyday_secrets",
+      "style": "sysdesign",
+      "completed_utc": "2027-01-02T00:52:02.137082+00:00"
     }
   ],
   "style_queue": [
-    "sysdesign",
     "vox",
     "fireship",
     "what_would_you_do",
@@ -125,7 +132,7 @@
     "history_story"
   ],
   "round_robin_cycles": 2,
-  "run_count": 18,
-  "last_run_utc": "2027-01-01T07:26:10.291635+00:00",
+  "run_count": 19,
+  "last_run_utc": "2027-01-02T00:52:02.137082+00:00",
   "last_aspect_ratio": "9:16"
 }

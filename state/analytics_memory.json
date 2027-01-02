@@ -5,7 +5,7 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 2.0482
+      "score": 2.0292
     },
     "us_money_econ": {
       "runs": 5,
@@ -61,10 +61,10 @@
       "views": 0,
       "likes": 0,
       "comments": 0,
-      "score": 2.3333
+      "score": 2.1835
     },
     "everyday_secrets": {
-      "runs": 0,
+      "runs": 1,
       "views": 0,
       "likes": 0,
       "comments": 0,
@@ -74,23 +74,23 @@
   "style_scores": {
     "3b1b": {
       "runs": 2,
-      "score": 1.9456
+      "score": 1.9771
     },
     "fireship": {
       "runs": 1,
-      "score": 3.2648
+      "score": 3.3236
     },
     "vox": {
       "runs": 2,
-      "score": 2.1204
+      "score": 2.1152
     },
     "dataviz": {
       "runs": 1,
-      "score": 1.2959
+      "score": 1.2981
     },
     "sysdesign": {
-      "runs": 1,
-      "score": 3.0728
+      "runs": 2,
+      "score": 3.1796
     },
     "shorts_quiz": {
       "runs": 0,
@@ -98,11 +98,11 @@
     },
     "history_story": {
       "runs": 5,
-      "score": 1.5678
+      "score": 1.5883
     },
     "what_if": {
       "runs": 9,
-      "score": 1.5558
+      "score": 1.4526
     },
     "what_would_you_do": {
       "runs": 4,
@@ -110,7 +110,7 @@
     },
     "character_explainer": {
       "runs": 4,
-      "score": 1.7872
+      "score": 1.7729
     }
   },
   "hook_scores": {
@@ -123,8 +123,8 @@
       "score": 1.25
     },
     "stakes_countdown": {
-      "runs": 26,
-      "score": 2.076
+      "runs": 27,
+      "score": 1.9413
     },
     "mystery_gap": {
       "runs": 0,
@@ -507,10 +507,10 @@
       "total_parts": 1,
       "youtube_video_id": "teDwk6Bk-qc",
       "created_utc": "2026-12-29T02:33:48.865646+00:00",
-      "views": 38,
+      "views": 39,
       "likes": 1,
       "comments": 1,
-      "reward": 1.8887
+      "reward": 1.8687
     },
     {
       "job_id": "shorts_the-single-command-that-wiped-a-nati-89f293_ep1",
@@ -545,10 +545,10 @@
       "total_parts": 1,
       "youtube_video_id": "cvTpJLRoEig",
       "created_utc": "2026-12-30T00:54:43.446090+00:00",
-      "views": 39,
+      "views": 40,
       "likes": 0,
       "comments": 1,
-      "reward": 1.6636
+      "reward": 1.6497
     },
     {
       "job_id": "shorts_a-26-year-old-glibc-bug-that-gives-y-d3e22c_ep1",
@@ -583,10 +583,10 @@
       "total_parts": 3,
       "youtube_video_id": "9bjcCPyAx1E",
       "created_utc": "2026-12-31T00:34:07.383905+00:00",
-      "views": 22,
+      "views": 23,
       "likes": 1,
       "comments": 1,
-      "reward": 2.4763
+      "reward": 2.4144
     },
     {
       "job_id": "shorts_a-26-year-old-glibc-bug-that-gives-y-d3e22c_ep3",
@@ -602,10 +602,10 @@
       "total_parts": 3,
       "youtube_video_id": "nQhf95Tb7Yw",
       "created_utc": "2026-12-31T07:00:18.609581+00:00",
-      "views": 55,
+      "views": 56,
       "likes": 0,
       "comments": 1,
-      "reward": 1.5078
+      "reward": 1.5013
     },
     {
       "job_id": "shorts_what-if-from-season-5-traps-harold-p-dba231_ep1",
@@ -621,10 +621,10 @@
       "total_parts": 1,
       "youtube_video_id": "Sfh4g7vgvqw",
       "created_utc": "2027-01-01T00:52:14.647234+00:00",
-      "views": 24,
+      "views": 46,
       "likes": 1,
       "comments": 1,
-      "reward": 2.3579
+      "reward": 1.7544
     },
     {
       "job_id": "shorts_why-giving-away-a-2-66t-model-broke--6301c2_ep1",
@@ -640,6 +640,25 @@
       "total_parts": 1,
       "youtube_video_id": "NFklLFDSjCg",
       "created_utc": "2027-01-01T07:26:10.291635+00:00",
+      "views": 24,
+      "likes": 0,
+      "comments": 1,
+      "reward": 2.0245
+    },
+    {
+      "job_id": "shorts_the-1-2b-secret-behind-the-2027-nati-85c331_ep1",
+      "track": "shorts",
+      "topic_id": "the-1-2b-secret-behind-the-2027-nati-85c331",
+      "title": "The $1.2B Secret Behind the 2027 National Championship #Shorts",
+      "niche": "everyday_secrets",
+      "style": "sysdesign",
+      "hook_formula": "stakes_countdown",
+      "aspect_ratio": "9:16",
+      "is_oneshot": false,
+      "part_number": 1,
+      "total_parts": 1,
+      "youtube_video_id": "IlfZFzH77-M",
+      "created_utc": "2027-01-02T00:52:02.137082+00:00",
       "views": 0,
       "likes": 0,
       "comments": 0
